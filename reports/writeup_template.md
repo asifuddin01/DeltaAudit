@@ -72,7 +72,7 @@ Mean [{study[ci_pct]}% CI]. For pds, lower is better and one half is chance. B0'
 - **H4a ({w[H4a]}).** Adding the GO graph to the same network helps (C4).
 - **H4b ({w[H4b]}).** The gain needs the real gene labels (C5). A shuffled graph with the same topology scores below no graph (not a registered test).
 - **C6.** GO helps the linear model too.
-- **The network is not what makes the difference.** Averaging a target's GO neighbours (B3, pspec_r {d[mean][B3][pspec_r]:.3f}) and the linear model with GO (B2-GO, {d[mean][B2-GO][pspec_r]:.3f}) score at least as high as the GNN ({d[mean][M2][pspec_r]:.3f}), and B3 has the highest raw_r. These are not registered comparisons. The GO models reach {d[frac_of_noise_ceiling_pspec][M2]:.0%} to {d[frac_of_noise_ceiling_pspec][B2-GO]:.0%} of the mean ceiling.
+- **The network is not what makes the difference.** Averaging a target's GO neighbours (B3, pspec_r {d[mean][B3][pspec_r]:.3f}) and the linear model with GO (B2-GO, {d[mean][B2-GO][pspec_r]:.3f}) score at least as high as the GNN ({d[mean][M2][pspec_r]:.3f}), and B3 has the highest raw_r. These are not registered comparisons; see the exploratory check below. The GO models reach {d[frac_of_noise_ceiling_pspec][M2]:.0%} to {d[frac_of_noise_ceiling_pspec][B2-GO]:.0%} of the mean ceiling.
 - **Out of panel** ({P[n_out_of_panel]} targets), the prior matters most: C4 is {co[C4][obs]:+.3f} [{co[C4][ci_lo]:+.3f}, {co[C4][ci_hi]:+.3f}] and C5 is {co[C5][obs]:+.3f} [{co[C5][ci_lo]:+.3f}, {co[C5][ci_hi]:+.3f}].
 
 Exploratory: C5 by the number of GO neighbours among training perturbations.
@@ -81,7 +81,23 @@ Exploratory: C5 by the number of GO neighbours among training perturbations.
 
 ![Prior effect by GO coverage](figures/fig5_prior_{primary}.png)
 
-### 5.5 Validation ladder
+### 5.5 Exploratory: was the GNN held back by the epoch cap?
+
+This check is post-hoc and not part of the registered family. Its setup and how to read it were committed before it was run (`docs/DECISIONS.md`, `configs/exploratory.yaml`). On Replogle, the registered {lc[registered_max_epochs]}-epoch cap, not early stopping, ended {cap[n]} of {cap[of]} M2 runs. All learned models were refitted with a cap of {lc[max_epochs]:,} and nothing else changed ("-long").
+
+No run reached the new cap; M2's latest best epoch was {lcm[best_epoch_max]}. Models that never met the old cap came out the same, as they should. M2 gained {e[E1][obs]:+.4f} pspec_r [{e[E1][ci_lo]:+.4f}, {e[E1][ci_hi]:+.4f}] on common support. The cap did not hold it back in any way that matters.
+
+The statement fixed in advance for withdrawal or keeping, that a GO-neighbour average scores at least as high as the GNN, is kept. On common support, M2-long is not distinguishable from B3 ({e[E2][obs]:+.3f} [{e[E2][ci_lo]:+.3f}, {e[E2][ci_hi]:+.3f}]) or from B2-GO on pspec_r. On all knockdowns it is slightly below both. On raw_r it is below B3 and above B2-GO. "Not distinguishable" is not a proof of equivalence, and no equivalence margin was set. The directions of C4 and C5 hold (E6, E7). On Norman no M2 run had met the old cap, so nothing changes there.
+
+Replogle, common support (Holm within this table):
+
+{t[longcap]}
+
+Replogle, all knockdowns:
+
+{t[longcap_all]}
+
+### 5.6 Validation ladder
 
 Rungs: {t[rungs]}. A rung needs its {study[ci_pct]}% CI on the right side of zero. L7 needs the same direction on Norman. This is a reporting frame, not Holm-gated.
 
@@ -91,7 +107,7 @@ Rungs: {t[rungs]}. A rung needs its {study[ci_pct]}% CI on the right side of zer
 
 M2 reaches {ladder_top[M2]}; B2-GO and B3 reach {ladder_top[B3]}; B2 reaches {ladder_top[B2]}. M2 does not clear L7: on Norman its MSE is worse than predicting no change. "n/a" counts as not cleared, so B2-GO and B3 cannot go past L5 whatever they do on Norman.
 
-### 5.6 Replication on Norman
+### 5.7 Replication on Norman
 
 {t[models_repl]}
 
@@ -127,7 +143,7 @@ Verdicts per comparison: `+` or `-` is significant after Holm within that analys
 - GEARS chose the gene panel using all cells, including test cells. The gene-panel check above tests this only inside that panel.
 - GO similarity is not causal, and GO annotations come partly from the literature on these same genes. This study does not separate annotation bias from mechanism.
 - K562 is a cancer line. Norman is CRISPRa, not CRISPRi.
-- **M2 is probably under-trained.** {cap[n]} of its {cap[of]} Replogle runs were stopped by the registered {study[max_epochs]}-epoch cap, not by early stopping. The cap was kept, because raising it after seeing test scores would be test-informed.
+- **The registered epoch cap ended {cap[n]} of {cap[of]} Replogle M2 runs** before early stopping did. The registered results keep that cap. The exploratory refit with a higher cap changes M2's mean pspec_r by {e[E1][obs]:+.4f}, so under-training does not explain the comparison with the GO baselines. Other hyperparameters (learning rate, width, patience) were not explored, so this says nothing about the best possible GNN.
 - The split-half ceiling uses half the cells per side, so it is conservative: B3 exceeds it for {da[frac_above_ceiling_pspec][B3]:.0%} of all knockdowns, and B0 for {da[frac_above_ceiling_pspec][B0]:.0%}.
 - Not done (optional): a Virtual Cell Challenge replication, a CollecTRI prior, a GEARS reference run.
 

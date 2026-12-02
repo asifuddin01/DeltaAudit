@@ -70,6 +70,12 @@ def context(root: Path) -> dict:
     def verdict(v: bool) -> str:
         return "supported" if v else "not supported"
 
+    lc, long = js("longcap"), csv("longcap")
+
+    def long_rows(ds: str, st: str) -> dict:
+        g = long[(long.dataset == ds) & (long.analysis_set == st)]
+        return {x["id"]: x for x in g.to_dict("records")}
+
     words = {
         ds: {
             **{h: verdict(dec[ds][h]["supported"]) for h in ("H1", "H2", "H4a", "H4b")},
@@ -94,6 +100,8 @@ def context(root: Path) -> dict:
         "desc": js(f"{p}_descriptive"), "descr": js(f"{r}_descriptive"),
         "cov": js(f"{p}_go_coverage"), "covr": js(f"{r}_go_coverage"),
         "clusters": dec["n_clusters"], "n_clusters_primary": int(cmp(p, cs)["C1"]["cluster_n_clusters"]),
+        "lc": lc, "lcm": lc["datasets"][p]["training"]["M2"], "e": long_rows(p, cs), "ea": long_rows(p, "all"),
+        "er": long_rows(r, cs),
         "n_flips": len(flips), "flips": ", ".join(f"{a} vs {b}" for a, b in flips),
         "cap": study["datasets"][p]["runs_at_epoch_cap"]["M2"], "hvg_shared": int(overlap.group(1)),
         "hvg_n_min": int(hv[hv.analysis_set == cs].n.min()),
@@ -123,6 +131,7 @@ def context(root: Path) -> dict:
             "cmp_doubles": tables.comparisons(comps, r, "doubles"),
             "ladder": tables.ladder(lad, rungs), "rungs": tables.rung_key(rungs),
             "sens": tables.sensitivity(sens, LABELS), "strata": tables.go_strata(csv("go_strata"), p),
+            "longcap": tables.longcap(long, p, cs), "longcap_all": tables.longcap(long, p, "all"),
         },
     }  # fmt: skip
     return ctx
@@ -156,6 +165,16 @@ def check_claims(k: dict) -> None:
         "M2 does not replicate on the ladder": not k["ladder_row"]["M2"]["L7"],
         "GO models pass three quarters of the ceiling": min(f["M2"], f["B3"], f["B2-GO"]) > 0.75,
         "M2 mostly stopped by the cap": k["cap"]["n"] > k["cap"]["of"] / 2,
+        "higher cap: no run reaches it": all(t["n_at_cap"] == 0 for d in k["lc"]["datasets"].values() for t in d["training"].values()),
+        "higher cap: models that never met the old cap are unchanged": max(
+            v for d in k["lc"]["datasets"].values() for mod, v in d["max_abs_change_pspec_r"].items() if mod != "M2"
+        ) < 1e-5,
+        "higher cap: M2 gains almost nothing": abs(k["e"]["E1"]["obs"]) < 0.01 and k["e"]["E1"]["verdict"] == "0",
+        "higher cap: common support, M2 level with B3 and B2-GO on pspec_r": k["e"]["E2"]["verdict"] == k["e"]["E3"]["verdict"] == "0" and k["e"]["E2"]["obs"] < 0 and k["e"]["E3"]["obs"] < 0,
+        "higher cap: all knockdowns, M2 below B3 and B2-GO on pspec_r": k["ea"]["E2"]["verdict"] == k["ea"]["E3"]["verdict"] == "-",
+        "higher cap: raw_r, M2 below B3 and above B2-GO": (k["e"]["E9"]["verdict"], k["e"]["E10"]["verdict"]) == ("-", "+"),
+        "higher cap: C4 and C5 directions hold": k["e"]["E6"]["verdict"] == k["e"]["E7"]["verdict"] == "+",
+        "higher cap: replication unchanged": abs(k["er"]["E1"]["obs"]) < 1e-5,
         "additive beats the mean on doubles": up(k["dbl"]["D1"]) and up(k["dbl"]["D4"]),
     }  # fmt: skip
     if bad := [n for n, ok in claims.items() if not ok]:

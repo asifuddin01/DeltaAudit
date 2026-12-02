@@ -54,7 +54,7 @@ Pre-registered comparisons (paired bootstrap over held-out perturbations, Holm-c
 - **H1 not supported:** the train mean scores raw_r 0.401 while knowing nothing about the gene, but the best learned model beats it by 0.125, more than the registered margin of 0.05.
 - **H2 supported:** ridge-linear has specific skill, at 37% of the noise ceiling.
 - **H3 stands:** an MLP without a prior adds nothing over ridge-linear on common support.
-- **H4a and H4b supported:** the GO graph helps, and its gene labels are what helps. A plain average over GO neighbours scores at least as high as the GNN.
+- **H4a and H4b supported:** the GO graph helps, and its gene labels are what helps. A plain average over GO neighbours scores at least as high as the GNN. An exploratory refit with a higher epoch cap does not change that.
 - **Replication on Norman (CRISPRa) is fragile.** See the write-up, including deviations and limitations.
 
 ![Headline and perturbation-specific scores](reports/figures/fig2_headline_replogle_k562.png)

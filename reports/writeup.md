@@ -89,7 +89,7 @@ Mean [95% CI]. For pds, lower is better and one half is chance. B0's pspec_r is 
 - **H4a (supported).** Adding the GO graph to the same network helps (C4).
 - **H4b (supported).** The gain needs the real gene labels (C5). A shuffled graph with the same topology scores below no graph (not a registered test).
 - **C6.** GO helps the linear model too.
-- **The network is not what makes the difference.** Averaging a target's GO neighbours (B3, pspec_r 0.421) and the linear model with GO (B2-GO, 0.423) score at least as high as the GNN (0.406), and B3 has the highest raw_r. These are not registered comparisons. The GO models reach 78% to 82% of the mean ceiling.
+- **The network is not what makes the difference.** Averaging a target's GO neighbours (B3, pspec_r 0.421) and the linear model with GO (B2-GO, 0.423) score at least as high as the GNN (0.406), and B3 has the highest raw_r. These are not registered comparisons; see the exploratory check below. The GO models reach 78% to 82% of the mean ceiling.
 - **Out of panel** (664 targets), the prior matters most: C4 is +0.402 [+0.374, +0.431] and C5 is +0.436 [+0.410, +0.462].
 
 Exploratory: C5 by the number of GO neighbours among training perturbations.
@@ -104,7 +104,53 @@ Exploratory: C5 by the number of GO neighbours among training perturbations.
 
 ![Prior effect by GO coverage](figures/fig5_prior_replogle_k562.png)
 
-### 5.5 Validation ladder
+### 5.5 Exploratory: was the GNN held back by the epoch cap?
+
+This check is post-hoc and not part of the registered family. Its setup and how to read it were committed before it was run (`docs/DECISIONS.md`, `configs/exploratory.yaml`). On Replogle, the registered 300-epoch cap, not early stopping, ended 19 of 25 M2 runs. All learned models were refitted with a cap of 3,000 and nothing else changed ("-long").
+
+No run reached the new cap; M2's latest best epoch was 579. Models that never met the old cap came out the same, as they should. M2 gained +0.0022 pspec_r [-0.0011, +0.0055] on common support. The cap did not hold it back in any way that matters.
+
+The statement fixed in advance for withdrawal or keeping, that a GO-neighbour average scores at least as high as the GNN, is kept. On common support, M2-long is not distinguishable from B3 (-0.013 [-0.030, +0.004]) or from B2-GO on pspec_r. On all knockdowns it is slightly below both. On raw_r it is below B3 and above B2-GO. "Not distinguishable" is not a proof of equivalence, and no equivalence margin was set. The directions of C4 and C5 hold (E6, E7). On Norman no M2 run had met the old cap, so nothing changes there.
+
+Replogle, common support (Holm within this table):
+
+| # | Comparison | Metric | n | mean d [CI] | cluster CI | p Holm | Verdict |
+|---|---|---|---|---|---|---|---|
+| E1 | M2-long vs M2 | pspec_r | 406 | +0.002 [-0.001, +0.006] | [-0.001, +0.006] | 0.4 | 0 |
+| E2 | M2-long vs B3 | pspec_r | 406 | -0.013 [-0.030, +0.004] | [-0.033, +0.005] | 0.39 | 0 |
+| E3 | M2-long vs B2-GO | pspec_r | 406 | -0.015 [-0.032, +0.002] | [-0.034, +0.003] | 0.38 | 0 |
+| E4 | M2 vs B3 | pspec_r | 406 | -0.016 [-0.033, +0.001] | [-0.035, +0.003] | 0.38 | 0 |
+| E5 | M2 vs B2-GO | pspec_r | 406 | -0.017 [-0.034, -0.001] | [-0.035, +0.000] | 0.24 | 0 |
+| E6 | M2-long vs M1-long | pspec_r | 406 | +0.220 [+0.191, +0.249] | [+0.164, +0.277] | 0.0014 | + |
+| E7 | M2-long vs M3-long | pspec_r | 406 | +0.314 [+0.284, +0.343] | [+0.254, +0.373] | 0.0014 | + |
+| E8 | M2-long vs M2 | raw_r | 406 | +0.001 [-0.001, +0.002] | [-0.001, +0.003] | 0.4 | 0 |
+| E9 | M2-long vs B3 | raw_r | 406 | -0.027 [-0.038, -0.016] | [-0.041, -0.015] | 0.0014 | - |
+| E10 | M2-long vs B2-GO | raw_r | 406 | +0.022 [+0.008, +0.036] | [+0.002, +0.039] | 0.015 | + |
+| E11 | M2 vs B3 | raw_r | 406 | -0.028 [-0.039, -0.017] | [-0.041, -0.016] | 0.0014 | - |
+| E12 | M2 vs B2-GO | raw_r | 406 | +0.021 [+0.007, +0.035] | [+0.001, +0.038] | 0.018 | + |
+| E13 | M2-long vs M1-long | raw_r | 406 | +0.117 [+0.099, +0.135] | [+0.084, +0.147] | 0.0014 | + |
+| E14 | M2-long vs M3-long | raw_r | 406 | +0.121 [+0.102, +0.140] | [+0.085, +0.154] | 0.0014 | + |
+
+Replogle, all knockdowns:
+
+| # | Comparison | Metric | n | mean d [CI] | cluster CI | p Holm | Verdict |
+|---|---|---|---|---|---|---|---|
+| E1 | M2-long vs M2 | pspec_r | 1070 | +0.002 [+0.001, +0.004] | [+0.000, +0.004] | 0.013 | + |
+| E2 | M2-long vs B3 | pspec_r | 1070 | -0.020 [-0.030, -0.011] | [-0.034, -0.007] | 0.0014 | - |
+| E3 | M2-long vs B2-GO | pspec_r | 1070 | -0.012 [-0.021, -0.003] | [-0.023, -0.001] | 0.024 | - |
+| E4 | M2 vs B3 | pspec_r | 1070 | -0.023 [-0.033, -0.013] | [-0.037, -0.010] | 0.0014 | - |
+| E5 | M2 vs B2-GO | pspec_r | 1070 | -0.014 [-0.023, -0.005] | [-0.025, -0.004] | 0.0068 | - |
+| E6 | M2-long vs M1-long | pspec_r | 1070 | +0.335 [+0.313, +0.356] | [+0.267, +0.395] | 0.0014 | + |
+| E7 | M2-long vs M3-long | pspec_r | 1070 | +0.391 [+0.372, +0.411] | [+0.326, +0.445] | 0.0014 | + |
+| E8 | M2-long vs M2 | raw_r | 1070 | +0.000 [-0.001, +0.001] | [-0.001, +0.002] | 0.44 | 0 |
+| E9 | M2-long vs B3 | raw_r | 1070 | -0.029 [-0.035, -0.023] | [-0.039, -0.021] | 0.0014 | - |
+| E10 | M2-long vs B2-GO | raw_r | 1070 | +0.025 [+0.017, +0.034] | [+0.010, +0.038] | 0.0014 | + |
+| E11 | M2 vs B3 | raw_r | 1070 | -0.029 [-0.035, -0.023] | [-0.039, -0.021] | 0.0014 | - |
+| E12 | M2 vs B2-GO | raw_r | 1070 | +0.025 [+0.017, +0.033] | [+0.010, +0.037] | 0.0014 | + |
+| E13 | M2-long vs M1-long | raw_r | 1070 | +0.146 [+0.136, +0.157] | [+0.108, +0.178] | 0.0014 | + |
+| E14 | M2-long vs M3-long | raw_r | 1070 | +0.154 [+0.143, +0.165] | [+0.112, +0.188] | 0.0014 | + |
+
+### 5.6 Validation ladder
 
 Rungs: L0 Integrity; L1 Fit; L2 Beats no-change; L3 Beats the mean; L4 Specific signal; L5 Beats linear; L6 Prior content matters; L7 Replicates. A rung needs its 95% CI on the right side of zero. L7 needs the same direction on Norman. This is a reporting frame, not Holm-gated.
 
@@ -124,7 +170,7 @@ Rungs: L0 Integrity; L1 Fit; L2 Beats no-change; L3 Beats the mean; L4 Specific 
 
 M2 reaches L6; B2-GO and B3 reach L5; B2 reaches L4. M2 does not clear L7: on Norman its MSE is worse than predicting no change. "n/a" counts as not cleared, so B2-GO and B3 cannot go past L5 whatever they do on Norman.
 
-### 5.6 Replication on Norman
+### 5.7 Replication on Norman
 
 | Model | raw_r | pspec_r | mse | centroid_acc | pds |
 |---|---|---|---|---|---|
@@ -197,7 +243,7 @@ Verdicts per comparison: `+` or `-` is significant after Holm within that analys
 - GEARS chose the gene panel using all cells, including test cells. The gene-panel check above tests this only inside that panel.
 - GO similarity is not causal, and GO annotations come partly from the literature on these same genes. This study does not separate annotation bias from mechanism.
 - K562 is a cancer line. Norman is CRISPRa, not CRISPRi.
-- **M2 is probably under-trained.** 19 of its 25 Replogle runs were stopped by the registered 300-epoch cap, not by early stopping. The cap was kept, because raising it after seeing test scores would be test-informed.
+- **The registered epoch cap ended 19 of 25 Replogle M2 runs** before early stopping did. The registered results keep that cap. The exploratory refit with a higher cap changes M2's mean pspec_r by +0.0022, so under-training does not explain the comparison with the GO baselines. Other hyperparameters (learning rate, width, patience) were not explored, so this says nothing about the best possible GNN.
 - The split-half ceiling uses half the cells per side, so it is conservative: B3 exceeds it for 48% of all knockdowns, and B0 for 19%.
 - Not done (optional): a Virtual Cell Challenge replication, a CollecTRI prior, a GEARS reference run.
 

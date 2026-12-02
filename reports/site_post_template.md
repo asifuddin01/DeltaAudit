@@ -36,7 +36,7 @@ On the perturbation-specific metric, the network without a graph scores {d[mean]
 
 Adding the GO graph to the same network raises its score by {c[C4][obs]:.2f} [{c[C4][ci_lo]:.2f}, {c[C4][ci_hi]:.2f}]. Replacing the real graph with the shuffled one costs {c[C5][obs]:.2f} [{c[C5][ci_lo]:.2f}, {c[C5][ci_hi]:.2f}]. So the gain comes from which genes are linked, not from smoothing over any graph.
 
-The network itself is not essential. Simply averaging the effects of a gene's GO neighbours scores {d[mean][B3][pspec_r]:.2f}, against {d[mean][M2][pspec_r]:.2f} for the network. I did not register a test of that difference, so I make no claim beyond the numbers: the information is in the map.
+The network itself is not essential. Simply averaging the effects of a gene's GO neighbours scores {d[mean][B3][pspec_r]:.2f}, against {d[mean][M2][pspec_r]:.2f} for the network. I had not registered a test of that difference, and the network had hit its training cap in {cap[n]} of {cap[of]} main-dataset runs. So I committed a plan for an exploratory rerun with a much higher cap, then ran it. No run reached the new cap, the network's score moved by {e[E1][obs]:+.3f}, and it was still not distinguishable from the simple average on the perturbation-specific score. On all knockdowns it was slightly worse. The information is in the map.
 
 ## What did not hold up
 
@@ -47,7 +47,7 @@ The smaller Norman dataset tells a weaker story. Most directions repeat, but the
 - Predictions are averages over cells, not distributions.
 - The gene panel was chosen upstream using all cells, including test cells. A partial check found no effect, but it could only be run inside that panel.
 - GO similarity is not causal, and well-studied genes have richer annotations.
-- The graph network is probably under-trained: {cap[n]} of its {cap[of]} main-dataset runs hit the training cap I had registered. I kept the cap.
+- I tested one small network with fixed settings. Removing its training cap changed almost nothing, but a better-tuned network might do more.
 - One step happened out of order. The rule for choosing the best learned model used validation data only, but I computed it after seeing test scores. It is listed with the other deviations in the write-up.
 
 ## Reproduce it

@@ -100,3 +100,23 @@ def go_strata(df: pd.DataFrame, dataset: str) -> str:
         for r in df[df.dataset == dataset].itertuples()
     ]  # fmt: skip
     return md(["GO neighbours in train+val", "n", "mean d [CI]", "share d > 0"], rows)
+
+
+def longcap(df: pd.DataFrame, dataset: str, set_name: str) -> str:
+    """Exploratory higher-cap comparisons on one dataset and set."""
+    rows = [
+        [r.id, f"{r.a} vs {r.b}", r.metric, str(r.n), f"{r.obs:+.3f} [{r.ci_lo:+.3f}, {r.ci_hi:+.3f}]",
+         f"[{r.cluster_ci_lo:+.3f}, {r.cluster_ci_hi:+.3f}]", p_text(r.p_holm), r.verdict]
+        for r in df[(df.dataset == dataset) & (df.analysis_set == set_name)].itertuples()
+    ]  # fmt: skip
+    head = [
+        "#",
+        "Comparison",
+        "Metric",
+        "n",
+        "mean d [CI]",
+        "cluster CI",
+        "p Holm",
+        "Verdict",
+    ]
+    return md(head, rows)
