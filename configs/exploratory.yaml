@@ -1,0 +1,16 @@
+# Exploratory, post-hoc. Written and committed before the runs (docs/DECISIONS.md, 2026-12-02).
+# Nothing here is pre-registered or enters C1-C6.
+longcap:
+  max_epochs: 3000                    # 10x the registered cap; early stopping (patience) unchanged
+  datasets: [replogle_k562, norman]
+  models: [M1, M2, M3, M3b]           # every learned model gets the same treatment
+  analysis_sets: [common_support, all]
+  metrics: [pspec_r, raw_r]           # Holm over all pairs x metrics within each dataset and set
+  pairs:                              # "-long" = higher cap
+    - [M2-long, M2]                   # effect of the cap
+    - [M2-long, B3]                   # GNN at convergence vs GO-neighbour average
+    - [M2-long, B2-GO]
+    - [M2, B3]                        # the same two with the registered recipe, for context
+    - [M2, B2-GO]
+    - [M2-long, M1-long]              # C4 and C5 with the higher cap
+    - [M2-long, M3-long]

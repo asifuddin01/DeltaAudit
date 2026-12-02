@@ -227,3 +227,48 @@ def test_figures_and_tables_render_on_tiny(tiny_root, out, tmp_path):
     lad = tables.ladder(out["ladder"], RUNGS).splitlines()
     b1 = next(x for x in lad if x.startswith("| B1"))
     assert b1.split(" | ")[4] == "n/a"  # L3: B1 vs itself
+
+
+def test_longcap_is_separate_from_registered_results(tiny_root, out):
+    """Exploratory higher-cap runs: own folder, registered scores untouched, table complete."""
+    from deltaaudit.eval.audit import collect
+    from deltaaudit.eval.exploratory import fit_longcap, run_longcap
+
+    cfg = yaml.safe_load((ROOT / "configs/exploratory.yaml").read_text())["longcap"]
+    cfg = {**cfg, "datasets": ["tiny"], "max_epochs": 40}
+    before = collect(tiny_root, "tiny")
+    fit_longcap(tiny_root, "tiny", E, LEARNED, cfg, [0, 1], "cpu", log=lambda _: None)
+    pd.testing.assert_frame_equal(collect(tiny_root, "tiny"), before)
+    res = run_longcap(
+        tiny_root, E, LEARNED, cfg, tiny_root / "tiny.gaf.gz", MODELS["go_graph"]
+    )
+    df = res["comparisons"]
+    n = len(cfg["pairs"]) * len(cfg["metrics"])
+    assert (df.groupby("analysis_set").size() == n).all() and df.p_holm.notna().all()
+    t = res["facts"]["datasets"]["tiny"]["training"]
+    assert t["M2"]["n_runs"] == 10 and t["M3"]["n_runs"] == 30
+
+
+def test_higher_cap_changes_nothing_for_a_run_that_stopped_early():
+    from deltaaudit.models.train import fit_net
+
+    rng = np.random.default_rng(0)
+    x, y = rng.normal(size=(40, 6)), rng.normal(size=(40, 30))
+    keep = np.ones((10, 30), dtype=bool)
+    cfg = {**LEARNED, "early_stopping": {"metric": "val_pspec_r", "patience": 3}}
+    info = [
+        fit_net(
+            x[:30],
+            y[:30],
+            x[30:],
+            y[30:],
+            keep,
+            {**cfg, "max_epochs": n},
+            0,
+            "cpu",
+            1e-8,
+        )[1]
+        for n in (200, 2000)
+    ]
+    assert info[0]["epochs_run"] < 200
+    assert info[0] == info[1]

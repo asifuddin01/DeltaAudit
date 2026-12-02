@@ -14,3 +14,5 @@ results/*
 
 # Phase 9 derived HVG panels: rebuilt by `deltaaudit hvg-panels`
 data/splits/*__hvg_*/
+# Exploratory higher-cap runs: split copies rebuilt by `deltaaudit longcap`
+data/splits/*__longcap/

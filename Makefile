@@ -3,7 +3,7 @@ RUN := uv run
 
 .NOTPARALLEL:
 
-.PHONY: env info test lint data verify baselines train evaluate stats sensitivity report all tiny colab-bundle
+.PHONY: env info test lint data verify baselines train evaluate stats sensitivity exploratory report all tiny colab-bundle
 
 env:
 	uv sync --frozen
@@ -46,10 +46,13 @@ sensitivity: verify
 	$(RUN) deltaaudit hvg-panels
 	$(RUN) deltaaudit sensitivity
 
+exploratory: verify
+	$(RUN) deltaaudit longcap
+
 report:
 	$(RUN) deltaaudit report
 
-all: data baselines train evaluate stats sensitivity report
+all: data baselines train evaluate stats sensitivity exploratory report
 
 tiny:
 	$(RUN) pytest -q tests/test_audit.py

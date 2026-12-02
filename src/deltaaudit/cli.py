@@ -618,3 +618,46 @@ def sensitivity() -> None:
     inputs += _glob(*(f"results/{n}/*/**/scores.parquet" for n in names.values()))
     _write_manifest("sensitivity", {"eval": eval_cfg, "secondary": sec_cfg}, inputs, t0)
     typer.echo((ROOT / SUMMARY / "sensitivity.md").read_text())
+
+
+@app.command()
+def longcap(
+    device: str = typer.Option(
+        "auto", help="auto (cuda > mps > cpu), cuda, mps or cpu."
+    ),
+    smoke: bool = typer.Option(
+        False, help="Fold 0, seed 0, every model; time it and project the grid."
+    ),
+) -> None:
+    """Exploratory: learned models with a higher epoch cap -> results/summary/{longcap.csv, longcap.json}."""
+    from deltaaudit.eval.exploratory import fit_longcap, run_longcap
+
+    t0 = time.time()
+    eval_cfg, _ = _phase8_configs()
+    cfg, learned = _yaml("exploratory")["longcap"], _yaml("models")["learned"]
+    dev = pick_device() if device == "auto" else device
+    seeds, folds = ([0], [0]) if smoke else (eval_cfg["learned_seeds"], None)
+    for name in cfg["datasets"]:
+        fit_longcap(
+            ROOT, name, eval_cfg, learned, cfg, seeds, dev, folds=folds, log=typer.echo
+        )
+    if smoke:
+        n_folds = next(c for c in load_configs(None, True) if "splits" in c)["splits"][
+            "n_folds"
+        ]
+        hours = (time.time() - t0) * n_folds * len(eval_cfg["learned_seeds"]) / 3600
+        typer.echo(f"projected full grid on {dev}: {hours:.2f} h")
+        return
+    out = run_longcap(
+        ROOT, eval_cfg, learned, cfg, ROOT / _gaf_path(), _yaml("models")["go_graph"]
+    )
+    inputs = [f"{SUMMARY}/scores.csv"]
+    inputs += _glob(
+        *(f"results/{n}__longcap/*/**/scores.parquet" for n in cfg["datasets"])
+    )
+    _write_manifest(
+        "longcap", {"longcap": cfg, "learned": learned, "eval": eval_cfg}, inputs, t0
+    )
+    for r in out["comparisons"].itertuples():
+        typer.echo(f"{r.dataset} {r.analysis_set} {r.id} {r.a} vs {r.b} ({r.metric}): d={r.obs:+.4f} "
+                   f"[{r.ci_lo:+.4f}, {r.ci_hi:+.4f}] p_holm={r.p_holm:.3g}")  # fmt: skip
