@@ -1,6 +1,7 @@
-# One-command contract (BUILD_GUIDE Part G). Targets beyond env/test/lint/info
-# call CLI commands that land in later phases; they fail with "No such command" until then.
+# One-command contract (BUILD_GUIDE Part G).
 RUN := uv run
+
+.NOTPARALLEL:
 
 .PHONY: env info test lint data verify baselines train evaluate stats sensitivity report all tiny colab-bundle
 
@@ -46,13 +47,14 @@ sensitivity: verify
 	$(RUN) deltaaudit sensitivity
 
 report:
-	$(RUN) deltaaudit figures --all
+	$(RUN) deltaaudit report
 
-all:
-	$(RUN) deltaaudit all
+all: data baselines train evaluate stats sensitivity report
 
 tiny:
-	$(RUN) deltaaudit all --tiny
+	$(RUN) pytest -q tests/test_audit.py
 
+# Code at HEAD + processed data, for a GPU machine (only needed if the grid projects over 3 h).
 colab-bundle:
-	$(RUN) deltaaudit colab-bundle
+	git archive --format=zip -o colab_bundle.zip HEAD
+	zip -qr colab_bundle.zip data/processed

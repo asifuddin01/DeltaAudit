@@ -202,3 +202,28 @@ def test_sensitivity_end_to_end(tiny_root, out):
     assert mu.at["C1", "obs"] == pytest.approx(
         main.at["C1", "obs"]
     )  # raw_r does not use mu
+
+
+def test_go_strata_partition_the_perturbations(tiny_root, out):
+    g = pd.read_csv(tiny_root / SUMMARY / "go_strata.csv")
+    assert g.n.sum() == 44 and g.neighbours_min.is_monotonic_increasing
+    s = out["scores"].query("model == 'B3' and analysis_set == 'all'")
+    assert ((s.n_go_neighbours > 0) == s.has_go_neighbour.astype(bool)).all()
+
+
+def test_figures_and_tables_render_on_tiny(tiny_root, out, tmp_path):
+    from deltaaudit.report import figures, tables
+
+    s, d = out["scores"], out["diagnosis"]["tiny"]["common_support"]
+    cs, strata = "common_support", pd.read_csv(tiny_root / SUMMARY / "go_strata.csv")
+    figs = [
+        figures.fig_headline(out["table"], d["mean_ceil_pspec"], "tiny", cs, tmp_path / "2.png"),
+        figures.fig_diagnosed_failure(s, d, "tiny", cs, tmp_path / "3.png"),
+        figures.fig_forest(out["comparisons"], "tiny", cs, tmp_path / "4.png"),
+        figures.fig_prior(s, strata, "tiny", tmp_path / "5.png"),
+        figures.fig_ladder(out["ladder"], RUNGS, tmp_path / "6.png"),
+    ]  # fmt: skip
+    assert all(f.stat().st_size > 0 for f in figs)
+    lad = tables.ladder(out["ladder"], RUNGS).splitlines()
+    b1 = next(x for x in lad if x.startswith("| B1"))
+    assert b1.split(" | ")[4] == "n/a"  # L3: B1 vs itself

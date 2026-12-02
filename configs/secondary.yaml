@@ -16,3 +16,6 @@ sensitivity:                                      # Phase 9 (prereg 8)
     fold: 0
     n_top: 2000                                   # re-selected inside GEARS' 5,000-gene panel
     n_bins: 20                                    # Seurat dispersion: z-score within mean bins
+go_strata:                                        # Fig 5, exploratory: C5 by GO neighbours in train+val
+  comparison: C5
+  n_bins: 4                                       # quantile bins of the neighbour count, plus a 0 stratum

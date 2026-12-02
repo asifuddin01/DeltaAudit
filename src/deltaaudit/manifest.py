@@ -41,10 +41,13 @@ def git_sha(root: Path) -> str:
 
 
 def code_hash() -> str:
-    """SHA-256 over the package source, so a code change invalidates cached outputs."""
+    """SHA-256 over the package source, so a code change invalidates cached outputs.
+    report/ only reads results/summary, so it cannot change a fit and is left out."""
     h = hashlib.sha256()
-    for f in sorted(Path(__file__).parent.rglob("*.py")):
-        h.update(f.read_bytes())
+    src = Path(__file__).parent
+    for f in sorted(src.rglob("*.py")):
+        if f.relative_to(src).parts[0] != "report":
+            h.update(f.read_bytes())
     return h.hexdigest()
 
 

@@ -3,6 +3,7 @@
 Colors: reference data-viz palette, light mode (categorical slots 1-2 are a validated pair).
 """
 
+import json
 from pathlib import Path
 
 import matplotlib
@@ -11,11 +12,15 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
+import yaml  # noqa: E402
+
+from deltaaudit.report.tables import NAMES, ORDER, not_applicable  # noqa: E402
 
 SURFACE = "#fcfcfb"
 TEXT = "#0b0b0b"
 TEXT_2 = "#52514e"
 GRID = "#e4e3df"
+MUTED = "#b5b4ae"
 SERIES = ["#2a78d6", "#eb6834"]
 DPI = 200
 
@@ -31,6 +36,8 @@ def _style(ax) -> None:
     ax.set_axisbelow(True)
     ax.xaxis.label.set_color(TEXT_2)
     ax.yaxis.label.set_color(TEXT_2)
+    ax.xaxis.label.set_size(9)
+    ax.yaxis.label.set_size(9)
 
 
 def _ecdf(x: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -80,4 +87,295 @@ def fig_sys_variation(desc: pd.DataFrame, title: str, out: Path) -> Path:
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=DPI, facecolor=SURFACE)
     plt.close(fig)
+    return out
+
+
+def _save(fig, out: Path) -> Path:
+    fig.tight_layout()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out, dpi=DPI, facecolor=SURFACE)
+    plt.close(fig)
+    return out
+
+
+def _title(ax, text: str) -> None:
+    ax.set_title(text, loc="left", fontsize=10, color=TEXT)
+
+
+def _legend(ax, **kw) -> None:
+    for t in ax.legend(frameon=False, fontsize=8, **kw).get_texts():
+        t.set_color(TEXT)
+
+
+def _horizontal(ax, labels: list[str]) -> None:
+    """Row labels on y, light vertical grid, first row on top."""
+    _style(ax)
+    ax.grid(axis="y", visible=False)
+    ax.grid(axis="x", color=GRID, linewidth=0.6)
+    ax.set_yticks(range(len(labels)), labels, color=TEXT, fontsize=8)
+    ax.set_ylim(len(labels) - 0.5, -0.5)
+    ax.spines["left"].set_visible(False)
+
+
+def fig_headline(
+    mt: pd.DataFrame, ceiling: float, dataset: str, set_name: str, out: Path
+) -> Path:
+    """Fig 2: raw_r -> pspec_r per model, mean and CI."""
+    s = mt[
+        (mt.dataset == dataset) & (mt.analysis_set == set_name) & (mt.fold == "pooled")
+    ]
+    models = [m for m in ORDER if m in set(s.model)]
+    fig, ax = plt.subplots(figsize=(7.5, 4.2), facecolor=SURFACE)
+    cell = {(r.model, r.metric): r for r in s.itertuples()}
+    for i, m in enumerate(models):
+        raw, spec = cell[(m, "raw_r")], cell[(m, "pspec_r")]
+        ax.plot([raw.mean, spec.mean], [i, i], color=MUTED, linewidth=1.5, zorder=1)
+        for r, c in ((raw, SERIES[0]), (spec, SERIES[1])):
+            ax.plot(
+                [r.ci_lo, r.ci_hi], [i, i], color=c, linewidth=3.5, alpha=0.35, zorder=2
+            )
+            ax.plot(
+                r.mean, i, "o", color=c, markersize=8, markeredgecolor=SURFACE, zorder=3
+            )
+    for c, lab in zip(
+        SERIES, ("raw_r (headline)", "pspec_r (perturbation-specific)"), strict=True
+    ):
+        ax.plot([], [], "o", color=c, markersize=7, label=lab)
+    ax.axvline(
+        ceiling,
+        color=TEXT_2,
+        linewidth=1,
+        linestyle="--",
+        label="split-half ceiling, pspec_r (conservative)",
+    )
+    _horizontal(ax, [NAMES[m] for m in models])
+    ax.set_xlabel("mean Pearson r over held-out perturbations (bars: 95% CI)")
+    _title(
+        ax, f"Headline metric vs perturbation-specific metric ({dataset}, {set_name})"
+    )
+    _legend(
+        ax,
+        loc="upper center",
+        bbox_to_anchor=(0.4, -0.14),
+        ncol=3,
+        columnspacing=1,
+        handletextpad=0.4,
+    )
+    return _save(fig, out)
+
+
+def fig_diagnosed_failure(
+    scores: pd.DataFrame, diag: dict, dataset: str, set_name: str, out: Path
+) -> Path:
+    """Fig 3: B1's per-perturbation raw_r vs sys_cos, with the F2 example marked."""
+    s = scores[
+        (scores.dataset == dataset)
+        & (scores.analysis_set == set_name)
+        & (scores.model == "B1")
+    ]
+    fig, ax = plt.subplots(figsize=(5.4, 4.4), facecolor=SURFACE)
+    ax.scatter(
+        s.sys_cos,
+        s.raw_r,
+        s=18,
+        color=SERIES[0],
+        alpha=0.55,
+        edgecolor=SURFACE,
+        linewidth=0.4,
+    )
+    rho = diag["spearman_B1_raw_r_vs_sys_cos"]
+    ax.annotate(f"Spearman ρ = {rho['rho']:.3f}, n = {rho['n']}\nB1's pspec_r is 0 for every point",
+                (0.03, 0.97), xycoords="axes fraction", va="top", fontsize=8, color=TEXT)  # fmt: skip
+    if ex := diag["example"]:
+        x, y = ex["sys_cos"], ex["B1_raw_r"]
+        ax.plot(x, y, "o", color=SERIES[1], markersize=8, markeredgecolor=SURFACE)
+        text = f"{ex['condition']}: {ex['model']} raw_r {ex['raw_r']:.2f}, pspec_r {ex['pspec_r']:.3f}"
+        ax.annotate(text, (x, y), xytext=(0.98, 0.06), textcoords="axes fraction", ha="right", fontsize=8, color=TEXT,
+                    arrowprops={"arrowstyle": "-", "color": TEXT_2, "linewidth": 0.8})  # fmt: skip
+    _style(ax)
+    ax.grid(axis="x", color=GRID, linewidth=0.6)
+    ax.set_xlabel("sys_cos: cos(Δ of the perturbation, mean Δ)")
+    ax.set_ylabel("raw_r of the train-mean baseline (B1)")
+    _title(ax, f"B1's score = similarity to the mean ({dataset})")
+    return _save(fig, out)
+
+
+def fig_forest(c: pd.DataFrame, dataset: str, set_name: str, out: Path) -> Path:
+    """Fig 4: pre-registered comparisons, bootstrap and cluster-bootstrap CIs, Holm p."""
+    s = c[
+        (c.dataset == dataset) & (c.analysis_set == set_name) & (c.stratum == "")
+    ].reset_index()
+    fig, ax = plt.subplots(figsize=(7.8, 3.6), facecolor=SURFACE)
+    for i, r in s.iterrows():
+        ax.plot(
+            [r.ci_lo, r.ci_hi],
+            [i - 0.1] * 2,
+            color=SERIES[0],
+            linewidth=2.5,
+            solid_capstyle="round",
+        )
+        ax.plot(
+            r.obs, i - 0.1, "o", color=SERIES[0], markersize=8, markeredgecolor=SURFACE
+        )
+        ax.plot(
+            [r.cluster_ci_lo, r.cluster_ci_hi],
+            [i + 0.2] * 2,
+            color=MUTED,
+            linewidth=2,
+            solid_capstyle="round",
+        )
+        ax.annotate(
+            f"p Holm = {r.p_holm:.2g}",
+            (1.01, i),
+            xycoords=("axes fraction", "data"),
+            va="center",
+            fontsize=8,
+            color=TEXT,
+        )
+    ax.plot([], [], "-o", color=SERIES[0], label="perturbation bootstrap")
+    ax.plot([], [], "-", color=MUTED, linewidth=2, label="GO-cluster bootstrap")
+    ax.axvline(0, color=TEXT_2, linewidth=1)
+    _horizontal(ax, [f"{r.id}  {r.a} − {r.b}  ({r.metric})" for r in s.itertuples()])
+    ax.set_xlabel("mean paired difference, 95% CI")
+    _title(ax, f"Pre-registered comparisons ({dataset}, {set_name}, n = {s.n.iloc[0]})")
+    _legend(ax, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=2)
+    return _save(fig, out)
+
+
+def fig_prior(
+    scores: pd.DataFrame, strata: pd.DataFrame, dataset: str, out: Path
+) -> Path:
+    """Fig 5 (exploratory): per-perturbation M2 - M3 by GO neighbours; mean and CI per stratum."""
+    s = scores[
+        (scores.dataset == dataset)
+        & (scores.analysis_set == "all")
+        & (scores.split_type == "unseen_single")
+    ]
+    w = s.pivot(index="condition", columns="model", values="pspec_r")
+    d = (w["M2"] - w["M3"]).dropna()
+    n = (
+        s.drop_duplicates("condition")
+        .set_index("condition")
+        .n_go_neighbours.loc[d.index]
+    )
+    fig, ax = plt.subplots(figsize=(7, 4), facecolor=SURFACE)
+    rng = np.random.default_rng(0)  # horizontal jitter only
+    labels = []
+    for i, r in enumerate(strata[strata.dataset == dataset].itertuples()):
+        x = d[(n >= r.neighbours_min) & (n <= r.neighbours_max)]
+        ax.scatter(
+            i + rng.uniform(-0.25, 0.25, len(x)),
+            x,
+            s=9,
+            color=SERIES[0],
+            alpha=0.3,
+            linewidth=0,
+        )
+        ax.errorbar(
+            i,
+            r.obs,
+            [[r.obs - r.ci_lo], [r.ci_hi - r.obs]],
+            color=SERIES[1],
+            linewidth=2,
+            capsize=7,
+            capthick=2,
+        )
+        ax.plot(i, r.obs, "o", color=SERIES[1], markersize=4)
+        rng_text = (
+            f"{r.neighbours_min}"
+            if r.neighbours_min == r.neighbours_max
+            else f"{r.neighbours_min}–{r.neighbours_max}"
+        )
+        labels.append(f"{rng_text}\nn = {r.n}")
+    ax.plot(
+        [], [], "o", color=SERIES[0], alpha=0.5, markersize=4, label="one perturbation"
+    )
+    ax.plot([], [], "-o", color=SERIES[1], label="mean, 95% CI")
+    ax.axhline(0, color=TEXT_2, linewidth=1)
+    _style(ax)
+    ax.set_xticks(range(len(labels)), labels)
+    ax.set_xlabel("GO neighbours of the target among training perturbations")
+    ax.set_ylabel("pspec_r difference, M2 − M3")
+    _title(
+        ax,
+        f"Does GO content help where GO coverage is higher? ({dataset}, exploratory)",
+    )
+    _legend(ax, loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2)
+    return _save(fig, out)
+
+
+def fig_ladder(lad: pd.DataFrame, rungs: list[dict], out: Path) -> Path:
+    """Fig 6: rungs cleared per model; dark = part of the continuous run from the bottom."""
+    lad = lad.set_index("model").loc[[m for m in ORDER if m in set(lad.model)]]
+    ids = [g["id"] for g in rungs]
+    fig, ax = plt.subplots(figsize=(8.6, 3.9), facecolor=SURFACE)
+    for i, r in enumerate(lad.itertuples()):
+        top = ids.index(r.highest_rung)
+        for j, g in enumerate(rungs):
+            ok, na = getattr(r, g["id"]), not_applicable(g, r.Index)
+            face = SERIES[0] if j <= top else "#c9ddf4" if ok else "#f0efeb"
+            ax.add_patch(
+                plt.Rectangle((j - 0.46, i - 0.42), 0.92, 0.84, facecolor=face)
+            )
+            text = "n/a" if na else "✓" if ok else "✗"
+            ax.text(
+                j,
+                i,
+                text,
+                ha="center",
+                va="center",
+                fontsize=9,
+                color="white" if j <= top else TEXT_2,
+            )
+    _horizontal(ax, [NAMES[m] for m in lad.index])
+    ax.grid(visible=False)
+    ax.set_xlim(-0.5, len(ids) - 0.5)
+    ax.set_xticks(
+        range(len(ids)),
+        [f"{g['id']}\n{g['name'].replace(' ', chr(10), 1)}" for g in rungs],
+        fontsize=7,
+    )
+    ax.spines["bottom"].set_visible(False)
+    _title(
+        ax,
+        f"Validation ladder ({lad.dataset.iloc[0]}; dark = cleared continuously from L0)",
+    )
+    return _save(fig, out)
+
+
+def all_figures(root: Path) -> list[Path]:
+    """Every figure for the write-up, from results/summary (Fig 1 also needs the processed table)."""
+    summary, figs = root / "results/summary", root / "reports/figures"
+    read = lambda n: pd.read_csv(summary / f"{n}.csv")  # noqa: E731
+
+    def cfg(n: str) -> dict:
+        return yaml.safe_load((root / f"configs/{n}.yaml").read_text())
+
+    primary, set_name = (
+        cfg("eval")["primary_dataset"],
+        cfg("eval")["analysis_sets"]["primary"],
+    )
+    replication = cfg("secondary")["replication_dataset"]
+    scores, mt, strata = read("scores"), read("model_table"), read("go_strata")
+    comps = read("comparisons").fillna({"stratum": ""})
+    diag = json.loads((summary / "diagnosis.json").read_text())
+    out = []
+    for ds in (primary, replication):
+        desc = root / "data/processed" / ds / "descriptive.parquet"
+        if desc.exists():
+            out.append(
+                fig_sys_variation(
+                    pd.read_parquet(desc), ds, figs / f"fig1_sys_variation_{ds}.png"
+                )
+            )
+        d = diag[ds][set_name]
+        out += [
+            fig_headline(mt, d["mean_ceil_pspec"], ds, set_name, figs / f"fig2_headline_{ds}.png"),
+            fig_diagnosed_failure(scores, d, ds, set_name, figs / f"fig3_diagnosed_failure_{ds}.png"),
+            fig_forest(comps, ds, set_name, figs / f"fig4_forest_{ds}.png"),
+            fig_prior(scores, strata, ds, figs / f"fig5_prior_{ds}.png"),
+        ]  # fmt: skip
+    out.append(
+        fig_ladder(read("ladder"), cfg("ladder")["rungs"], figs / "fig6_ladder.png")
+    )
     return out

@@ -1,6 +1,7 @@
 """deltaaudit command-line interface. Commands are added phase by phase (BUILD_GUIDE Part H)."""
 
 import platform
+import time
 from pathlib import Path
 
 import typer
@@ -24,6 +25,37 @@ def load_configs(names: list[str] | None, all_: bool) -> list[dict]:
     else:
         raise typer.BadParameter("give dataset names or --all")
     return [yaml.safe_load(p.read_text()) for p in paths]
+
+
+def _yaml(name: str) -> dict:
+    return yaml.safe_load((ROOT / "configs" / f"{name}.yaml").read_text())
+
+
+def _gaf_path() -> str:
+    src = yaml.safe_load((ROOT / DATASET_DIR / "go.yaml").read_text())
+    a = src["assets"][0]
+    return f"data/raw/{src['name']}/{a['id']}/{a['filename']}"
+
+
+def _glob(*patterns: str) -> list[str]:
+    """Repo-relative files matching the patterns, sorted (manifest inputs)."""
+    return sorted(
+        {p.relative_to(ROOT).as_posix() for g in patterns for p in ROOT.glob(g)}
+    )
+
+
+def _write_manifest(step: str, config: dict, inputs: list[str], t0: float) -> None:
+    """Manifest of a whole-project step. Kept out of results/summary, which must stay
+    byte-reproducible (a manifest holds wall time and the git SHA)."""
+    import json
+
+    from deltaaudit.manifest import build_manifest
+
+    out = ROOT / "results" / "manifests" / f"{step}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(
+        json.dumps(build_manifest(ROOT, config, inputs, t0), indent=2) + "\n"
+    )
 
 
 @app.command()
@@ -81,7 +113,6 @@ def card(
 ) -> None:
     """Write data/cards/<dataset>.{md,json}: cells, perturbations, genes, controls, knockdown."""
     import json
-    import time
 
     from deltaaudit.data.card import render_card, scan_h5ad, summarize
     from deltaaudit.manifest import build_manifest
@@ -149,6 +180,7 @@ def describe(
     from deltaaudit.eval.ceilings import describe as run
     from deltaaudit.eval.ceilings import summarize
 
+    t0 = time.time()
     (ROOT / SUMMARY).mkdir(parents=True, exist_ok=True)
     for cfg in (c for c in load_configs(names, all_) if "h5ad" in c):
         d = ROOT / PROCESSED / cfg["name"]
@@ -163,6 +195,13 @@ def describe(
             f"median ceil_raw {summary['ceil_raw']['q50']:.3f}, "
             f"median ceil_pspec {summary['ceil_pspec']['q50']:.3f}"
         )
+    done = [c["name"] for c in load_configs(names, all_) if "h5ad" in c]
+    _write_manifest(
+        "describe",
+        {"datasets": done},
+        _glob(*(f"{PROCESSED}/{n}/*.parquet" for n in done)),
+        t0,
+    )
 
 
 @app.command("go-graph")
@@ -175,7 +214,6 @@ def go_graph_cmd(
 ) -> None:
     """GO Jaccard kNN graphs (targets -> go/, panel+targets -> go_union/ with the M3b rewire) and coverage."""
     import json
-    import time
 
     import pandas as pd
     import scipy.sparse as sp
@@ -227,26 +265,20 @@ def go_graph_cmd(
         summary_path.write_text(json.dumps(summary, indent=2) + "\n")
 
 
-FIGURES = Path("reports/figures")
-
-
 @app.command()
-def figures(
-    names: list[str] = typer.Argument(None, help="Dataset config names."),
-    all_: bool = typer.Option(False, "--all", help="Every config that has an h5ad."),
-) -> None:
-    """Render every figure whose inputs exist into reports/figures/."""
-    import pandas as pd
+def report() -> None:
+    """Figures, reports/writeup.md, reports/site_post.md and the README results block, all from
+    results/summary/ (plus the processed descriptive tables for Fig 1)."""
+    from deltaaudit.report.figures import all_figures
+    from deltaaudit.report.render import OUTPUTS, render_all
 
-    from deltaaudit.report.figures import fig_sys_variation
-
-    for cfg in (c for c in load_configs(names, all_) if "h5ad" in c):
-        desc = pd.read_parquet(ROOT / PROCESSED / cfg["name"] / "descriptive.parquet")
-        title = f"{cfg['name']} ({cfg.get('modality', '')})"
-        out = fig_sys_variation(
-            desc, title, ROOT / FIGURES / f"fig1_sys_variation_{cfg['name']}.png"
-        )
-        typer.echo(f"wrote {out.relative_to(ROOT)}")
+    t0 = time.time()
+    for f in all_figures(ROOT):
+        typer.echo(f"wrote {f.relative_to(ROOT)}")
+    for name, text in render_all(ROOT).items():
+        (ROOT / OUTPUTS[name]).write_text(text)
+        typer.echo(f"wrote {OUTPUTS[name]}")
+    _write_manifest("report", {}, _glob(f"{SUMMARY}/*", "reports/*_template.md"), t0)
 
 
 @app.command()
@@ -268,6 +300,7 @@ def split(
         unseen_single_splits,
     )
 
+    t0 = time.time()
     for cfg in (c for c in load_configs(names, all_) if "splits" in c):
         meta = pd.read_parquet(ROOT / PROCESSED / cfg["name"] / "meta.parquet")
         folds = unseen_single_splits(meta, cfg["splits"], cfg["name"])
@@ -292,6 +325,8 @@ def split(
         typer.echo(
             f"{cfg['name']}: {len(folds)} folds + {len(extra)} extra split(s) written"
         )
+    used = {c["name"]: c["splits"] for c in load_configs(names, all_) if "splits" in c}
+    _write_manifest("split", used, [f"{PROCESSED}/{n}/meta.parquet" for n in used], t0)
 
 
 @app.command()
@@ -456,8 +491,12 @@ def evaluate(
     ),
 ) -> None:
     """Seed-averaged per-perturbation scores + F2 diagnostics -> results/summary/{scores.csv, model_table.csv, diagnosis.json}."""
-    from deltaaudit.eval.audit import run_evaluate
+    import json
 
+    from deltaaudit.eval.audit import run_evaluate
+    from deltaaudit.report.facts import study_facts
+
+    t0 = time.time()
     eval_cfg, sec_cfg = _phase8_configs()
     if not names and not all_:
         all_ = True
@@ -471,6 +510,10 @@ def evaluate(
     typer.echo(
         f"wrote {SUMMARY}/scores.csv ({len(out['scores'])} rows), model_table.csv, diagnosis.json"
     )
+    facts = study_facts(ROOT, ds)
+    (ROOT / SUMMARY / "study.json").write_text(json.dumps(facts, indent=2) + "\n")
+    inputs = _glob(*(f"results/{n}/*/**/scores.parquet" for n in ds))
+    _write_manifest("evaluate", {"eval": eval_cfg, "secondary": sec_cfg}, inputs, t0)
 
 
 @app.command()
@@ -480,18 +523,14 @@ def stats() -> None:
     """
     from deltaaudit.eval.audit import run_stats
 
+    t0 = time.time()
     eval_cfg, sec_cfg = _phase8_configs()
-    go_cfg = yaml.safe_load((ROOT / "configs" / "models.yaml").read_text())["go_graph"]
-    src = yaml.safe_load((ROOT / DATASET_DIR / "go.yaml").read_text())
-    gaf = (
-        ROOT
-        / "data/raw"
-        / src["name"]
-        / src["assets"][0]["id"]
-        / src["assets"][0]["filename"]
+    go_cfg, gaf, rungs = (
+        _yaml("models")["go_graph"],
+        _gaf_path(),
+        _yaml("ladder")["rungs"],
     )
-    rungs = yaml.safe_load((ROOT / "configs" / "ladder.yaml").read_text())["rungs"]
-    out = run_stats(ROOT, eval_cfg, sec_cfg, rungs, gaf, go_cfg)
+    out = run_stats(ROOT, eval_cfg, sec_cfg, rungs, ROOT / gaf, go_cfg)
     c = out["comparisons"]
     fam = c[(c.family == "primary") & (c.stratum == "")]
     for r in fam.itertuples():
@@ -499,6 +538,10 @@ def stats() -> None:
                    f"[{r.ci_lo:+.4f}, {r.ci_hi:+.4f}] p={r.p_raw:.4g} p_holm={r.p_holm:.4g}")  # fmt: skip
     typer.echo(
         f"wrote {SUMMARY}/comparisons.csv ({len(c)} rows), decisions.json, ladder.csv"
+    )
+    conf = {"eval": eval_cfg, "secondary": sec_cfg, "ladder": rungs, "go": go_cfg}
+    _write_manifest(
+        "stats", conf, [gaf, f"{SUMMARY}/scores.csv", f"{SUMMARY}/diagnosis.json"], t0
     )
 
 
@@ -515,35 +558,41 @@ def hvg_panels_cmd(
     """Phase 9: re-select the gene panel from all cells vs control + train cells (one fold),
     build both derived datasets and fit every single-perturbation model on that fold."""
     from deltaaudit.eval.sensitivity import fit_fold, hvg_panels
+    from deltaaudit.manifest import up_to_date
     from deltaaudit.pipeline import load_splits
 
+    t0 = time.time()
     eval_cfg, sec_cfg = _phase8_configs()
-    cfg = sec_cfg["sensitivity"]["hvg_reselection"]
-    models_cfg = yaml.safe_load((ROOT / "configs" / "models.yaml").read_text())
-    src = yaml.safe_load((ROOT / DATASET_DIR / "go.yaml").read_text())
-    gaf = (
-        ROOT
-        / "data/raw"
-        / src["name"]
-        / src["assets"][0]["id"]
-        / src["assets"][0]["filename"]
+    cfg, models_cfg, gaf = (
+        sec_cfg["sensitivity"]["hvg_reselection"],
+        _yaml("models"),
+        _gaf_path(),
     )
-    ds_cfg = load_configs([cfg["dataset"]], False)[0]
-    names = hvg_panels(ROOT, ds_cfg, cfg, load_splits(ROOT, cfg["dataset"]),
-                       models_cfg["go_graph"], models_cfg["learned"]["M3b"], gaf)  # fmt: skip
+    ds_cfg, base = load_configs([cfg["dataset"]], False)[0], cfg["dataset"]
+    conf = {"hvg": cfg, "models": models_cfg, "eval": eval_cfg, "dataset": ds_cfg}
+    inputs = [
+        gaf,
+        ds_cfg["h5ad"],
+        *_glob(f"{PROCESSED}/{base}/*.parquet", f"data/splits/{base}/fold_*.json"),
+    ]
+    built = all(
+        (ROOT / PROCESSED / n / "delta.parquet").exists()
+        for n in _hvg_names(cfg).values()
+    )
+    if built and up_to_date(
+        ROOT / "results/manifests/hvg-panels.json", ROOT, conf, inputs
+    ):
+        typer.echo("hvg-panels: up to date, skipped")
+        return
+    names = hvg_panels(ROOT, ds_cfg, cfg, load_splits(ROOT, base),
+                       models_cfg["go_graph"], models_cfg["learned"]["M3b"], ROOT / gaf)  # fmt: skip
     assert names == _hvg_names(cfg)
-    dev = pick_device() if device == "auto" else device
+    dev, seeds = pick_device() if device == "auto" else device, eval_cfg[
+        "learned_seeds"
+    ]
     for n in names.values():
-        fit_fold(
-            ROOT,
-            n,
-            eval_cfg,
-            models_cfg,
-            cfg["fold"],
-            eval_cfg["learned_seeds"],
-            dev,
-            typer.echo,
-        )
+        fit_fold(ROOT, n, eval_cfg, models_cfg, cfg["fold"], seeds, dev, typer.echo)
+    _write_manifest("hvg-panels", conf, inputs, t0)
     typer.echo(f"built and fitted {', '.join(names.values())} (fold {cfg['fold']})")
 
 
@@ -553,6 +602,7 @@ def sensitivity() -> None:
     Run `evaluate`, `stats` and `hvg-panels` first."""
     from deltaaudit.eval.sensitivity import run_sensitivity
 
+    t0 = time.time()
     eval_cfg, sec_cfg = _phase8_configs()
     names = _hvg_names(sec_cfg["sensitivity"]["hvg_reselection"])
     if not all(
@@ -562,4 +612,9 @@ def sensitivity() -> None:
             "HVG panels missing: run `deltaaudit hvg-panels` first"
         )
     run_sensitivity(ROOT, eval_cfg, sec_cfg, names)
+    inputs = [
+        f"{SUMMARY}/{f}" for f in ("scores.csv", "comparisons.csv", "diagnosis.json")
+    ]
+    inputs += _glob(*(f"results/{n}/*/**/scores.parquet" for n in names.values()))
+    _write_manifest("sensitivity", {"eval": eval_cfg, "secondary": sec_cfg}, inputs, t0)
     typer.echo((ROOT / SUMMARY / "sensitivity.md").read_text())

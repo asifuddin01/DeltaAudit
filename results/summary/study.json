@@ -1,0 +1,106 @@
+{
+  "n_bootstrap": 10000,
+  "bootstrap_seed": 20261109,
+  "alpha": 0.05,
+  "ci_pct": 95,
+  "n_seeds": 5,
+  "n_permutations": 3,
+  "n_family": 6,
+  "top_k_genes": 20,
+  "h1_margin": 0.05,
+  "h1_rho": 0.5,
+  "h2_fraction": 0.5,
+  "go": {
+    "release": "2026-08-05",
+    "aspects": [
+      "P",
+      "F",
+      "C"
+    ],
+    "exclude_evidence": [],
+    "top_k": 20,
+    "min_jaccard": 0.1,
+    "symmetrize": "max"
+  },
+  "cluster_cut": 0.8,
+  "max_epochs": 300,
+  "hidden": 256,
+  "hops": 2,
+  "hvg": {
+    "dataset": "replogle_k562",
+    "fold": 0,
+    "n_top": 2000,
+    "n_bins": 20
+  },
+  "datasets": {
+    "norman": {
+      "n_cells": 91205,
+      "n_genes": 5045,
+      "n_ctrl_cells": 7353,
+      "n_single": 105,
+      "n_double": 131,
+      "n_kept": 236,
+      "n_dropped": 0,
+      "min_cells": 30,
+      "n_folds": 5,
+      "n_train": 76,
+      "n_val": 8,
+      "n_test_min": 21,
+      "n_in_panel": 105,
+      "n_out_of_panel": 0,
+      "runs_at_epoch_cap": {
+        "M1": {
+          "n": 0,
+          "of": 25
+        },
+        "M2": {
+          "n": 0,
+          "of": 25
+        },
+        "M3": {
+          "n": 0,
+          "of": 75
+        },
+        "M3b": {
+          "n": 0,
+          "of": 25
+        }
+      }
+    },
+    "replogle_k562": {
+      "n_cells": 162751,
+      "n_genes": 5000,
+      "n_ctrl_cells": 10691,
+      "n_single": 1092,
+      "n_double": 0,
+      "n_kept": 1070,
+      "n_dropped": 22,
+      "min_cells": 30,
+      "n_folds": 5,
+      "n_train": 771,
+      "n_val": 85,
+      "n_test_min": 214,
+      "n_in_panel": 406,
+      "n_out_of_panel": 664,
+      "runs_at_epoch_cap": {
+        "M1": {
+          "n": 0,
+          "of": 25
+        },
+        "M2": {
+          "n": 19,
+          "of": 25
+        },
+        "M3": {
+          "n": 0,
+          "of": 75
+        },
+        "M3b": {
+          "n": 0,
+          "of": 25
+        }
+      }
+    }
+  },
+  "n_learned_runs": 300
+}

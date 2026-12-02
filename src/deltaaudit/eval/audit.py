@@ -67,7 +67,50 @@ def per_perturbation(
     pp = pp.merge(sys_cos[["condition", "sys_cos"]], on="condition", how="left")
     b3 = pp[(pp.model == "B3") & (pp.analysis_set == "all")]
     has = dict(zip(b3.condition, b3.fallback_to_mu == 0, strict=True))
-    return pp.assign(has_go_neighbour=pp.condition.map(has))
+    return pp.assign(
+        has_go_neighbour=pp.condition.map(has),
+        n_go_neighbours=pp.condition.map(go_neighbours(data, splits)),
+    )
+
+
+def go_neighbours(data: dict, splits: list[dict]) -> dict[str, int]:
+    """Per single test perturbation: GO neighbours of its target among the fold's train+val."""
+    nodes, adj = data["go"]
+    idx = {n: i for i, n in enumerate(nodes)}
+    node = lambda c: idx[data["meta"].at[c, "targets"][0]]  # noqa: E731
+    out = {}
+    for s in (s for s in splits if s["split_type"] == SINGLE):
+        fit = [node(c) for c in s["train"] + s["val"]]
+        n = np.diff(adj[[node(c) for c in s["test"]]][:, fit].tocsr().indptr)
+        out |= dict(zip(s["test"], n.tolist(), strict=True))
+    return out
+
+
+def go_strata(
+    pp: pd.DataFrame, comp: dict, n_bins: int, stats_cfg: dict
+) -> pd.DataFrame:
+    """Exploratory (BUILD_GUIDE Fig 5): one comparison by GO coverage. Strata = targets with no
+    GO neighbour, then quantile bins of the neighbour count (bins use the covariate only).
+    """
+    boot = (stats_cfg["bootstrap_B"], stats_cfg["bootstrap_seed"], stats_cfg["ci"])
+    w = _wide(pp, comp["metric"])
+    d = (w[comp["a"]] - w[comp["b"]]).dropna()
+    n = (
+        pp.drop_duplicates("condition")
+        .set_index("condition")
+        .n_go_neighbours.loc[d.index]
+    )
+    groups = [(0, 0, d[n == 0])]
+    for _, g in n[n > 0].groupby(
+        pd.qcut(n[n > 0], n_bins, duplicates="drop"), observed=True
+    ):
+        groups.append((int(g.min()), int(g.max()), d.loc[g.index]))
+    return pd.DataFrame(
+        [{"dataset": pp.dataset.iloc[0], "analysis_set": pp.analysis_set.iloc[0], "id": comp["id"],
+          "a": comp["a"], "b": comp["b"], "metric": comp["metric"], "neighbours_min": lo,
+          "neighbours_max": hi, **paired_test(x.to_numpy(), *boot)}
+         for lo, hi, x in groups if len(x)]
+    )  # fmt: skip
 
 
 def best_learned(root: Path, name: str, candidates: list[str]) -> dict:
@@ -125,6 +168,9 @@ def diagnose(
         "flipped_pairs_raw_vs_pspec": flips,
         "frac_of_noise_ceiling_pspec": _frac_ceiling(s),
         "mean_ceil_pspec": float(s[s.model == "B1"].ceil_pspec.mean()),
+        "frac_above_ceiling_pspec": {
+            m: float((g.pspec_r > g.ceil_pspec).mean()) for m, g in s.groupby("model")
+        },
         "n_undefined": {m: {k: int(v) for k, v in g[["raw_r", "pspec_r"]].isna().sum().items()}
                         for m, g in s.groupby("model")},  # fmt: skip
         "example": _example(
@@ -311,6 +357,16 @@ def run_stats(
     comps.to_csv(out / "comparisons.csv", index=False, float_format="%.6g")
     dec = {n: decisions(comps, diagnosis, eval_cfg, n) for n in names}
     dec["n_clusters"] = {n: len(set(c.values())) for n, c in clusters.items()}
+    cov = sec_cfg["go_strata"]
+    comp = next(c for c in eval_cfg["family"] if c["id"] == cov["comparison"])
+    strata = [
+        go_strata(
+            scores[(scores.dataset == n) & (scores.split_type == SINGLE) & (scores.analysis_set == "all")],
+            comp, cov["n_bins"], eval_cfg["statistics"],
+        )
+        for n in names
+    ]  # fmt: skip
+    pd.concat(strata).to_csv(out / "go_strata.csv", index=False, float_format="%.6g")
     (out / "decisions.json").write_text(json.dumps(dec, indent=2, default=float) + "\n")
     primary = eval_cfg["analysis_sets"]["primary"]
     sel = lambda n: scores[(scores.dataset == n) & (scores.split_type == SINGLE)  # noqa: E731
