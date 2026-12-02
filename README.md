@@ -2,6 +2,8 @@
 
 **What the metric hides: predicting unseen gene knockdowns**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24752503.svg)](https://doi.org/10.5281/zenodo.24752503)
+
 A pre-registered, leakage-checked audit of perturbation-response prediction on held-out CRISPRi knockdowns (Replogle et al. K562 essential), plus a controlled test of whether a gene-graph prior helps because of its biological content.
 
 The finding that simple baselines rival deep models is from Ahlmann-Eltze, Huber and Anders (*Nat Methods*), and the perturbation-specific metric follows Systema (Viñas Torné et al., *Nat Biotechnol*). This repo recomputes both and adds the graph-prior test.
@@ -68,6 +70,10 @@ Full write-up: [reports/writeup.md](reports/writeup.md). Pre-registration: [repo
 - `results/summary/`: every number in the write-up
 - `reports/`: pre-registration, write-up, site post, figures, templates
 - `docs/DECISIONS.md`: running log of decisions, corrections and deviations
+
+## Cite
+
+Uddin, Md Asif. *DeltaAudit: What the metric hides: predicting unseen gene knockdowns.* Zenodo. [doi for all versions](https://doi.org/10.5281/zenodo.24752503); [doi for `v1.0.1`](https://doi.org/10.5281/zenodo.24752504).
 
 ## Licence
 
