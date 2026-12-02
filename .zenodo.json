@@ -1,0 +1,25 @@
+{
+  "title": "DeltaAudit: What the metric hides: predicting unseen gene knockdowns",
+  "upload_type": "software",
+  "description": "<p>Code, pre-registration, split files and result tables for a pre-registered, leakage-checked audit of perturbation-response prediction on held-out CRISPRi knockdowns (Replogle et al. K562 essential, GEARS-processed), with a CRISPRa dataset (Norman et al.) as a replication. The audit separates the average perturbation effect from perturbation-specific skill and tests whether a Gene Ontology graph prior helps because of its biological content, using a label-shuffled null.</p><p>The findings that simple baselines rival deep models (Ahlmann-Eltze, Huber and Anders) and that common metrics reward systematic variation (Systema, Viñas Torné et al.) are not new here; they are recomputed. Raw data are not redistributed; they are downloaded and checked against pinned SHA-256 hashes. The code is under the MIT licence; the data keep their own licences (data/SOURCES.md).</p>",
+  "creators": [
+    {"name": "Uddin, Md Asif"}
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "Perturb-seq",
+    "CRISPRi",
+    "perturbation response prediction",
+    "benchmark",
+    "pre-registration",
+    "Gene Ontology",
+    "graph neural network"
+  ],
+  "related_identifiers": [
+    {"identifier": "10.1038/s41592-025-02772-6", "relation": "cites", "scheme": "doi"},
+    {"identifier": "10.1038/s41587-025-02777-8", "relation": "cites", "scheme": "doi"},
+    {"identifier": "10.1016/j.cell.2022.05.013", "relation": "cites", "scheme": "doi"},
+    {"identifier": "10.1126/science.aax4438", "relation": "cites", "scheme": "doi"}
+  ]
+}

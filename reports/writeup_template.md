@@ -83,7 +83,7 @@ Exploratory: C5 by the number of GO neighbours among training perturbations.
 
 ### 5.5 Validation ladder
 
-Rungs: {t[rungs]}. A rung needs its {study[ci_pct]}% CI on the right side of zero. L7 needs the same direction on Norman. This is a reporting frame, not Holm-gated. Rung names are placeholders until the scoping review's ladder replaces them.
+Rungs: {t[rungs]}. A rung needs its {study[ci_pct]}% CI on the right side of zero. L7 needs the same direction on Norman. This is a reporting frame, not Holm-gated.
 
 {t[ladder]}
 

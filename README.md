@@ -69,4 +69,6 @@ Full write-up: [reports/writeup.md](reports/writeup.md). Pre-registration: [repo
 - `reports/`: pre-registration, write-up, site post, figures, templates
 - `docs/DECISIONS.md`: running log of decisions, corrections and deviations
 
-Data licences and citations are in `data/SOURCES.md`.
+## Licence
+
+The code is under the MIT licence (`LICENSE`). The data keep their own licences; see `data/SOURCES.md` for those and for the citations.

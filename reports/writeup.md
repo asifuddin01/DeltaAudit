@@ -106,7 +106,7 @@ Exploratory: C5 by the number of GO neighbours among training perturbations.
 
 ### 5.5 Validation ladder
 
-Rungs: L0 Integrity; L1 Fit; L2 Beats no-change; L3 Beats the mean; L4 Specific signal; L5 Beats linear; L6 Prior content matters; L7 Replicates. A rung needs its 95% CI on the right side of zero. L7 needs the same direction on Norman. This is a reporting frame, not Holm-gated. Rung names are placeholders until the scoping review's ladder replaces them.
+Rungs: L0 Integrity; L1 Fit; L2 Beats no-change; L3 Beats the mean; L4 Specific signal; L5 Beats linear; L6 Prior content matters; L7 Replicates. A rung needs its 95% CI on the right side of zero. L7 needs the same direction on Norman. This is a reporting frame, not Holm-gated.
 
 | Model | L0 | L1 | L2 | L3 | L4 | L5 | L6 | L7 | Highest rung (continuous) |
 |---|---|---|---|---|---|---|---|---|---|
