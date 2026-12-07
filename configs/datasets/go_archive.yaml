@@ -2,7 +2,8 @@ name: go_archive
 description: >-
   Archived Gene Ontology releases for the provenance study (paper/, Stage 4): the first release of
   every year from 2005 to 2026 with a human GAF (rewinding curve), the last release before the
-  Replogle screens (2021-12-15) and before the Nadig screens (2024-06-17), and the last release
+  Replogle screens (2021-12-15) and before the Nadig screens (2024-04-24, the last before their GEO
+  release of 2024-05-05; 2024-06-17, the last before their preprint, was taken first), and the last release
   under the old file name goa_human.gaf.gz (2026-05-19), with the go-basic.obo of those three.
   Not used by the released DeltaAudit pipeline.
 assets:
@@ -144,6 +145,12 @@ assets:
     archive: false
     licence: CC BY 4.0
     citation: Gene Ontology Consortium, The Gene Ontology knowledgebase in 2023, Genetics 224:iyad031 (2023) doi:10.1093/genetics/iyad031.
+  - id: goa_human_2024-04-24
+    url: "https://release.geneontology.org/2024-04-24/annotations/goa_human.gaf.gz"
+    filename: goa_human.gaf.gz
+    archive: false
+    licence: CC BY 4.0
+    citation: Gene Ontology Consortium, The Gene Ontology knowledgebase in 2023, Genetics 224:iyad031 (2023) doi:10.1093/genetics/iyad031.
   - id: goa_human_2024-06-17
     url: "https://release.geneontology.org/2024-06-17/annotations/goa_human.gaf.gz"
     filename: goa_human.gaf.gz
@@ -158,6 +165,12 @@ assets:
     citation: Gene Ontology Consortium, The Gene Ontology knowledgebase in 2023, Genetics 224:iyad031 (2023) doi:10.1093/genetics/iyad031.
   - id: go_basic_obo_2021-12-15
     url: "https://release.geneontology.org/2021-12-15/ontology/go-basic.obo"
+    filename: go-basic.obo
+    archive: false
+    licence: CC BY 4.0
+    citation: Gene Ontology Consortium, The Gene Ontology knowledgebase in 2023, Genetics 224:iyad031 (2023) doi:10.1093/genetics/iyad031.
+  - id: go_basic_obo_2024-04-24
+    url: "https://release.geneontology.org/2024-04-24/ontology/go-basic.obo"
     filename: go-basic.obo
     archive: false
     licence: CC BY 4.0

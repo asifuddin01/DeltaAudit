@@ -32,7 +32,7 @@ Gene Ontology human annotations (GAF 2.2), dated release 2026-08-05. Newer GO re
 
 ## go_archive
 
-Archived Gene Ontology releases for the provenance study (paper/, Stage 4): the first release of every year from 2005 to 2026 with a human GAF (rewinding curve), the last release before the Replogle screens (2021-12-15) and before the Nadig screens (2024-06-17), and the last release under the old file name goa_human.gaf.gz (2026-05-19), with the go-basic.obo of those three. Not used by the released DeltaAudit pipeline.
+Archived Gene Ontology releases for the provenance study (paper/, Stage 4): the first release of every year from 2005 to 2026 with a human GAF (rewinding curve), the last release before the Replogle screens (2021-12-15) and before the Nadig screens (2024-04-24, the last before their GEO release of 2024-05-05; 2024-06-17, the last before their preprint, was taken first), and the last release under the old file name goa_human.gaf.gz (2026-05-19), with the go-basic.obo of those three. Not used by the released DeltaAudit pipeline.
 
 ### `goa_human_2005-01-01`
 
@@ -264,6 +264,16 @@ Archived Gene Ontology releases for the provenance study (paper/, Stage 4): the 
 - SHA-256: `21d93fd4cf647894ea72dc8d7c2411d50b2d57308de3a019e2555d09711bc7ef`
 - MD5: `8ca3f042043c477f2c35ce9b770ddf61`
 
+### `goa_human_2024-04-24`
+
+- URL: <https://release.geneontology.org/2024-04-24/annotations/goa_human.gaf.gz>
+- Licence: CC BY 4.0
+- Citation: Gene Ontology Consortium, The Gene Ontology knowledgebase in 2023, Genetics 224:iyad031 (2023) doi:10.1093/genetics/iyad031.
+- Downloaded (UTC): 2026-12-07T09:03:44+00:00
+- Size: 11,915,518 bytes
+- SHA-256: `e2907d67519ac79232581bc356c3a9a02e6811bc90e7690b6c7b0d4c03ddb97f`
+- MD5: `254193de4298cc3957eab52152b7568e`
+
 ### `goa_human_2024-06-17`
 
 - URL: <https://release.geneontology.org/2024-06-17/annotations/goa_human.gaf.gz>
@@ -293,6 +303,16 @@ Archived Gene Ontology releases for the provenance study (paper/, Stage 4): the 
 - Size: 30,917,294 bytes
 - SHA-256: `1ce9dcc9835de8cb7ea670b009c3ea07285aed45a3fb07b98b49ba0b208d944a`
 - MD5: `430714204a0a84b386d0a491e0d8342b`
+
+### `go_basic_obo_2024-04-24`
+
+- URL: <https://release.geneontology.org/2024-04-24/ontology/go-basic.obo>
+- Licence: CC BY 4.0
+- Citation: Gene Ontology Consortium, The Gene Ontology knowledgebase in 2023, Genetics 224:iyad031 (2023) doi:10.1093/genetics/iyad031.
+- Downloaded (UTC): 2026-12-07T09:03:51+00:00
+- Size: 31,243,132 bytes
+- SHA-256: `042c531a83b0543a49bec2eeb93790174fd8b8f10a9d7c01d587f22ed6f01c88`
+- MD5: `c46cf3a35ebd5c0628f1a53bcb5344de`
 
 ### `go_basic_obo_2024-06-17`
 

@@ -25,6 +25,13 @@
       "sha256": "1ce9dcc9835de8cb7ea670b009c3ea07285aed45a3fb07b98b49ba0b208d944a",
       "url": "https://release.geneontology.org/2021-12-15/ontology/go-basic.obo"
     },
+    "go_basic_obo_2024-04-24": {
+      "bytes": 31243132,
+      "downloaded_utc": "2026-12-07T09:03:51+00:00",
+      "md5": "c46cf3a35ebd5c0628f1a53bcb5344de",
+      "sha256": "042c531a83b0543a49bec2eeb93790174fd8b8f10a9d7c01d587f22ed6f01c88",
+      "url": "https://release.geneontology.org/2024-04-24/ontology/go-basic.obo"
+    },
     "go_basic_obo_2024-06-17": {
       "bytes": 31238841,
       "downloaded_utc": "2026-12-04T04:04:16+00:00",
@@ -185,6 +192,13 @@
       "md5": "2ea4cef8f75f03c170db8ef5711d93ab",
       "sha256": "3ccc83fe9e18f8c41374787b0cd3b4fb9737a849096b1be5b9f1d3de9ffa7d27",
       "url": "https://release.geneontology.org/2024-01-17/annotations/goa_human.gaf.gz"
+    },
+    "goa_human_2024-04-24": {
+      "bytes": 11915518,
+      "downloaded_utc": "2026-12-07T09:03:44+00:00",
+      "md5": "254193de4298cc3957eab52152b7568e",
+      "sha256": "e2907d67519ac79232581bc356c3a9a02e6811bc90e7690b6c7b0d4c03ddb97f",
+      "url": "https://release.geneontology.org/2024-04-24/annotations/goa_human.gaf.gz"
     },
     "goa_human_2024-06-17": {
       "bytes": 12683756,

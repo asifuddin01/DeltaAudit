@@ -144,6 +144,18 @@ for _g, _s in CTX["dates"]["screens"].items():
     _before = [r for r in _near if r < _pub]
     CTX["pub"][_g] = {"public": _pub, "data_release": _rel, "last": _before[-1] if _before else None,
                       "next": next((r for r in _near if r >= _pub), None), "earlier_by_data": bool(_rel and _rel < _s["first_public"])}  # fmt: skip
+# the pre-screen releases follow the public dates (decision of 2026-12-07); go_archive.json dated them by the preprints
+CTX["go"]["last_before_preprint"] = {
+    k: dict(v) for k, v in CTX["go"]["last_before"].items()
+}
+for _g in ("replogle", "nadig"):
+    CTX["go"]["last_before"][_g]["release"] = CTX["pub"][_g]["last"]
+    _f = (
+        P.parent
+        / f"data/raw/go_archive/goa_human_{CTX['pub'][_g]['last']}/goa_human.gaf.gz"
+    )
+    assert _f.exists(), f"pre-screen release of {_g} not downloaded"
+    CTX["go"]["last_before"][_g]["mb"] = round(_f.stat().st_size / 1e6, 1)
 # the hashed gate scripts (section 3.15): the list, its own hash, and whether every file still matches
 _hl = (P / "analysis/gates/HASHES.sha256").read_text().split("\n")
 _hl = [x.split("  ", 1) for x in _hl if x.strip()]
@@ -505,8 +517,10 @@ def check_claims() -> None:
     assert CTX["sp_mix"] <= 24 < CTX["tim_mix"], "compute budget: sparse fits, E10 dense did not"  # fmt: skip
     sp = CTX["sp"]
     assert not CTX["hashes"]["stale"], f"gate scripts changed after hashing: {CTX['hashes']['stale']}"  # fmt: skip
-    for _g, _r in (("replogle", "2021-12-15"), ("nadig", "2024-06-17")):
+    gates_src = (P / "analysis/gates.py").read_text()
+    for _g, _r in (("replogle", "2021-12-15"), ("nadig", "2024-04-24")):
         assert CTX["pub"][_g]["last"] == _r == CTX["go"]["last_before"][_g]["release"], f"pre-screen release of {_g}"  # fmt: skip
+        assert f"goa_human_{_r}/goa_human.gaf.gz" in gates_src, f"gates.py reads the pre-screen release of {_g}"  # fmt: skip
     g10 = CTX["dry"]["g10"]
     assert g10["RQ2"]["within"] and not g10["RQ2"]["matched_removal_sensitivity"]["within"] and g10["RQ3"]["within"], "Amendment 10 balance"  # fmt: skip
     assert g10["RQ2"]["pairs_removed"] == CTX["ach"]["per_release"]["goa_human_2021-12-15"]["late_pairs"] == CTX["rqb"]["late_pairs"], "one restriction"  # fmt: skip

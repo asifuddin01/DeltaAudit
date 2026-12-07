@@ -1,6 +1,7 @@
 5e40556eb59bb767f3396ba8c080f64c777903ffca9102345fdc35662a2e0282  data/raw/corum/corum_human_5.3/corum_humanComplexes_5.3.txt
 a0afba19dfb1f8fa996bc1bdcd61fd0c9bd4cf0d2bf2509d09ac86993c0e70a2  data/raw/go/go_human_gaf_2026-08-05/HUMAN-uniprot.gaf.gz
 1ce9dcc9835de8cb7ea670b009c3ea07285aed45a3fb07b98b49ba0b208d944a  data/raw/go_archive/go_basic_obo_2021-12-15/go-basic.obo
+042c531a83b0543a49bec2eeb93790174fd8b8f10a9d7c01d587f22ed6f01c88  data/raw/go_archive/go_basic_obo_2024-04-24/go-basic.obo
 052250ec468b4acc7236edc13e17d39b5975e86990dd2d20b816516d7b17448d  data/raw/go_archive/go_basic_obo_2024-06-17/go-basic.obo
 923645000afcb1df0e72e252b64950b1c2bcc98c9393fec8c1dd1a0f7c9d4d77  data/raw/go_archive/go_basic_obo_2026-05-19/go-basic.obo
 d1b3e0910a467b30cef03ca27c65132e96660575626c4ee0a5cd164ede6a0a27  data/raw/go_archive/goa_human_2005-01-01/goa_human.gaf.gz
@@ -24,6 +25,7 @@ f400df6ba15ed7a14d9515abbe11bf9957b244dc4c7f82d7b8586f4c72298f6e  data/raw/go_ar
 c9e760106a69695e23d2e2b198b31739ae78ee7142da2f36f2b41f5a7c6a203c  data/raw/go_archive/goa_human_2022-01-13/goa_human.gaf.gz
 bdbaa79e247c39910e7fdbcf0e3a733be8c6413a3fdf0f0e505e2608afee6dcd  data/raw/go_archive/goa_human_2023-01-01/goa_human.gaf.gz
 3ccc83fe9e18f8c41374787b0cd3b4fb9737a849096b1be5b9f1d3de9ffa7d27  data/raw/go_archive/goa_human_2024-01-17/goa_human.gaf.gz
+e2907d67519ac79232581bc356c3a9a02e6811bc90e7690b6c7b0d4c03ddb97f  data/raw/go_archive/goa_human_2024-04-24/goa_human.gaf.gz
 a3255148daa387a6f20266175583d55daa6057b7a5a720009ab9d9ab2e8ef604  data/raw/go_archive/goa_human_2024-06-17/goa_human.gaf.gz
 09c7fc875b65f1b399b606684f7d7d12040c939e70b357835ffa93ca41d7361a  data/raw/go_archive/goa_human_2025-02-06/goa_human.gaf.gz
 938917f502ae4448babbcaf85019e4def54aaf6aa823b0a7ea894f4ad3da6ccb  data/raw/go_archive/goa_human_2026-01-23/goa_human.gaf.gz

@@ -23,7 +23,9 @@
    "source": "Crossref record of the preprint, https://doi.org/10.1101/2021.12.16.473013",
    "data_release": {
     "date": "2022-06-09",
-    "source": "figshare+ dataset 20029387 (10.25452/figshare.plus.20029387.v1), first online 2022-06-09 per the figshare API, checked 2026-12-07; the files of the screens used here come from it"
+    "source": "figshare+ dataset 20029387 (10.25452/figshare.plus.20029387.v1), first online 2022-06-09 per the figshare API, checked 2026-12-07; the files of the screens used here come from it",
+    "also_checked": "raw reads, SRA BioProject PRJNA831566 (SRP376262): first public 2022-04-26 per the ENA portal API (read in the built-in browser, 2026-12-07); the paper's processed-data website gwps.wi.mit.edu carries no date",
+    "sra_first_public": "2022-04-26"
    },
    "go_releases_near": {
     "dates": [
@@ -45,8 +47,9 @@
    "first_public": "2024-07-03",
    "source": "Crossref record of the preprint, https://doi.org/10.1101/2024.07.03.601903",
    "data_release": {
-    "date": "2024-06-23",
-    "source": "raw sequencing data on SRA, BioProject PRJNA1100571 (SRP501831, 'Transcriptome-wide characterization of genetic perturbations'): first public 2024-06-23 per the ENA portal API, checked 2026-12-07; the preprint's data availability names it with the processed GEO series GSE264667, whose own page could not be read automatically (a browser check), and GEO releases a series' SRA data with it"
+    "date": "2024-05-05",
+    "source": "GEO series GSE264667 (the authors' HepG2 and Jurkat single-cell h5ad files; this plan reads scPerturb's harmonized copies of them, Zenodo 13350497), 'Public on May 05, 2024', submitted Apr 23, 2024; read in the built-in browser of the Claude desktop app on 2026-12-07. Its raw reads, SRA BioProject PRJNA1100571 (SRP501831), are first public on 2024-06-23 per the ENA portal API; the preprint's data availability names both",
+    "sra_first_public": "2024-06-23"
    },
    "go_releases_near": {
     "dates": [

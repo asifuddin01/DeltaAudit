@@ -20,7 +20,7 @@ from graph_premise import ASPECTS
 BASE = Path("data/raw/go_archive/goa_human_2026-05-19/goa_human.gaf.gz")
 OBO = Path("data/raw/go_archive/go_basic_obo_2026-05-19/go-basic.obo")
 PRE = {"replogle": Path("data/raw/go_archive/goa_human_2021-12-15/goa_human.gaf.gz"),
-       "nadig": Path("data/raw/go_archive/goa_human_2024-06-17/goa_human.gaf.gz")}  # fmt: skip
+       "nadig": Path("data/raw/go_archive/goa_human_2024-04-24/goa_human.gaf.gz")}  # fmt: skip
 OUT = Path(__file__).with_name("archive_check.json")
 
 

@@ -13,13 +13,13 @@
    "genes_with_no_early_pair": 2,
    "genes_with_more_late_than_early": 86
   },
-  "goa_human_2024-06-17": {
+  "goa_human_2024-04-24": {
    "coverage": 0.9963,
-   "early_pairs": 16687,
-   "late_pairs": 3612,
-   "genes_with_a_late_pair": 909,
+   "early_pairs": 16663,
+   "late_pairs": 3636,
+   "genes_with_a_late_pair": 910,
    "genes_with_no_early_pair": 0,
-   "genes_with_more_late_than_early": 37
+   "genes_with_more_late_than_early": 39
   }
  }
 }

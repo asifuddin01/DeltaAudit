@@ -49,7 +49,7 @@ DISCOVERY_BULK = Path("data/raw/replogle_k562_essential_bulk/K562_essential_norm
 BASE = Path("data/raw/go_archive/goa_human_2026-05-19/goa_human.gaf.gz")
 OBO = Path("data/raw/go_archive/go_basic_obo_2026-05-19/go-basic.obo")
 PRE = {"replogle": Path("data/raw/go_archive/goa_human_2021-12-15/goa_human.gaf.gz"),
-       "nadig": Path("data/raw/go_archive/goa_human_2024-06-17/goa_human.gaf.gz")}  # fmt: skip
+       "nadig": Path("data/raw/go_archive/goa_human_2024-04-24/goa_human.gaf.gz")}  # fmt: skip
 OUT = Path("paper/analysis/gates")
 SEED, N_FOLDS, N_NULL, B = 20261203, 5, 10, 10_000
 REPEATS, REPEATS_RQ1, N_MATCHED, N_PLACEBOS = 5, 20, 20, 20

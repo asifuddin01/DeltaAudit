@@ -140,3 +140,25 @@ def test_date_check_needs_the_pre_screen_release_to_be_the_last_before_the_publi
     assert not gates.date_check("2024-06-15", "2024-06-17", releases)["matches"]
     # a release on the public date itself is not before it
     assert gates.date_check("2024-06-17", "2024-06-17", releases)["matches"] is False
+
+
+def test_registered_pre_screen_releases_follow_the_recorded_public_dates():
+    """G2 on the real dates (no raw files needed): each pre-screen release in gates.PRE is the
+    last GO release before the screen's public date, and its file is pinned."""
+    import json
+
+    root = Path(__file__).resolve().parents[1]
+    screens = json.loads((root / "paper/analysis/dates.json").read_text())["screens"]
+    pinned = (root / "data/checksums.sha256").read_text()
+    for group, path in gates.PRE.items():
+        d = screens[group]
+        public = gates.public_date(
+            d["first_public"], (d.get("data_release") or {}).get("date")
+        )
+        release = path.parent.name.split("_")[-1]
+        assert gates.date_check(public, release, d["go_releases_near"]["dates"])[
+            "matches"
+        ], group
+        assert f"  {path.as_posix()}\n" in pinned, f"{path} not pinned"
+    # the GEO release (2024-05-05) is earlier than the Nadig preprint and its SRA reads
+    assert gates.PRE["nadig"].parent.name == "goa_human_2024-04-24"
