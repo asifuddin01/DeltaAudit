@@ -135,6 +135,15 @@ CTX = {
 CTX["tests"] = {"n": len(re.findall(r"^def test_", (P.parent / "tests/test_provenance.py").read_text(), re.M))}  # fmt: skip
 CTX["tests_screens"] = {"n": len(re.findall(r"^def test_", (P.parent / "tests/test_screens.py").read_text(), re.M))}  # fmt: skip
 CTX["tests_gates"] = {"n": sum(len(re.findall(r"^def test_", (P.parent / f"tests/test_{m}.py").read_text(), re.M)) for m in ("gates", "nadig", "archive", "screens"))}  # fmt: skip
+# public dates (section 3.3, gate G2): the earlier of preprint and data release, and the GO releases around it
+CTX["pub"] = {}
+for _g, _s in CTX["dates"]["screens"].items():
+    _rel = (_s.get("data_release") or {}).get("date")
+    _pub = min(d for d in (_s["first_public"], _rel) if d)
+    _near = sorted(_s.get("go_releases_near", {}).get("dates", []))
+    _before = [r for r in _near if r < _pub]
+    CTX["pub"][_g] = {"public": _pub, "data_release": _rel, "last": _before[-1] if _before else None,
+                      "next": next((r for r in _near if r >= _pub), None), "earlier_by_data": bool(_rel and _rel < _s["first_public"])}  # fmt: skip
 # the hashed gate scripts (section 3.15): the list, its own hash, and whether every file still matches
 _hl = (P / "analysis/gates/HASHES.sha256").read_text().split("\n")
 _hl = [x.split("  ", 1) for x in _hl if x.strip()]
@@ -496,6 +505,8 @@ def check_claims() -> None:
     assert CTX["sp_mix"] <= 24 < CTX["tim_mix"], "compute budget: sparse fits, E10 dense did not"  # fmt: skip
     sp = CTX["sp"]
     assert not CTX["hashes"]["stale"], f"gate scripts changed after hashing: {CTX['hashes']['stale']}"  # fmt: skip
+    for _g, _r in (("replogle", "2021-12-15"), ("nadig", "2024-06-17")):
+        assert CTX["pub"][_g]["last"] == _r == CTX["go"]["last_before"][_g]["release"], f"pre-screen release of {_g}"  # fmt: skip
     g10 = CTX["dry"]["g10"]
     assert g10["RQ2"]["within"] and not g10["RQ2"]["matched_removal_sensitivity"]["within"] and g10["RQ3"]["within"], "Amendment 10 balance"  # fmt: skip
     assert g10["RQ2"]["pairs_removed"] == CTX["ach"]["per_release"]["goa_human_2021-12-15"]["late_pairs"] == CTX["rqb"]["late_pairs"], "one restriction"  # fmt: skip

@@ -109,10 +109,34 @@ def test_pc8_order_of_sizes():
 
 def test_planted_blocks_group_new_terms_and_copied_terms_as_papers_would():
     base = [{"a"}, {"b"}, {"c"}]
-    planted = [{"a", "PLANT:0:0", "PLANT:0:1"}, {"b", "PLANT:0:0", "a"}, {"c", "PLANT:0:1"}]
+    planted = [
+        {"a", "PLANT:0:0", "PLANT:0:1"},
+        {"b", "PLANT:0:0", "a"},
+        {"c", "PLANT:0:1"},
+    ]
     blocks = gates.planted_blocks(base, planted)
     assert {k: sorted(v) for k, v in blocks.items()} == {
         "PLANT:0:0": [(0, "PLANT:0:0"), (1, "PLANT:0:0")],
         "PLANT:0:1": [(0, "PLANT:0:1"), (2, "PLANT:0:1")],
         "COPY:1": [(1, "a")],
     }
+
+
+def test_public_date_is_the_earlier_of_preprint_and_data_release():
+    assert gates.public_date("2024-07-03", "2024-06-23") == "2024-06-23"
+    assert gates.public_date("2021-12-17", "2022-06-09") == "2021-12-17"
+    assert gates.public_date("2021-12-17", None) == "2021-12-17"
+
+
+def test_date_check_needs_the_pre_screen_release_to_be_the_last_before_the_public_date():
+    releases = ["2024-04-24", "2024-06-10", "2024-06-17", "2024-09-08"]
+    ok = gates.date_check("2024-06-23", "2024-06-17", releases)
+    assert ok == {"public_date": "2024-06-23", "last_release_before": "2024-06-17", "next_release": "2024-09-08", "matches": True}  # fmt: skip
+    # a data release before 2024-06-17 would move the pre-screen release back
+    assert (
+        gates.date_check("2024-06-15", "2024-06-17", releases)["last_release_before"]
+        == "2024-06-10"
+    )
+    assert not gates.date_check("2024-06-15", "2024-06-17", releases)["matches"]
+    # a release on the public date itself is not before it
+    assert gates.date_check("2024-06-17", "2024-06-17", releases)["matches"] is False

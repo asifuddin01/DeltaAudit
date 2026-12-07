@@ -273,6 +273,20 @@ def restriction_balance(gr: dict) -> dict:
     return out
 
 
+def public_date(preprint: str, data_release: str | None) -> str:
+    """Section 3.3: a screen's public date is the earlier of its preprint and its data release."""
+    return min(d for d in (preprint, data_release) if d)
+
+
+def date_check(public: str, pre_release: str, releases: list[str]) -> dict:
+    """G2: the registered pre-screen release must be the last GO release before the public date."""
+    before = [r for r in sorted(releases) if r < public]
+    after = [r for r in sorted(releases) if r >= public]
+    last = before[-1] if before else None
+    return {"public_date": public, "last_release_before": last, "next_release": after[0] if after else None,
+            "matches": last == pre_release}  # fmt: skip
+
+
 # --- the gates --------------------------------------------------------------------------
 def g9(screen: str) -> None:
     if screen in BULK:
@@ -297,16 +311,13 @@ def g2(screen: str) -> None:
         ar.covered(ar.accessions(nodes, rows, syn), set(_pre(group)[1])).mean()
     )
     dates = json.loads(Path("paper/analysis/dates.json").read_text())["screens"][group]
-    release = dates.get("data_release")
-    if release is None:
-        status = "open: the data release is not recorded in dates.json"
-    elif release["date"] >= dates["first_public"]:
-        status = "the preprint is earlier; the public date stands"
-    else:
-        status = "the data release is earlier: the public date and the pre-screen release must change"
+    release = (dates.get("data_release") or {}).get("date")
+    check = date_check(public_date(dates["first_public"], release), PRE[group].parent.name.split("_")[-1],
+                       dates["go_releases_near"]["dates"])  # fmt: skip
     write(f"G2_{screen}", {"screen": screen, "pre_screen_release": PRE[group].parent.name,
-                           "coverage": round(share, 4), "passes": share >= COVER, "public_date": dates["first_public"],
-                           "data_release": release, "date_check": status})  # fmt: skip
+                           "coverage": round(share, 4), "coverage_passes": share >= COVER,
+                           "preprint": dates["first_public"], "data_release": release, "dates": check,
+                           "passes": share >= COVER and check["matches"]})  # fmt: skip
 
 
 def g10(screen: str) -> None:

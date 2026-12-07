@@ -3,7 +3,20 @@
  "screens": {
   "norman": {
    "first_public": "2019-04-07",
-   "source": "Crossref record of the preprint, https://doi.org/10.1101/601096"
+   "source": "Crossref record of the preprint, https://doi.org/10.1101/601096",
+   "go_releases_near": {
+    "dates": [
+     "2019-01-01",
+     "2019-02-01",
+     "2019-03-10",
+     "2019-03-18",
+     "2019-04-17",
+     "2019-05-09",
+     "2019-06-01",
+     "2019-06-09"
+    ],
+    "source": "release directories of https://release.geneontology.org/ around the screen's dates, checked 2026-12-07"
+   }
   },
   "replogle": {
    "first_public": "2021-12-17",
@@ -11,12 +24,40 @@
    "data_release": {
     "date": "2022-06-09",
     "source": "figshare+ dataset 20029387 (10.25452/figshare.plus.20029387.v1), first online 2022-06-09 per the figshare API, checked 2026-12-07; the files of the screens used here come from it"
+   },
+   "go_releases_near": {
+    "dates": [
+     "2021-09-01",
+     "2021-10-26",
+     "2021-11-16",
+     "2021-12-15",
+     "2022-01-13",
+     "2022-03-10",
+     "2022-03-22",
+     "2022-05-16",
+     "2022-06-15",
+     "2022-07-01"
+    ],
+    "source": "release directories of https://release.geneontology.org/ around the screen's dates, checked 2026-12-07"
    }
   },
   "nadig": {
    "first_public": "2024-07-03",
    "source": "Crossref record of the preprint, https://doi.org/10.1101/2024.07.03.601903",
-   "data_release_note": "not yet recorded: to be looked up before G2 is run (the original deposit of the HepG2 and Jurkat screens, and scPerturb's Zenodo record 13350497)"
+   "data_release": {
+    "date": "2024-06-23",
+    "source": "raw sequencing data on SRA, BioProject PRJNA1100571 (SRP501831, 'Transcriptome-wide characterization of genetic perturbations'): first public 2024-06-23 per the ENA portal API, checked 2026-12-07; the preprint's data availability names it with the processed GEO series GSE264667, whose own page could not be read automatically (a browser check), and GEO releases a series' SRA data with it"
+   },
+   "go_releases_near": {
+    "dates": [
+     "2024-04-18",
+     "2024-04-24",
+     "2024-06-10",
+     "2024-06-17",
+     "2024-09-08"
+    ],
+    "source": "release directories of https://release.geneontology.org/ around the screen's dates, checked 2026-12-07"
+   }
   }
  },
  "string": {
