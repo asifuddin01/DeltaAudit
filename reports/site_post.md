@@ -49,6 +49,10 @@ The smaller Norman dataset tells a weaker story. Most directions repeat, but the
 - GO similarity is not causal, and well-studied genes have richer annotations.
 - I tested one small network with fixed settings. Removing its training cap changed almost nothing, but a better-tuned network might do more.
 - One step happened out of order. The rule for choosing the best learned model used validation data only, but I computed it after seeing test scores. It is listed with the other deviations in the write-up.
+- Some of this is less new than I first wrote. Other groups had already compared real graphs with shuffled or rewired ones (TxPert, Ni et al., scLong, GeneGeoFlow), shown that a simple neighbour average keeps up with the network (Fawkes et al.), and pre-registered their evaluations (Shoeibi and Yousefi; Weidener et al.).
+- The headline correlation can be inflated by the shared control (Nicol et al.); the perturbation-specific score avoids that for these predictors, but it shares the training mean, which is why "nothing changes" scores above zero on it.
+- My noise ceiling is not simply conservative: halving the cells makes it so, but shared clones can push the other way (Huang).
+- Random splits leave close relatives of a test gene in training, and the GO release I used is newer than both screens. A follow-up study tests whether either matters.
 
 ## Reproduce it
 
@@ -65,3 +69,12 @@ Every number above is filled in by code from the result files. The write-up with
 - Viñas Torné R, et al. Systema. *Nat Biotechnol* 44, 1050–1059 (online 2025). doi:10.1038/s41587-025-02777-8
 - Replogle JM, et al. *Cell* 185, 2559–2575 (2022). doi:10.1016/j.cell.2022.05.013
 - Norman TM, et al. *Science* 365, 786–793 (2019). doi:10.1126/science.aax4438
+- Wenkel F, et al. TxPert. *Nat Biotechnol* (2026). doi:10.1038/s41587-026-03113-4
+- Ni J, et al. *Comput Biol Chem* 126, 109480 (2027). doi:10.1016/j.compbiolchem.2026.109480
+- Bai D, et al. scLong. *Nat Commun* 17, 2380 (2026). doi:10.1038/s41467-026-69102-y
+- Li Q, et al. arXiv:2608.06824 (2026)
+- Fawkes J, et al. arXiv:2606.08816 (2026)
+- Shoeibi M, Yousefi N. arXiv:2608.00152 (2026)
+- Weidener L, et al. VCBench. bioRxiv (2026). doi:10.64898/2026.06.18.733146
+- Nicol PB, et al. bioRxiv (2026). doi:10.64898/2026.05.07.723486
+- Huang X. arXiv:2610.32962 (2026)

@@ -6,7 +6,7 @@
 
 A pre-registered, leakage-checked audit of perturbation-response prediction on held-out CRISPRi knockdowns (Replogle et al. K562 essential), plus a controlled test of whether a gene-graph prior helps because of its biological content.
 
-The finding that simple baselines rival deep models is from Ahlmann-Eltze, Huber and Anders (*Nat Methods*), and the perturbation-specific metric follows Systema (Viñas Torné et al., *Nat Biotechnol*). This repo recomputes both and adds the graph-prior test.
+The finding that simple baselines rival deep models is from Ahlmann-Eltze, Huber and Anders (*Nat Methods*), and the perturbation-specific metric follows Systema (Viñas Torné et al., *Nat Biotechnol*). This repo recomputes both and repeats, pre-registered and on a perturbation-specific metric, the shuffled-graph control that earlier work used (TxPert and others; see the caveats below).
 
 ## Quick start
 
@@ -73,6 +73,30 @@ The same comparisons over all 1,070 knockdowns (registered secondary set). B2 ca
 Full write-up: [reports/writeup.md](reports/writeup.md). Pre-registration: [reports/preregistration.md](reports/preregistration.md). Decision log: [docs/DECISIONS.md](docs/DECISIONS.md).
 
 <!-- results:end -->
+
+## Caveats added after release
+
+Added in December 2026, after a structured review of the literature for the follow-up study; the results above are unchanged.
+
+1. **The shuffled-graph test is not new in kind.** Rewired, permuted or random graphs were used before, by TxPert (Wenkel et al., 2026), Ni et al. (2027, degree-matched), scLong (Bai et al., 2026) and GeneGeoFlow (Li et al., 2026). The label-permutation and rewired nulls here are a pre-registered replication on a perturbation-specific metric.
+2. **The neighbour average matching the network is not new.** Fawkes et al. (2026) reported it first, on four cell lines.
+3. **Pre-registration is not a first** in this field (Shoeibi and Yousefi, 2026; Weidener et al., 2026).
+4. **raw_r is exposed to shared-control inflation** (Nicol et al., 2026). pspec_r is not exposed to control noise for predictions that are weighted means of training responses, because the control cancels in both prediction and truth; it does share the training mean between prediction and truth, which is why the no-change baseline scores above zero on it.
+5. **The split-half ceiling is not simply conservative.** It is conservative with respect to cell number, but shared clones push the other way (Huang, 2026), so the direction of the net bias is not known here.
+6. **Random splits leave near-duplicates in training.** Most held-out genes share a GO cluster with a training gene, so scores under random splits partly measure interpolation within known complexes. The follow-up study tests this directly (RQ1).
+7. **The GO graph is later than both screens.** The release used (August 2026) postdates the Norman (2019) and Replogle (2021) screens, so it may contain knowledge learned from them. The follow-up study tests whether that matters (RQ2).
+
+References:
+
+- Wenkel F, et al. TxPert: using multiple knowledge graphs for prediction of transcriptomic perturbation effects. *Nat Biotechnol* (2026). [doi](https://doi.org/10.1038/s41587-026-03113-4)
+- Ni J, et al. Benchmarking biological knowledge-graph priors against single-cell foundation models for Perturb-seq prediction. *Comput Biol Chem* (2027). [doi](https://doi.org/10.1016/j.compbiolchem.2026.109480)
+- Bai D, et al. scLong: a billion-parameter foundation model for capturing long-range gene context in single-cell transcriptomics. *Nat Commun* (2026). [doi](https://doi.org/10.1038/s41467-026-69102-y)
+- Li Q, et al. Control-anchored residual flow matching conditioned on gene geometry for virtual cell perturbation modeling. arXiv (2026). [arXiv](https://arxiv.org/abs/2608.06824)
+- Fawkes J, et al. Knowledge graphs and reasoning LLMs for finding simple yet effective transcriptomic perturbation predictors. arXiv (2026). [arXiv](https://arxiv.org/abs/2606.08816)
+- Shoeibi M, Yousefi N. Can we trust in-distribution success? Locked evaluation reveals transfer failure and sampling-depth entanglement in CRISPRi perturbation prediction. arXiv (2026). [arXiv](https://arxiv.org/abs/2608.00152)
+- Weidener L, et al. VCBench: a multi-dimensional benchmark for single-cell foundation models. bioRxiv (2026). [doi](https://doi.org/10.64898/2026.06.18.733146)
+- Nicol PB, et al. Spurious correlation inflates performance in single-cell perturbation prediction. bioRxiv (2026). [doi](https://doi.org/10.64898/2026.05.07.723486)
+- Huang X. Shared clones make random cell halves look reproducible in pooled screens. arXiv (2026). [arXiv](https://arxiv.org/abs/2610.32962)
 
 ## Layout
 
