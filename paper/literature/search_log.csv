@@ -1,0 +1,60 @@
+source,query,string,hits,records_kept,error,date
+EuropePMC,Q1_methods,"(""Perturb-seq"" OR ""single-cell perturbation"" OR ""genetic perturbation"" OR ""gene perturbation"" OR ""transcriptional perturbation"") AND (TITLE_ABS:predict*) AND (TITLE_ABS:unseen OR TITLE_ABS:""held-out"" OR TITLE_ABS:generaliz*)",207,100,,2026-12-03
+EuropePMC,Q2_benchmarks,"TITLE_ABS:perturbation AND TITLE_ABS:(benchmark* OR baseline*) AND TITLE_ABS:predict* AND TITLE_ABS:(""single-cell"" OR ""Perturb-seq"" OR transcriptom*)",268,100,,2026-12-03
+EuropePMC,Q3_prior,"(""Perturb-seq"" OR ""single-cell perturbation"" OR ""genetic perturbation"" OR ""gene perturbation"" OR ""transcriptional perturbation"") AND TITLE_ABS:predict* AND TITLE_ABS:(""Gene Ontology"" OR ""knowledge graph"" OR ""prior knowledge"" OR ""gene embeddings"" OR ""language model"")",103,100,,2026-12-03
+EuropePMC,Q4_metrics,"TITLE_ABS:perturbation AND TITLE_ABS:(metric* OR ""systematic variation"" OR ""mode collapse"") AND TITLE_ABS:(""Perturb-seq"" OR ""single-cell"") AND TITLE_ABS:(predict* OR evaluat*)",87,87,,2026-12-03
+EuropePMC,Q5_go_bias,"TITLE:(""Gene Ontology"" OR annotation* OR ""gene function"") AND TITLE_ABS:(bias* OR circular* OR confound*) AND TITLE_ABS:(""gene function prediction"" OR ""Gene Ontology"" OR ""study bias"" OR ""annotation bias"")",69,69,,2026-12-03
+EuropePMC,Q6_network_bias,"TITLE_ABS:(""degree bias"" OR ""study bias"" OR ""literature bias"" OR ""multifunctionality"" OR ""node degree"") AND TITLE_ABS:(""protein interaction"" OR ""gene network"" OR ""gene networks"" OR ""disease gene"" OR ""gene function"")",170,100,,2026-12-03
+EuropePMC,Q7_temporal,"TITLE_ABS:(""temporal holdout"" OR ""time-split"" OR ""temporal split"" OR ""time-delayed"" OR ""time-stamped"" OR ""time-lapse evaluation"") AND TITLE_ABS:(gene* OR protein*) AND TITLE_ABS:predict*",263,100,,2026-12-03
+arXiv,Q1_methods,"abs:perturbation AND abs:gene AND abs:unseen AND (abs:transcriptional OR abs:transcriptomic OR abs:""single-cell"" OR abs:""Perturb-seq"")",38,38,,2026-12-03
+arXiv,Q2_benchmarks,"abs:perturbation AND (abs:benchmark OR abs:benchmarking OR abs:baseline OR abs:baselines) AND (abs:""single-cell"" OR abs:""Perturb-seq"") AND abs:gene",68,68,,2026-12-03
+arXiv,Q3_prior,"abs:perturbation AND (abs:""Gene Ontology"" OR abs:""knowledge graph"" OR abs:""prior knowledge"" OR abs:""gene embeddings"") AND (abs:""single-cell"" OR abs:""Perturb-seq"" OR abs:transcriptomic)",20,20,,2026-12-03
+arXiv,Q4_metrics,"abs:perturbation AND (abs:metric OR abs:metrics OR abs:""systematic variation"" OR abs:""mode collapse"") AND (abs:""single-cell"" OR abs:""Perturb-seq"") AND abs:evaluation",12,12,,2026-12-03
+arXiv,Q5_go_bias,"abs:""Gene Ontology"" AND (abs:bias OR abs:circularity OR abs:leakage)",4,4,,2026-12-03
+arXiv,Q7_temporal,"(abs:""temporal holdout"" OR abs:""time-split"" OR abs:""temporal split"") AND (abs:gene OR abs:protein)",6,6,,2026-12-03
+OpenAlex,Q1_methods,predicting transcriptional response to unseen genetic perturbation Perturb-seq,872,100,,2026-12-03
+OpenAlex,Q2_benchmarks,benchmark perturbation effect prediction simple baselines single-cell foundation models,15613,100,,2026-12-03
+OpenAlex,Q3_prior,Gene Ontology knowledge graph prior perturbation prediction unseen genes,912,100,,2026-12-03
+OpenAlex,Q4_metrics,evaluation metrics single-cell perturbation response prediction systematic variation,44048,100,,2026-12-03
+OpenAlex,Q5_go_bias,Gene Ontology annotation bias circularity gene function prediction,5697,100,,2026-12-03
+OpenAlex,Q6_network_bias,node degree study bias protein interaction network gene prediction multifunctionality,2987,100,,2026-12-03
+OpenAlex,Q7_temporal,temporal holdout evaluation Gene Ontology function prediction information leakage,105,100,,2026-12-03
+EuropePMC full text,G1_evidence_codes,"(""perturbation prediction"" OR ""perturbation response prediction"" OR ""predicting perturbation"" OR ""perturbation effect prediction"" OR ""unseen perturbations"" OR ""unseen genetic perturbation"") AND (""Perturb-seq"" OR ""single-cell"") AND ""Gene Ontology"" AND (""evidence code"" OR ""evidence codes"" OR ""inferred from electronic annotation"" OR ""electronic annotations"")",1,,,2026-12-03
+EuropePMC full text,G2_dated_release,"(""perturbation prediction"" OR ""perturbation response prediction"" OR ""predicting perturbation"" OR ""perturbation effect prediction"" OR ""unseen perturbations"" OR ""unseen genetic perturbation"") AND (""Perturb-seq"" OR ""single-cell"") AND (""Gene Ontology"") AND (""temporal holdout"" OR ""time-split"" OR ""annotation date"" OR ""GO release"" OR ""before publication of"" OR ""temporal leakage"" OR ""knowledge cutoff"" OR ""information leakage"" OR ""knowledge leakage"")",5,,,2026-12-03
+EuropePMC full text,G3_annotation_bias,"(""perturbation prediction"" OR ""perturbation response prediction"" OR ""predicting perturbation"" OR ""perturbation effect prediction"" OR ""unseen perturbations"" OR ""unseen genetic perturbation"") AND (""Perturb-seq"" OR ""single-cell"") AND (""annotation bias"" OR ""study bias"" OR ""literature bias"" OR ""well-studied genes"" OR ""understudied genes"")",7,,,2026-12-03
+EuropePMC full text,G4_complex_holdout,"(""perturbation prediction"" OR ""perturbation response prediction"" OR ""predicting perturbation"" OR ""perturbation effect prediction"" OR ""unseen perturbations"" OR ""unseen genetic perturbation"") AND (""Perturb-seq"" OR ""single-cell"") AND (""CORUM"" OR ""protein complexes"" OR ""protein complex"") AND (""held-out"" OR ""hold-out"" OR holdout OR ""leave-one-complex"" OR disjoint)",10,,,2026-12-03
+EuropePMC full text,G5_graph_null,"(""perturbation prediction"" OR ""perturbation response prediction"" OR ""predicting perturbation"" OR ""perturbation effect prediction"" OR ""unseen perturbations"" OR ""unseen genetic perturbation"") AND (""Perturb-seq"" OR ""single-cell"") AND (""rewired"" OR ""degree-preserving"" OR ""label-permuted"" OR ""shuffled graph"" OR ""randomized graph"" OR ""random graph"")",12,,,2026-12-03
+EuropePMC full text,G6_circularity,"(""perturbation prediction"" OR ""perturbation response prediction"" OR ""predicting perturbation"" OR ""perturbation effect prediction"" OR ""unseen perturbations"" OR ""unseen genetic perturbation"") AND (""Perturb-seq"" OR ""single-cell"") AND (""circularity"" OR ""circular reasoning"") AND (""prior knowledge"" OR ""Gene Ontology"" OR ""knowledge graph"")",4,,,2026-12-03
+EuropePMC full text,G7_prereg,"(""perturbation prediction"" OR ""perturbation response prediction"" OR ""predicting perturbation"" OR ""perturbation effect prediction"" OR ""unseen perturbations"" OR ""unseen genetic perturbation"") AND (""Perturb-seq"" OR ""single-cell"") AND (preregistered OR ""pre-registered"" OR preregistration OR ""pre-registration"")",8,,,2026-12-03
+OpenAlex citing works,forward:gears,works citing 10.1038/s41587-023-01905-6,584,300,,2026-12-03
+OpenAlex citing works,forward:ahlmann,works citing 10.1038/s41592-025-02772-6,414,300,,2026-12-03
+OpenAlex citing works,forward:systema,works citing 10.1038/s41587-025-02777-8,160,160,,2026-12-03
+OpenAlex citing works,forward:csendes,works citing 10.1186/s12864-025-11600-2,94,94,,2026-12-03
+OpenAlex citing works,forward:txpertNB,works citing 10.1038/s41587-026-03113-4,59,59,,2026-12-03
+OpenAlex citing works,forward:rogers,works citing 10.1093/bioinformatics/btp122,61,61,,2026-12-03
+OpenAlex citing works,forward:gillis12,works citing 10.1371/journal.pcbi.1002444,242,242,,2026-12-03
+OpenAlex citing works,forward:schnoes,works citing 10.1371/journal.pcbi.1003063,140,140,,2026-12-03
+OpenAlex citing works,forward:tomczak,works citing 10.1038/s41598-018-23395-2,207,207,,2026-12-03
+OpenAlex citing works,forward:replogle,works citing 10.1016/j.cell.2022.05.013,685,300,,2026-12-03
+OpenAlex citing works,forward:norman,works citing 10.1126/science.aax4438,442,300,,2026-12-03
+IEEE Xplore (browser),IEEE1,gene perturbation prediction single-cell,16,16,,2026-12-03
+IEEE Xplore (browser),IEEE2,Gene Ontology annotation bias prediction,10,10,,2026-12-03
+IEEE Xplore (browser),IEEE3,"""Perturb-seq""",2,2,,2026-12-03
+IEEE Xplore (browser),IEEE4,"(""genetic perturbation"" OR ""gene perturbation"" OR ""gene knockout"") AND (transcriptom* OR ""gene expression"") AND predict* AND (""graph neural network"" OR ""knowledge graph"" OR ""gene ontology"")",2,2,,2026-12-03
+IEEE Xplore (browser),IEEE5,"(""gene ontology"") AND (""temporal holdout"" OR ""evidence code"" OR ""annotation bias"" OR ""data leakage"" OR ""study bias"")",2,2,,2026-12-03
+web search (standard),W01,Gene Ontology features random forest kNN baseline outperforms foundation models unseen perturbation prediction Perturb-seq benchmark,,,,2026-12-03
+web search (standard),W02,knowledge graph prior unseen gene perturbation prediction shuffled graph ablation TxPert GEARS randomised GO graph control,,,,2026-12-03
+web search (standard),W03,annotation bias Gene Ontology perturbation response prediction leakage GO annotations derived from CRISPR screens study bias evaluation,,,,2026-12-03
+web search (extended),W04,2026 bioRxiv arXiv perturbation prediction baselines nearest neighbor prior knowledge embeddings gene perturbation unseen genes systematic variation,,,,2026-12-03
+web search (extended),W05,"temporal holdout Gene Ontology release knowledge leakage gene perturbation effect prediction prior knowledge graph ""time-split"" evidence codes Perturb-seq",,,,2026-12-03
+web search (extended),W06,"""Gene Ontology"" annotation date or literature leakage in perturbation prediction LLM gene embeddings GenePT ""data leakage"" knowledge cutoff Perturb-seq unseen genes protein complex holdout",,,,2026-12-03
+web search (extended),W07,"gene perturbation prediction evaluation split by protein complex or pathway similarity train-test GO neighbours unseen genes generalization ""complex"" holdout Replogle 2026",,,,2026-12-03
+web search (standard),W08,"""Gene-level structure of prior knowledge and perturbation responses informs target-level predictability in prior-informed models""",,,,2026-12-03
+web search (standard),W09,"""Genetic Perturbation Prediction Models Fail Out-of-Distribution"" rigorous benchmark systematic evaluation EL-PERTURB",,,,2026-12-03
+web search (extended),W10,temporal leakage Gene Ontology knowledge graph prior unseen gene perturbation prediction Perturb-seq annotations recorded after the screen circularity,,,,2026-12-03
+web search (extended),W11,perturbation response prediction protein complex held-out split CORUM leakage unseen genes knowledge graph benefit GEARS Perturb-seq 2026,,,,2026-12-03
+web search (standard),W12,AssayBench De Brouwer 2026 benchmark CRISPR phenotypic screens gene prioritization temporal split language models,,,,2026-12-03
+web search (standard),W13,temporal split post-cutoff perturbation prediction Perturb-seq language model memorization leakage of published screen knowledge cutoff unseen gene,,,,2026-12-03
+web search (standard),W14,"Perturb-seq unseen perturbation prediction STRING evidence channels text-mining co-expression ablation ""knowledge graph"" leakage circular 2026",,,,2026-12-03
+web search (standard),W15,"leave-complex-out OR ""complex-level split"" OR ""pathway-level split"" Perturb-seq genetic perturbation prediction generalization CORUM held-out protein complexes benchmark",,,,2026-12-03
+web search (standard),W16,understudied genes perturbation response prediction annotation bias gene popularity PubMed stratified performance knowledge graph language model Perturb-seq,,,,2026-12-03

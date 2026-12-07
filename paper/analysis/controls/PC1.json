@@ -1,0 +1,117 @@
+{
+ "n_reps": 60,
+ "per_mixture": {
+  "0.0": {
+   "noise_sigma": 0.42,
+   "random_benefit": 0.4034,
+   "true_retained_share": 0.606,
+   "true_contrast": 0.0427,
+   "ci_coverage": 1.0,
+   "mean_bootstrap_se": 0.01134,
+   "sd_over_replicates": 0.00673,
+   "decisions": {
+    "below": 0.0,
+    "undecided": 0.0,
+    "above": 1.0
+   }
+  },
+  "0.25": {
+   "noise_sigma": 0.61,
+   "random_benefit": 0.4045,
+   "true_retained_share": 0.385,
+   "true_contrast": -0.0464,
+   "ci_coverage": 1.0,
+   "mean_bootstrap_se": 0.01251,
+   "sd_over_replicates": 0.00795,
+   "decisions": {
+    "below": 1.0,
+    "undecided": 0.0,
+    "above": 0.0
+   }
+  },
+  "0.5": {
+   "noise_sigma": 0.73,
+   "random_benefit": 0.4086,
+   "true_retained_share": 0.224,
+   "true_contrast": -0.1128,
+   "ci_coverage": 0.983,
+   "mean_bootstrap_se": 0.01431,
+   "sd_over_replicates": 0.00869,
+   "decisions": {
+    "below": 1.0,
+    "undecided": 0.0,
+    "above": 0.0
+   }
+  },
+  "0.75": {
+   "noise_sigma": 0.83,
+   "random_benefit": 0.4146,
+   "true_retained_share": 0.098,
+   "true_contrast": -0.1666,
+   "ci_coverage": 0.983,
+   "mean_bootstrap_se": 0.01617,
+   "sd_over_replicates": 0.00921,
+   "decisions": {
+    "below": 1.0,
+    "undecided": 0.0,
+    "above": 0.0
+   }
+  },
+  "1.0": {
+   "noise_sigma": 0.95,
+   "random_benefit": 0.4087,
+   "true_retained_share": -0.004,
+   "true_contrast": -0.2058,
+   "ci_coverage": 0.983,
+   "mean_bootstrap_se": 0.01766,
+   "sd_over_replicates": 0.00981,
+   "decisions": {
+    "below": 1.0,
+    "undecided": 0.0,
+    "above": 0.0
+   }
+  },
+  "0.1": {
+   "noise_sigma": 0.52,
+   "random_benefit": 0.4018,
+   "true_retained_share": 0.508,
+   "true_contrast": 0.0032,
+   "ci_coverage": 1.0,
+   "mean_bootstrap_se": 0.01159,
+   "sd_over_replicates": 0.00726,
+   "decisions": {
+    "below": 0.0,
+    "undecided": 0.983,
+    "above": 0.017
+   }
+  },
+  "0.12": {
+   "noise_sigma": 0.52,
+   "random_benefit": 0.4052,
+   "true_retained_share": 0.49,
+   "true_contrast": -0.0039,
+   "ci_coverage": 1.0,
+   "mean_bootstrap_se": 0.01176,
+   "sd_over_replicates": 0.00741,
+   "decisions": {
+    "below": 0.0,
+    "undecided": 1.0,
+    "above": 0.0
+   }
+  },
+  "0.15": {
+   "noise_sigma": 0.55,
+   "random_benefit": 0.4032,
+   "true_retained_share": 0.464,
+   "true_contrast": -0.0144,
+   "ci_coverage": 1.0,
+   "mean_bootstrap_se": 0.01187,
+   "sd_over_replicates": 0.00752,
+   "decisions": {
+    "below": 0.05,
+    "undecided": 0.95,
+    "above": 0.0
+   }
+  }
+ }
+}

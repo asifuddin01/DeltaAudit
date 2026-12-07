@@ -1,0 +1,89 @@
+{
+ "n_reps": 20,
+ "n_draws": 10,
+ "margin": 0.021,
+ "per_case": {
+  "RQ2": {
+   "pairs": 440,
+   "genes": 229,
+   "widening_sd": 0.00382,
+   "calibrated_by": 0.0,
+   "per_config": {
+    "1": {
+     "terms": 1,
+     "planted_genes": 110,
+     "planted_pairs": 440,
+     "mean_difference": -0.0028,
+     "sd_over_replicates": 0.0023,
+     "share_of_margin": 0.136,
+     "concludes_equivalent": 1.0,
+     "difference_detected": 0.0,
+     "mean_widened_se": 0.00435
+    },
+    "3": {
+     "terms": 3,
+     "planted_genes": 37,
+     "planted_pairs": 444,
+     "mean_difference": -0.0044,
+     "sd_over_replicates": 0.0032,
+     "share_of_margin": 0.21,
+     "concludes_equivalent": 1.0,
+     "difference_detected": 0.1,
+     "mean_widened_se": 0.00455
+    },
+    "10": {
+     "terms": 10,
+     "planted_genes": 11,
+     "planted_pairs": 440,
+     "mean_difference": -0.0017,
+     "sd_over_replicates": 0.0013,
+     "share_of_margin": 0.083,
+     "concludes_equivalent": 1.0,
+     "difference_detected": 0.0,
+     "mean_widened_se": 0.00444
+    }
+   }
+  },
+  "RQ3": {
+   "pairs": 1160,
+   "genes": 424,
+   "widening_sd": 0.00228,
+   "calibrated_by": 0.0039,
+   "per_config": {
+    "1": {
+     "terms": 1,
+     "planted_genes": 290,
+     "planted_pairs": 1160,
+     "mean_difference": -0.0122,
+     "sd_over_replicates": 0.0017,
+     "share_of_margin": 0.579,
+     "concludes_equivalent": 0.8,
+     "difference_detected": 1.0,
+     "mean_widened_se": 0.00424
+    },
+    "3": {
+     "terms": 3,
+     "planted_genes": 97,
+     "planted_pairs": 1164,
+     "mean_difference": -0.0156,
+     "sd_over_replicates": 0.0024,
+     "share_of_margin": 0.741,
+     "concludes_equivalent": 0.15,
+     "difference_detected": 1.0,
+     "mean_widened_se": 0.00465
+    },
+    "10": {
+     "terms": 10,
+     "planted_genes": 29,
+     "planted_pairs": 1160,
+     "mean_difference": -0.0131,
+     "sd_over_replicates": 0.0042,
+     "share_of_margin": 0.622,
+     "concludes_equivalent": 0.55,
+     "difference_detected": 0.85,
+     "mean_widened_se": 0.00448
+    }
+   }
+  }
+ }
+}

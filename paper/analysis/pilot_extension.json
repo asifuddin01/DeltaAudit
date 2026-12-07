@@ -1,0 +1,71 @@
+{
+ "plan": "pilot_amendment_1.md",
+ "screen": "replogle_k562",
+ "level": 0.4197,
+ "n_clusters": 273,
+ "rq1_se_by_repeats": {
+  "5": 0.02571,
+  "20": 0.02591
+ },
+ "rq1_se_pilot": 0.02571,
+ "rq1_detectable_distance_by_repeats": {
+  "5": 0.172,
+  "20": 0.173
+ },
+ "cluster_subsamples": {
+  "0.5": {
+   "mean_se": 0.03226529043122048,
+   "rms_se": 0.03291227512788507,
+   "ratio_rms_to_sqrt_law": 0.8983460538971368
+  },
+  "0.75": {
+   "mean_se": 0.028325667553422473,
+   "rms_se": 0.028474168037808143,
+   "ratio_rms_to_sqrt_law": 0.9518805060481381
+  }
+ },
+ "slope_log_se_on_log_effective_clusters": -0.324,
+ "planning": [
+  {
+   "clusters": 273,
+   "one_screen": 0.173,
+   "four_screens_rho_0": 0.086,
+   "four_screens_rho_0.5": 0.137,
+   "four_screens_rho_1": 0.173
+  },
+  {
+   "clusters": 357,
+   "one_screen": 0.151,
+   "four_screens_rho_0": 0.076,
+   "four_screens_rho_0.5": 0.12,
+   "four_screens_rho_1": 0.151
+  },
+  {
+   "clusters": 450,
+   "one_screen": 0.135,
+   "four_screens_rho_0": 0.067,
+   "four_screens_rho_0.5": 0.106,
+   "four_screens_rho_1": 0.135
+  },
+  {
+   "clusters": 600,
+   "one_screen": 0.117,
+   "four_screens_rho_0": 0.058,
+   "four_screens_rho_0.5": 0.092,
+   "four_screens_rho_1": 0.117
+  }
+ ],
+ "dilution": {
+  "RQ2": {
+   "affected_share": 0.214,
+   "max_attainable_loss": 0.0898,
+   "ratio_to_margin": 4.3
+  },
+  "RQ3": {
+   "affected_share": 0.396,
+   "max_attainable_loss": 0.1663,
+   "ratio_to_margin": 7.9
+  }
+ },
+ "seconds": 172
+}

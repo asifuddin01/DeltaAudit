@@ -1,0 +1,117 @@
+{
+ "old_layout_2026-05-19": {
+  "mb": 15.0,
+  "header": [
+   "!gaf-version: 2.2",
+   "!",
+   "!generated-by: GOC",
+   "!",
+   "!date-generated: 2026-05-21T08:10",
+   "!",
+   "!Header from source association file:",
+   "!=================================",
+   "!",
+   "!generated-by: GOC",
+   "!",
+   "!date-generated: 2026-05-20T11:45"
+  ],
+  "rows": 906445,
+  "objects": 38924,
+  "protein_term_pairs": 337880,
+  "db": {
+   "UniProtKB": 858661,
+   "RNAcentral": 38226,
+   "ComplexPortal": 9558
+  },
+  "assigned_by": {
+   "IntAct": 257144,
+   "UniProt": 236584,
+   "Reactome": 93134,
+   "GO_Central": 69454,
+   "Ensembl": 57152,
+   "InterPro": 35426,
+   "BHF-UCL": 33021,
+   "RNAcentral": 29893
+  },
+  "evidence": {
+   "IPI": 292622,
+   "IEA": 194927,
+   "IDA": 118230,
+   "TAS": 110132,
+   "IBA": 67751,
+   "ISS": 35583,
+   "IMP": 27486,
+   "NAS": 25958,
+   "EXP": 15380,
+   "HDA": 9825,
+   "IGI": 2505,
+   "IC": 1527,
+   "ISA": 1440,
+   "HTP": 1134,
+   "IEP": 919,
+   "RCA": 470,
+   "ND": 300,
+   "HMP": 147,
+   "IKR": 46,
+   "HEP": 44,
+   "ISO": 16,
+   "ISM": 3
+  },
+  "not_rows": 1501
+ },
+ "new_layout_2026-08-05": {
+  "mb": 12.1,
+  "header": [
+   "!gaf-version: 2.2",
+   "!generated-by: UniProt",
+   "!date-generated: 2026-07-28 19:42",
+   "!go-version: http://purl.obolibrary.org/obo/go/releases/2026-07-26/extensions/go-plus.ofn"
+  ],
+  "rows": 910476,
+  "objects": 38902,
+  "protein_term_pairs": 338063,
+  "db": {
+   "UniProtKB": 862694,
+   "RNAcentral": 38224,
+   "ComplexPortal": 9558
+  },
+  "assigned_by": {
+   "IntAct": 256962,
+   "UniProt": 238630,
+   "Reactome": 94219,
+   "GO_Central": 70028,
+   "Ensembl": 57478,
+   "InterPro": 35467,
+   "BHF-UCL": 32996,
+   "RNAcentral": 29905
+  },
+  "evidence": {
+   "IPI": 292443,
+   "IEA": 196546,
+   "IDA": 118874,
+   "TAS": 111227,
+   "IBA": 68144,
+   "ISS": 35822,
+   "IMP": 27625,
+   "NAS": 25942,
+   "EXP": 15416,
+   "HDA": 9827,
+   "IGI": 2503,
+   "IC": 1558,
+   "ISA": 1440,
+   "HTP": 1134,
+   "IEP": 946,
+   "RCA": 470,
+   "ND": 300,
+   "HMP": 146,
+   "IKR": 48,
+   "HEP": 44,
+   "ISO": 18,
+   "ISM": 3
+  },
+  "not_rows": 1497
+ },
+ "ratio_rows": 1.004,
+ "ratio_mb": 0.807,
+ "ratio_pairs": 1.001
+}

@@ -1,0 +1,31 @@
+{
+ "plan": "pilot_amendment_4.md",
+ "screen": "replogle_k562",
+ "se": {
+  "RQ2": 0.00126,
+  "RQ3": 0.00197
+ },
+ "se_piloted_control": {
+  "RQ2": 0.00118,
+  "RQ3": 0.00189
+ },
+ "overlap_of_piloted_control": {
+  "RQ2": {
+   "affected_genes": 229,
+   "restricted_share_of_pool": 0.132,
+   "shrinkage_lost_weighted": 0.17,
+   "genes_with_fewer_other_terms_than_lost": 2
+  },
+  "RQ3": {
+   "affected_genes": 424,
+   "restricted_share_of_pool": 0.116,
+   "shrinkage_lost_weighted": 0.158,
+   "genes_with_fewer_other_terms_than_lost": 0
+  }
+ },
+ "margin_in_ses": {
+  "RQ2": 16.7,
+  "RQ3": 10.7
+ },
+ "seconds": 175
+}

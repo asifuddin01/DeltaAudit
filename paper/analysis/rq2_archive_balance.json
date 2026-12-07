@@ -1,0 +1,80 @@
+{
+ "late_pairs": 5386,
+ "late_pairs_only_electronic": 1731,
+ "late_pairs_without_pubmed_id": 2208,
+ "late_row_codes_top": [
+  [
+   "IEA",
+   2504
+  ],
+  [
+   "NAS",
+   1810
+  ],
+  [
+   "IDA",
+   1456
+  ],
+  [
+   "IPI",
+   530
+  ],
+  [
+   "EXP",
+   347
+  ],
+  [
+   "TAS",
+   337
+  ],
+  [
+   "IBA",
+   270
+  ],
+  [
+   "ISS",
+   151
+  ]
+ ],
+ "real_blocks": 990,
+ "largest_blocks": [
+  2208,
+  92,
+  91,
+  61,
+  52
+ ],
+ "block_without_paper": 2208,
+ "candidate_papers": 1797,
+ "largest_candidate": 198,
+ "one_placebo_pairs_removed": 2557,
+ "neighbour_pairs": {
+  "base": 176123,
+  "restricted_early": 197149,
+  "matched_removal_mean_of_5": 153463.8,
+  "one_block_placebo": 192638
+ },
+ "without_electronic": {
+  "base_pairs": 17370,
+  "late_pairs": 3655,
+  "restricted_early": 211889,
+  "matched_removal_mean_of_5": 173292.8
+ },
+ "block_placebo_by_reference": {
+  "filled_pairs_removed_mean_of_5": 5493.0,
+  "filled_neighbour_pairs_mean_of_5": 194884.0,
+  "real_blocks": 843,
+  "largest_blocks": [
+   667,
+   631,
+   408,
+   291,
+   248
+  ],
+  "candidates": 1855,
+  "largest_candidate": 824,
+  "placebo_pairs_removed_mean_of_5": 3431.0,
+  "placebo_neighbour_pairs_mean_of_5": 196777.8,
+  "restricted_neighbour_pairs": 197149
+ }
+}

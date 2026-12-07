@@ -1,0 +1,328 @@
+{
+ "rows": 2176,
+ "spearman_proxy_vs_ad": 0.961,
+ "by_threshold": {
+  "25": {
+   "deg_rule": {
+    "both": 1129,
+    "proxy_only": 253,
+    "authors_only": 1,
+    "neither": 793,
+    "jaccard": 0.8163
+   },
+   "strong_rule": {
+    "both": 1091,
+    "proxy_only": 209,
+    "authors_only": 1,
+    "neither": 875,
+    "jaccard": 0.8386
+   }
+  },
+  "50": {
+   "deg_rule": {
+    "both": 1120,
+    "proxy_only": 99,
+    "authors_only": 10,
+    "neither": 947,
+    "jaccard": 0.9113
+   },
+   "strong_rule": {
+    "both": 1082,
+    "proxy_only": 75,
+    "authors_only": 10,
+    "neither": 1009,
+    "jaccard": 0.9272
+   }
+  },
+  "55": {
+   "deg_rule": {
+    "both": 1111,
+    "proxy_only": 84,
+    "authors_only": 19,
+    "neither": 962,
+    "jaccard": 0.9152
+   },
+   "strong_rule": {
+    "both": 1073,
+    "proxy_only": 62,
+    "authors_only": 19,
+    "neither": 1022,
+    "jaccard": 0.9298
+   }
+  },
+  "60": {
+   "deg_rule": {
+    "both": 1105,
+    "proxy_only": 68,
+    "authors_only": 25,
+    "neither": 978,
+    "jaccard": 0.9224
+   },
+   "strong_rule": {
+    "both": 1067,
+    "proxy_only": 49,
+    "authors_only": 25,
+    "neither": 1035,
+    "jaccard": 0.9351
+   }
+  },
+  "65": {
+   "deg_rule": {
+    "both": 1100,
+    "proxy_only": 50,
+    "authors_only": 30,
+    "neither": 996,
+    "jaccard": 0.9322
+   },
+   "strong_rule": {
+    "both": 1062,
+    "proxy_only": 34,
+    "authors_only": 30,
+    "neither": 1050,
+    "jaccard": 0.9432
+   }
+  },
+  "70": {
+   "deg_rule": {
+    "both": 1092,
+    "proxy_only": 41,
+    "authors_only": 38,
+    "neither": 1005,
+    "jaccard": 0.9325
+   },
+   "strong_rule": {
+    "both": 1054,
+    "proxy_only": 28,
+    "authors_only": 38,
+    "neither": 1056,
+    "jaccard": 0.9411
+   }
+  },
+  "75": {
+   "deg_rule": {
+    "both": 1086,
+    "proxy_only": 38,
+    "authors_only": 44,
+    "neither": 1008,
+    "jaccard": 0.9298
+   },
+   "strong_rule": {
+    "both": 1048,
+    "proxy_only": 25,
+    "authors_only": 44,
+    "neither": 1059,
+    "jaccard": 0.9382
+   }
+  },
+  "80": {
+   "deg_rule": {
+    "both": 1079,
+    "proxy_only": 31,
+    "authors_only": 51,
+    "neither": 1015,
+    "jaccard": 0.9294
+   },
+   "strong_rule": {
+    "both": 1041,
+    "proxy_only": 21,
+    "authors_only": 51,
+    "neither": 1063,
+    "jaccard": 0.9353
+   }
+  },
+  "85": {
+   "deg_rule": {
+    "both": 1070,
+    "proxy_only": 28,
+    "authors_only": 60,
+    "neither": 1018,
+    "jaccard": 0.924
+   },
+   "strong_rule": {
+    "both": 1035,
+    "proxy_only": 18,
+    "authors_only": 57,
+    "neither": 1066,
+    "jaccard": 0.9324
+   }
+  },
+  "90": {
+   "deg_rule": {
+    "both": 1060,
+    "proxy_only": 21,
+    "authors_only": 70,
+    "neither": 1025,
+    "jaccard": 0.9209
+   },
+   "strong_rule": {
+    "both": 1026,
+    "proxy_only": 13,
+    "authors_only": 66,
+    "neither": 1071,
+    "jaccard": 0.9285
+   }
+  },
+  "95": {
+   "deg_rule": {
+    "both": 1053,
+    "proxy_only": 19,
+    "authors_only": 77,
+    "neither": 1027,
+    "jaccard": 0.9164
+   },
+   "strong_rule": {
+    "both": 1019,
+    "proxy_only": 12,
+    "authors_only": 73,
+    "neither": 1072,
+    "jaccard": 0.923
+   }
+  },
+  "100": {
+   "deg_rule": {
+    "both": 1043,
+    "proxy_only": 15,
+    "authors_only": 87,
+    "neither": 1031,
+    "jaccard": 0.9109
+   },
+   "strong_rule": {
+    "both": 1009,
+    "proxy_only": 9,
+    "authors_only": 83,
+    "neither": 1075,
+    "jaccard": 0.9164
+   }
+  },
+  "105": {
+   "deg_rule": {
+    "both": 1034,
+    "proxy_only": 13,
+    "authors_only": 96,
+    "neither": 1033,
+    "jaccard": 0.9046
+   },
+   "strong_rule": {
+    "both": 1000,
+    "proxy_only": 8,
+    "authors_only": 92,
+    "neither": 1076,
+    "jaccard": 0.9091
+   }
+  },
+  "110": {
+   "deg_rule": {
+    "both": 1026,
+    "proxy_only": 11,
+    "authors_only": 104,
+    "neither": 1035,
+    "jaccard": 0.8992
+   },
+   "strong_rule": {
+    "both": 993,
+    "proxy_only": 7,
+    "authors_only": 99,
+    "neither": 1077,
+    "jaccard": 0.9035
+   }
+  },
+  "115": {
+   "deg_rule": {
+    "both": 1015,
+    "proxy_only": 10,
+    "authors_only": 115,
+    "neither": 1036,
+    "jaccard": 0.8904
+   },
+   "strong_rule": {
+    "both": 982,
+    "proxy_only": 6,
+    "authors_only": 110,
+    "neither": 1078,
+    "jaccard": 0.8944
+   }
+  },
+  "120": {
+   "deg_rule": {
+    "both": 1007,
+    "proxy_only": 9,
+    "authors_only": 123,
+    "neither": 1037,
+    "jaccard": 0.8841
+   },
+   "strong_rule": {
+    "both": 974,
+    "proxy_only": 5,
+    "authors_only": 118,
+    "neither": 1079,
+    "jaccard": 0.8879
+   }
+  },
+  "150": {
+   "deg_rule": {
+    "both": 963,
+    "proxy_only": 6,
+    "authors_only": 167,
+    "neither": 1040,
+    "jaccard": 0.8477
+   },
+   "strong_rule": {
+    "both": 933,
+    "proxy_only": 2,
+    "authors_only": 159,
+    "neither": 1082,
+    "jaccard": 0.8528
+   }
+  },
+  "200": {
+   "deg_rule": {
+    "both": 900,
+    "proxy_only": 3,
+    "authors_only": 230,
+    "neither": 1043,
+    "jaccard": 0.7944
+   },
+   "strong_rule": {
+    "both": 871,
+    "proxy_only": 1,
+    "authors_only": 221,
+    "neither": 1083,
+    "jaccard": 0.7969
+   }
+  },
+  "300": {
+   "deg_rule": {
+    "both": 799,
+    "proxy_only": 0,
+    "authors_only": 331,
+    "neither": 1046,
+    "jaccard": 0.7071
+   },
+   "strong_rule": {
+    "both": 774,
+    "proxy_only": 0,
+    "authors_only": 318,
+    "neither": 1084,
+    "jaccard": 0.7088
+   }
+  },
+  "500": {
+   "deg_rule": {
+    "both": 655,
+    "proxy_only": 0,
+    "authors_only": 475,
+    "neither": 1046,
+    "jaccard": 0.5796
+   },
+   "strong_rule": {
+    "both": 636,
+    "proxy_only": 0,
+    "authors_only": 456,
+    "neither": 1084,
+    "jaccard": 0.5824
+   }
+  }
+ },
+ "best_threshold_strong_rule": 65,
+ "note": "threshold c: a perturbation counts as changing more than c genes; knockdown and cells as the authors' table; chosen by agreement with the authors' strong rule on the discovery screen"
+}

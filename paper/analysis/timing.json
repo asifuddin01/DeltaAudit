@@ -1,0 +1,34 @@
+{
+ "plan": "pilot_amendment_6.md",
+ "per_size": {
+  "1070": {
+   "seconds_similarity": 0.039,
+   "seconds_skill": 0.569,
+   "hours_per_screen": 1.09
+  },
+  "2500": {
+   "seconds_similarity": 0.128,
+   "seconds_skill": 2.312,
+   "hours_per_screen": 4.44
+  },
+  "5000": {
+   "seconds_similarity": 0.587,
+   "seconds_skill": 9.16,
+   "hours_per_screen": 17.62
+  }
+ },
+ "counts_per_screen": {
+  "RQ1": 440,
+  "matched contrasts": 3465,
+  "block placebos": 2640,
+  "RQ4 thinning": 330,
+  "skills": 6875,
+  "similarities": 754
+ },
+ "machine": {
+  "system": "Linux",
+  "machine": "aarch64",
+  "cpus": 4,
+  "numpy": "2.2.6"
+ }
+}

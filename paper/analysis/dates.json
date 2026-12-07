@@ -1,0 +1,56 @@
+{
+ "checked": "2026-12-03",
+ "screens": {
+  "norman": {
+   "first_public": "2019-04-07",
+   "source": "Crossref record of the preprint, https://doi.org/10.1101/601096"
+  },
+  "replogle": {
+   "first_public": "2021-12-17",
+   "source": "Crossref record of the preprint, https://doi.org/10.1101/2021.12.16.473013",
+   "data_release": {
+    "date": "2022-06-09",
+    "source": "figshare+ dataset 20029387 (10.25452/figshare.plus.20029387.v1), first online 2022-06-09 per the figshare API, checked 2026-12-07; the files of the screens used here come from it"
+   }
+  },
+  "nadig": {
+   "first_public": "2024-07-03",
+   "source": "Crossref record of the preprint, https://doi.org/10.1101/2024.07.03.601903",
+   "data_release_note": "not yet recorded: to be looked up before G2 is run (the original deposit of the HepG2 and Jurkat screens, and scPerturb's Zenodo record 13350497)"
+  }
+ },
+ "string": {
+  "source": "https://string-db.org/cgi/access",
+  "v10.0": "2016-04-16",
+  "v10.5": "2017-05-14",
+  "v11.0": "2019-01-19",
+  "v11.0b": "2020-10-17",
+  "v11.5": "2021-08-12",
+  "v12.0": "2023-07-26",
+  "v12.5": "2026-09-29",
+  "mb_v11.0": 110,
+  "mb_v11.5": 116,
+  "mb_v12.0": 140,
+  "mb_v12.5": 103,
+  "last_before_norman": "11.0",
+  "last_before_replogle": "11.5",
+  "last_before_nadig": "12.0",
+  "note": "human detailed links downloadable for 11.0, 11.5, 12.0 and 12.5; 9.1, 10.0, 10.5 and 11.0b not found at the address tried"
+ },
+ "gears_go_file": {
+  "deposited": "2022-03-24",
+  "source": "Harvard Dataverse, file 6153417"
+ },
+ "genept": {
+  "deposited": "2024-03-18",
+  "source": "Zenodo record 10833191"
+ },
+ "sizes_mb": {
+  "rpe1_pseudobulk": 95,
+  "k562_gwps_pseudobulk": 375,
+  "hepg2_h5ad": 851,
+  "jurkat_h5ad": 1294,
+  "source": "figshare+ (Replogle et al.) and Zenodo 13350497 (scPerturb)",
+  "four_unexamined_gb": 2.6
+ }
+}

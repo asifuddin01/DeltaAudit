@@ -1,0 +1,163 @@
+{
+ "version": 2,
+ "setting": "RQ2 and RQ3 at -delta*B, both calibrated",
+ "n_studies": 50000,
+ "draws": 10000,
+ "n_placebos": 20,
+ "correlation": 0.0,
+ "inputs": {
+  "b": 0.4197,
+  "se_b": 0.0353,
+  "delta": 0.05,
+  "n_clusters": 273,
+  "questions": {
+   "RQ2": {
+    "sign": -1,
+    "se_boot": 0.00126,
+    "spread": 0.00382,
+    "bias": -0.00034,
+    "calibrate": true
+   },
+   "RQ3": {
+    "sign": -1,
+    "se_boot": 0.00197,
+    "spread": 0.00228,
+    "bias": 0.0039,
+    "calibrate": true
+   }
+  }
+ },
+ "t_quantile": {
+  "RQ2": {
+   "t": 2.7085,
+   "df": 23.1
+  },
+  "RQ3": {
+   "t": 2.5846,
+   "df": 53.7
+  }
+ },
+ "expected_independent": {
+  "family_level": 0.0491,
+  "95": 0.1855
+ },
+ "wrong_at_family_level": 0.049,
+ "wrong_at_95": 0.1848,
+ "mc_se_at_family_level": 0.00097,
+ "worst_at_family_level": 0.0503,
+ "per_scale": {
+  "0.5": {
+   "family_level": {
+    "family": 0.0503,
+    "RQ1": 0.0127,
+    "RQ2_equivalence": 0.0068,
+    "RQ2_rival": 0.0065,
+    "RQ3_equivalence": 0.0063,
+    "RQ3_rival": 0.0063,
+    "RQ4": 0.0128
+   },
+   "95": {
+    "family": 0.1861,
+    "RQ1": 0.0504,
+    "RQ2_equivalence": 0.0255,
+    "RQ2_rival": 0.0248,
+    "RQ3_equivalence": 0.0246,
+    "RQ3_rival": 0.0246,
+    "RQ4": 0.0502
+   }
+  },
+  "1.0": {
+   "family_level": {
+    "family": 0.049,
+    "RQ1": 0.0127,
+    "RQ2_equivalence": 0.0061,
+    "RQ2_rival": 0.006,
+    "RQ3_equivalence": 0.0061,
+    "RQ3_rival": 0.0064,
+    "RQ4": 0.0124
+   },
+   "95": {
+    "family": 0.1848,
+    "RQ1": 0.0507,
+    "RQ2_equivalence": 0.0253,
+    "RQ2_rival": 0.0252,
+    "RQ3_equivalence": 0.0238,
+    "RQ3_rival": 0.024,
+    "RQ4": 0.0503
+   }
+  },
+  "2.0": {
+   "family_level": {
+    "family": 0.0479,
+    "RQ1": 0.0136,
+    "RQ2_equivalence": 0.0042,
+    "RQ2_rival": 0.0063,
+    "RQ3_equivalence": 0.0058,
+    "RQ3_rival": 0.0065,
+    "RQ4": 0.0126
+   },
+   "95": {
+    "family": 0.1844,
+    "RQ1": 0.0509,
+    "RQ2_equivalence": 0.0235,
+    "RQ2_rival": 0.0256,
+    "RQ3_equivalence": 0.0247,
+    "RQ3_rival": 0.0254,
+    "RQ4": 0.0493
+   }
+  },
+  "4.0": {
+   "family_level": {
+    "family": 0.0382,
+    "RQ1": 0.0128,
+    "RQ2_equivalence": 0.0001,
+    "RQ2_rival": 0.0068,
+    "RQ3_equivalence": 0.0011,
+    "RQ3_rival": 0.0061,
+    "RQ4": 0.012
+   },
+   "95": {
+    "family": 0.153,
+    "RQ1": 0.0503,
+    "RQ2_equivalence": 0.0024,
+    "RQ2_rival": 0.0253,
+    "RQ3_equivalence": 0.0111,
+    "RQ3_rival": 0.0237,
+    "RQ4": 0.0491
+   }
+  }
+ },
+ "first_version": {
+  "n_studies": 4000,
+  "wrong_at_family_level": 0.039,
+  "wrong_at_95": 0.1447
+ },
+ "earlier_runs": [
+  {
+   "n_studies": 20000,
+   "draws": 2000,
+   "wrong_at_family_level": 0.0514,
+   "wrong_at_95": 0.1842,
+   "family_by_scale": {
+    "0.5": 0.0474,
+    "1.0": 0.0514,
+    "2.0": 0.0493,
+    "4.0": 0.0365
+   },
+   "setting": "RQ2 at +delta*B, not calibrated; RQ3 at -delta*B, calibrated"
+  },
+  {
+   "n_studies": 50000,
+   "draws": 10000,
+   "wrong_at_family_level": 0.0485,
+   "wrong_at_95": 0.1809,
+   "setting": "RQ2 at +delta*B, not calibrated; RQ3 at -delta*B, calibrated",
+   "family_by_scale": {
+    "0.5": 0.0481,
+    "1.0": 0.0485,
+    "2.0": 0.0475,
+    "4.0": 0.0375
+   }
+  }
+ ]
+}

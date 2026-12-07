@@ -1,0 +1,8 @@
+{
+ "screen": "replogle_k562",
+ "n_genes": 1070,
+ "skill": 0.4468,
+ "null_skill": 0.0271,
+ "benefit": 0.4197,
+ "share_without_a_neighbour": 0.0073
+}

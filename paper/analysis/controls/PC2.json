@@ -1,0 +1,87 @@
+{
+ "n_reps": 20,
+ "margin": 0.021,
+ "per_cell": {
+  "0.05x1": {
+   "fraction": 0.05,
+   "terms": 1,
+   "mean_difference": 0.003,
+   "sd_over_replicates": 0.0018,
+   "concludes_equivalent": 1.0,
+   "difference_detected": 0.7,
+   "mean_bootstrap_se": 0.00134
+  },
+  "0.05x3": {
+   "fraction": 0.05,
+   "terms": 3,
+   "mean_difference": 0.0107,
+   "sd_over_replicates": 0.0031,
+   "concludes_equivalent": 0.95,
+   "difference_detected": 1.0,
+   "mean_bootstrap_se": 0.00273
+  },
+  "0.05x10": {
+   "fraction": 0.05,
+   "terms": 10,
+   "mean_difference": 0.0273,
+   "sd_over_replicates": 0.0049,
+   "concludes_equivalent": 0.0,
+   "difference_detected": 1.0,
+   "mean_bootstrap_se": 0.00481
+  },
+  "0.2x1": {
+   "fraction": 0.2,
+   "terms": 1,
+   "mean_difference": 0.0123,
+   "sd_over_replicates": 0.0027,
+   "concludes_equivalent": 0.95,
+   "difference_detected": 1.0,
+   "mean_bootstrap_se": 0.00249
+  },
+  "0.2x3": {
+   "fraction": 0.2,
+   "terms": 3,
+   "mean_difference": 0.0365,
+   "sd_over_replicates": 0.0053,
+   "concludes_equivalent": 0.0,
+   "difference_detected": 1.0,
+   "mean_bootstrap_se": 0.00531
+  },
+  "0.2x10": {
+   "fraction": 0.2,
+   "terms": 10,
+   "mean_difference": 0.0928,
+   "sd_over_replicates": 0.0076,
+   "concludes_equivalent": 0.0,
+   "difference_detected": 1.0,
+   "mean_bootstrap_se": 0.01065
+  },
+  "0.4x1": {
+   "fraction": 0.4,
+   "terms": 1,
+   "mean_difference": 0.0204,
+   "sd_over_replicates": 0.003,
+   "concludes_equivalent": 0.1,
+   "difference_detected": 1.0,
+   "mean_bootstrap_se": 0.00343
+  },
+  "0.4x3": {
+   "fraction": 0.4,
+   "terms": 3,
+   "mean_difference": 0.0581,
+   "sd_over_replicates": 0.0057,
+   "concludes_equivalent": 0.0,
+   "difference_detected": 1.0,
+   "mean_bootstrap_se": 0.00733
+  },
+  "0.4x10": {
+   "fraction": 0.4,
+   "terms": 10,
+   "mean_difference": 0.1563,
+   "sd_over_replicates": 0.0074,
+   "concludes_equivalent": 0.0,
+   "difference_detected": 1.0,
+   "mean_bootstrap_se": 0.01622
+  }
+ }
+}

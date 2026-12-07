@@ -1,0 +1,25 @@
+{
+ "genes": 1070,
+ "obo_identifiers": 43763,
+ "genes_without_accession": 4,
+ "genes_with_terms": 1066,
+ "base_pairs": 20299,
+ "per_release": {
+  "goa_human_2021-12-15": {
+   "coverage": 0.9944,
+   "early_pairs": 14913,
+   "late_pairs": 5386,
+   "genes_with_a_late_pair": 999,
+   "genes_with_no_early_pair": 2,
+   "genes_with_more_late_than_early": 86
+  },
+  "goa_human_2024-06-17": {
+   "coverage": 0.9963,
+   "early_pairs": 16687,
+   "late_pairs": 3612,
+   "genes_with_a_late_pair": 909,
+   "genes_with_no_early_pair": 0,
+   "genes_with_more_late_than_early": 37
+  }
+ }
+}

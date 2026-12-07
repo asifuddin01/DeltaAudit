@@ -1,0 +1,105 @@
+{
+ "plan": "pilot_amendment_6.md",
+ "screen": "replogle_k562",
+ "n_reps": 20,
+ "cells": {
+  "0.05x1": {
+   "fraction": 0.05,
+   "terms": 1,
+   "share_of_genes": 0.1623,
+   "mean_terms_lost": 1.2449,
+   "share_running_out": 0.0045,
+   "share_without_own_terms": 0.004,
+   "mean_share_of_own_terms_removed": 0.1018
+  },
+  "0.05x3": {
+   "fraction": 0.05,
+   "terms": 3,
+   "share_of_genes": 0.1623,
+   "mean_terms_lost": 3.7348,
+   "share_running_out": 0.0306,
+   "share_without_own_terms": 0.004,
+   "mean_share_of_own_terms_removed": 0.2873
+  },
+  "0.05x10": {
+   "fraction": 0.05,
+   "terms": 10,
+   "share_of_genes": 0.1623,
+   "mean_terms_lost": 12.4494,
+   "share_running_out": 0.2973,
+   "share_without_own_terms": 0.004,
+   "mean_share_of_own_terms_removed": 0.7002
+  },
+  "0.2x1": {
+   "fraction": 0.2,
+   "terms": 1,
+   "share_of_genes": 0.4479,
+   "mean_terms_lost": 1.7872,
+   "share_running_out": 0.0126,
+   "share_without_own_terms": 0.0031,
+   "mean_share_of_own_terms_removed": 0.1389
+  },
+  "0.2x3": {
+   "fraction": 0.2,
+   "terms": 3,
+   "share_of_genes": 0.4479,
+   "mean_terms_lost": 5.3616,
+   "share_running_out": 0.0749,
+   "share_without_own_terms": 0.0031,
+   "mean_share_of_own_terms_removed": 0.3493
+  },
+  "0.2x10": {
+   "fraction": 0.2,
+   "terms": 10,
+   "share_of_genes": 0.4479,
+   "mean_terms_lost": 17.872,
+   "share_running_out": 0.4007,
+   "share_without_own_terms": 0.0031,
+   "mean_share_of_own_terms_removed": 0.7542
+  },
+  "0.4x1": {
+   "fraction": 0.4,
+   "terms": 1,
+   "share_of_genes": 0.6575,
+   "mean_terms_lost": 2.4344,
+   "share_running_out": 0.0311,
+   "share_without_own_terms": 0.0044,
+   "mean_share_of_own_terms_removed": 0.1771
+  },
+  "0.4x3": {
+   "fraction": 0.4,
+   "terms": 3,
+   "share_of_genes": 0.6575,
+   "mean_terms_lost": 7.3031,
+   "share_running_out": 0.1177,
+   "share_without_own_terms": 0.0044,
+   "mean_share_of_own_terms_removed": 0.4147
+  },
+  "0.4x10": {
+   "fraction": 0.4,
+   "terms": 10,
+   "share_of_genes": 0.6575,
+   "mean_terms_lost": 24.3437,
+   "share_running_out": 0.4946,
+   "share_without_own_terms": 0.0044,
+   "mean_share_of_own_terms_removed": 0.7954
+  }
+ },
+ "real": {
+  "RQ2": {
+   "share_of_genes": 0.214,
+   "mean_terms_lost": 1.9214,
+   "share_running_out": 0.0087,
+   "share_without_own_terms": 0.0,
+   "mean_share_of_own_terms_removed": 0.1177
+  },
+  "RQ3": {
+   "share_of_genes": 0.3963,
+   "mean_terms_lost": 2.7358,
+   "share_running_out": 0.0,
+   "share_without_own_terms": 0.0,
+   "mean_share_of_own_terms_removed": 0.1423
+  }
+ },
+ "seconds": 6
+}

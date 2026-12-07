@@ -1,0 +1,67 @@
+{
+ "amendment": "pilot_amendment_9.md",
+ "screen": "replogle_k562",
+ "n_genes": 1070,
+ "n_clusters": 273,
+ "z_file": {
+  "strong_perturbations": 1092,
+  "measured_genes": 8563,
+  "measured_genes_dropped_not_finite": 0,
+  "genes_with_several_strong_rows": 0
+ },
+ "log": {
+  "benefit": 0.4197,
+  "benefit_se": 0.0353,
+  "benefit_95": [
+   0.3474,
+   0.4842
+  ],
+  "margin": 0.021,
+  "se": {
+   "RQ1": 0.02571,
+   "RQ2_second_dating": 0.00118,
+   "RQ3": 0.00189,
+   "RQ4_slope": 0.02557,
+   "RQ4_slope_adjusted": 0.016
+  },
+  "se_over_margin": {
+   "RQ1": 1.2251,
+   "RQ2_second_dating": 0.0564,
+   "RQ3": 0.09
+  }
+ },
+ "z": {
+  "benefit": 0.3897,
+  "benefit_se": 0.0348,
+  "benefit_95": [
+   0.3184,
+   0.4533
+  ],
+  "margin": 0.0195,
+  "se": {
+   "RQ1": 0.02415,
+   "RQ2_second_dating": 0.00103,
+   "RQ3": 0.00169,
+   "RQ4_slope": 0.02566,
+   "RQ4_slope_adjusted": 0.01618
+  },
+  "se_over_margin": {
+   "RQ1": 1.2393,
+   "RQ2_second_dating": 0.0528,
+   "RQ3": 0.0867
+  }
+ },
+ "z_over_log_se_over_margin": {
+  "RQ1": 1.012,
+  "RQ2_second_dating": 0.936,
+  "RQ3": 0.963
+ },
+ "holds": {
+  "benefit_interval_excludes_zero": true,
+  "rq2_rq3_precision_within_ratio": {
+   "RQ2_second_dating": true,
+   "RQ3": true
+  }
+ },
+ "seconds": 368
+}

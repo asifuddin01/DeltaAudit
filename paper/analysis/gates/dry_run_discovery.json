@@ -1,0 +1,43 @@
+{
+ "g9_rule_on_the_authors_table": 1083,
+ "pilot_genes": 1070,
+ "both": 1069,
+ "only_rule": 14,
+ "only_pilot": 1,
+ "seconds_g9": 1,
+ "seconds_graphs": 15,
+ "g10": {
+  "RQ2": {
+   "pairs_removed": 5386,
+   "genes_losing_a_term": 999,
+   "neighbours": {
+    "restricted": 197149,
+    "control_mean": 196780.4,
+    "relative_gap": 0.0019,
+    "within": true
+   },
+   "amount": {
+    "restricted": 5386,
+    "control_mean": 5359.5,
+    "relative_gap": 0.0049,
+    "within": true
+   },
+   "within": true,
+   "matched_removal_sensitivity": {
+    "restricted": 197149,
+    "control_mean": 153629.8,
+    "relative_gap": 0.2207,
+    "within": false
+   }
+  },
+  "RQ3": {
+   "pairs_removed": 1160,
+   "genes_losing_a_term": 424,
+   "restricted": 194655,
+   "control_mean": 193222.0,
+   "relative_gap": 0.0074,
+   "within": true
+  }
+ },
+ "seconds_total": 19
+}

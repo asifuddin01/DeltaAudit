@@ -1,0 +1,29 @@
+{
+ "n_reps": 40,
+ "n_draws": 10,
+ "margin": 0.021,
+ "per_case": {
+  "RQ2": {
+   "affected_genes": 229,
+   "mean_difference": 1e-05,
+   "sd_over_replicates": 0.00174,
+   "mean_bootstrap_se": 0.0015,
+   "mean_widened_se": 0.00227,
+   "mean_sd_between_draws": 0.00162,
+   "concludes_equivalent": 1.0,
+   "difference_detected": 0.025,
+   "difference_detected_without_the_widening": 0.1
+  },
+  "RQ3": {
+   "affected_genes": 424,
+   "mean_difference": 8e-05,
+   "sd_over_replicates": 0.00268,
+   "mean_bootstrap_se": 0.00222,
+   "mean_widened_se": 0.00321,
+   "mean_sd_between_draws": 0.0022,
+   "concludes_equivalent": 1.0,
+   "difference_detected": 0.025,
+   "difference_detected_without_the_widening": 0.125
+  }
+ }
+}

@@ -1,0 +1,390 @@
+{
+ "rows": 2285,
+ "columns": [
+  "gene_transcript",
+  "UMI_count_unfiltered",
+  "num_cells_unfiltered",
+  "num_cells_filtered",
+  "control_expr",
+  "fold_expr",
+  "pct_expr",
+  "core_control",
+  "mean_leverage_score",
+  "std_leverage_score",
+  "energy_test_p_value",
+  "anderson_darling_counts",
+  "mann_whitney_counts",
+  "z_gemgroup_UMI",
+  "mitopercent",
+  "TE_ratio",
+  "cnv_score_z",
+  "gene",
+  "tag",
+  "ensg",
+  "in_gears"
+ ],
+ "controls": 109,
+ "tags": {
+  "P1P2": 1894,
+  "P1": 114,
+  "P2": 114,
+  "ENST00000432771.1,ENST00000448984.1": 1,
+  "ENST00000263377.2,ENST00000371835.4": 1,
+  "ENST00000331459.1": 1,
+  "ENST00000248384.1": 1,
+  "ENST00000408951.1": 1,
+  "ENST00000328570.3": 1,
+  "ENST00000366473.2": 1,
+  "ENST00000326183.3": 1,
+  "ENST00000285600.4": 1,
+  "ENST00000315947.1": 1,
+  "ENST00000248058.1": 1,
+  "ENST00000327462.2": 1,
+  "ENST00000438167.3": 1,
+  "ENST00000451531.2": 1,
+  "ENST00000329516.3": 1,
+  "ENST00000393695.3": 1,
+  "ENST00000354883.6": 1,
+  "ENST00000412468.2": 1,
+  "ENST00000380743.4": 1,
+  "ENST00000432940.1,ENST00000507918.1": 1,
+  "ENST00000341656.4": 1,
+  "ENST00000376886.2": 1,
+  "ENST00000405044.1": 1,
+  "ENST00000345096.4": 1,
+  "ENST00000537432.1": 1,
+  "ENST00000330339.7": 1,
+  "ENST00000431443.2": 1,
+  "ENST00000398238.4": 1,
+  "ENST00000493463.2": 1,
+  "ENST00000421176.3": 1,
+  "ENST00000299687.5": 1,
+  "ENST00000377626.3,ENST00000602553.1": 1,
+  "ENST00000397121.2": 1,
+  "ENST00000510175.1,ENST00000511079.1,ENST00000513304.1,ENST00000513889.1": 1,
+  "ENST00000502662.1": 1,
+  "ENST00000400172.3": 1,
+  "ENST00000357429.6,ENST00000397098.3,ENST00000397100.2": 1,
+  "ENST00000443236.1": 1,
+  "ENST00000380876.4,ENST00000398943.3,ENST00000398944.3": 1,
+  "ENST00000340333.3": 1,
+  "ENST00000603053.1": 1,
+  "ENST00000449682.2": 1,
+  "ENST00000400889.1": 1,
+  "ENST00000382500.2": 1,
+  "ENST00000378763.1,ENST00000504750.1": 1,
+  "ENST00000560659.2": 1,
+  "ENST00000274400.5,ENST00000330280.7": 1,
+  "ENST00000358739.3": 1,
+  "ENST00000356530.3": 1,
+  "ENST00000369161.3": 1,
+  "ENST00000331491.1": 1,
+  "ENST00000369771.2": 1,
+  "ENST00000391417.4": 1,
+  "ENST00000321253.6": 1
+ },
+ "genes": 2057,
+ "genes_with_several_rows": 118,
+ "gears_genes": 1070,
+ "gears_genes_found": 1070,
+ "gears_genes_missing": [],
+ "gears_rows_by_tag": {
+  "P1P2": 1000,
+  "P2": 66,
+  "P1": 66,
+  "ENST00000380876.4,ENST00000398943.3,ENST00000398944.3": 1,
+  "ENST00000393695.3": 1,
+  "ENST00000330339.7": 1,
+  "ENST00000380743.4": 1
+ },
+ "gears_genes_with_several_rows": 66,
+ "per_gene_quantiles_0_5_25_50_75_95_100": {
+  "energy_p": {
+   "gears": [
+    0.0001,
+    0.0001,
+    0.0001,
+    0.0001,
+    0.0001,
+    0.0001,
+    0.6368
+   ],
+   "not_gears": [
+    0.0001,
+    0.0001,
+    0.0001,
+    0.0181,
+    0.1828,
+    0.6524,
+    0.9899
+   ]
+  },
+  "ad_counts": {
+   "gears": [
+    1.0,
+    67.45,
+    208.0,
+    568.0,
+    1917.25,
+    4961.6,
+    6036.0
+   ],
+   "not_gears": [
+    0.0,
+    0.0,
+    1.0,
+    3.0,
+    15.0,
+    67.8,
+    5980.0
+   ]
+  },
+  "cells": {
+   "gears": [
+    28.0,
+    50.0,
+    87.0,
+    132.0,
+    203.75,
+    386.55,
+    992.0
+   ],
+   "not_gears": [
+    5.0,
+    22.3,
+    62.0,
+    106.0,
+    149.5,
+    215.4,
+    1996.0
+   ]
+  },
+  "fold_expr": {
+   "gears": [
+    0.0,
+    0.0448,
+    0.1075,
+    0.1732,
+    0.2633,
+    0.4736,
+    1.5206
+   ],
+   "not_gears": [
+    0.0,
+    0.0,
+    0.0847,
+    0.1543,
+    0.2823,
+    0.7283,
+    2.1423
+   ]
+  }
+ },
+ "rules_vs_gears": {
+  "cells>=25": {
+   "kept": 1997,
+   "both": 1070,
+   "rule_only": 927,
+   "gears_only": 0,
+   "jaccard": 0.5358
+  },
+  "cells>=30": {
+   "kept": 1963,
+   "both": 1069,
+   "rule_only": 894,
+   "gears_only": 1,
+   "jaccard": 0.5443
+  },
+  "energy_p<0.05": {
+   "kept": 1664,
+   "both": 1067,
+   "rule_only": 597,
+   "gears_only": 3,
+   "jaccard": 0.6401
+  },
+  "energy_p<0.01": {
+   "kept": 1520,
+   "both": 1067,
+   "rule_only": 453,
+   "gears_only": 3,
+   "jaccard": 0.7006
+  },
+  "energy_p<0.001": {
+   "kept": 1400,
+   "both": 1064,
+   "rule_only": 336,
+   "gears_only": 6,
+   "jaccard": 0.7568
+  },
+  "energy_bh<0.05": {
+   "kept": 1647,
+   "both": 1070,
+   "rule_only": 577,
+   "gears_only": 0,
+   "jaccard": 0.6497
+  },
+  "ad>10": {
+   "kept": 1363,
+   "both": 1067,
+   "rule_only": 296,
+   "gears_only": 3,
+   "jaccard": 0.7811
+  },
+  "ad>=50": {
+   "kept": 1126,
+   "both": 1066,
+   "rule_only": 60,
+   "gears_only": 4,
+   "jaccard": 0.9434
+  },
+  "kd>=30%": {
+   "kept": 1958,
+   "both": 1065,
+   "rule_only": 893,
+   "gears_only": 5,
+   "jaccard": 0.5425
+  },
+  "ad>=50&cells>=25&kd>=30%": {
+   "kept": 1094,
+   "both": 1065,
+   "rule_only": 29,
+   "gears_only": 5,
+   "jaccard": 0.9691
+  },
+  "energy_bh<0.05&cells>=25": {
+   "kept": 1606,
+   "both": 1070,
+   "rule_only": 536,
+   "gears_only": 0,
+   "jaccard": 0.6663
+  }
+ },
+ "gears_all_conditions": 1092,
+ "rows_knockdown_not_measured": 42,
+ "strong_vs_gears_all": {
+  "strong_any_row": {
+   "kept": 1101,
+   "both": 1092,
+   "rule_only": 9,
+   "gears_only": 0,
+   "jaccard": 0.9918
+  },
+  "strong_primary_row": {
+   "kept": 1095,
+   "both": 1087,
+   "rule_only": 8,
+   "gears_only": 5,
+   "jaccard": 0.9882
+  },
+  "strong_all_rows": {
+   "kept": 1034,
+   "both": 1026,
+   "rule_only": 8,
+   "gears_only": 66,
+   "jaccard": 0.9327
+  },
+  "strict_measured": {
+   "kept": 1092,
+   "both": 1092,
+   "rule_only": 0,
+   "gears_only": 0,
+   "jaccard": 1.0
+  }
+ },
+ "strict_measured_rows_per_gene_max": 1,
+ "strong_any_row_differences": {
+  "rule_only": [
+   {
+    "gene": "FOLR3",
+    "tag": "P1",
+    "num_cells_filtered": 188.0,
+    "anderson_darling_counts": 0,
+    "fold_expr": NaN,
+    "control_expr": 0.0,
+    "energy_test_p_value": 0.3511
+   },
+   {
+    "gene": "FOLR3",
+    "tag": "P2",
+    "num_cells_filtered": 116.0,
+    "anderson_darling_counts": 840,
+    "fold_expr": NaN,
+    "control_expr": 0.0,
+    "energy_test_p_value": 0.0001
+   },
+   {
+    "gene": "GTF2H3",
+    "tag": "P1P2",
+    "num_cells_filtered": 76.0,
+    "anderson_darling_counts": 50,
+    "fold_expr": 0.0998,
+    "control_expr": 0.9048,
+    "energy_test_p_value": 0.0001
+   },
+   {
+    "gene": "HIST2H3A",
+    "tag": "P1P2",
+    "num_cells_filtered": 79.0,
+    "anderson_darling_counts": 65,
+    "fold_expr": NaN,
+    "control_expr": 0.0,
+    "energy_test_p_value": 0.0001
+   },
+   {
+    "gene": "HNRNPK",
+    "tag": "P1P2",
+    "num_cells_filtered": 25.0,
+    "anderson_darling_counts": 150,
+    "fold_expr": 0.3183,
+    "control_expr": 6.1689,
+    "energy_test_p_value": 0.0001
+   },
+   {
+    "gene": "LSM12",
+    "tag": "P1P2",
+    "num_cells_filtered": 63.0,
+    "anderson_darling_counts": 50,
+    "fold_expr": 0.2419,
+    "control_expr": 1.571,
+    "energy_test_p_value": 0.0001
+   },
+   {
+    "gene": "MRPL20",
+    "tag": "P1P2",
+    "num_cells_filtered": 120.0,
+    "anderson_darling_counts": 50,
+    "fold_expr": 0.198,
+    "control_expr": 3.7165,
+    "energy_test_p_value": 0.0001
+   },
+   {
+    "gene": "MRPS6",
+    "tag": "P1P2",
+    "num_cells_filtered": 152.0,
+    "anderson_darling_counts": 50,
+    "fold_expr": 0.1416,
+    "control_expr": 2.1751,
+    "energy_test_p_value": 0.0001
+   },
+   {
+    "gene": "NOL10",
+    "tag": "P1P2",
+    "num_cells_filtered": 25.0,
+    "anderson_darling_counts": 151,
+    "fold_expr": 0.208,
+    "control_expr": 1.0355,
+    "energy_test_p_value": 0.0001
+   },
+   {
+    "gene": "PSMA5",
+    "tag": "P1P2",
+    "num_cells_filtered": 25.0,
+    "anderson_darling_counts": 341,
+    "fold_expr": 0.2324,
+    "control_expr": 3.3561,
+    "energy_test_p_value": 0.0001
+   }
+  ],
+  "gears_only": []
+ }
+}

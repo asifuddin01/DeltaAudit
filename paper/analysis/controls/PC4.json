@@ -1,0 +1,17 @@
+{
+ "n_reps": 40,
+ "per_fraction": {
+  "0.1": {
+   "random_benefit_change": 0.0221,
+   "cluster_disjoint_benefit_change": -0.002,
+   "contrast_change": -0.013,
+   "detected": 1.0
+  },
+  "0.3": {
+   "random_benefit_change": 0.068,
+   "cluster_disjoint_benefit_change": -0.0044,
+   "contrast_change": -0.0385,
+   "detected": 1.0
+  }
+ }
+}

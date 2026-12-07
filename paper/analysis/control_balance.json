@@ -1,0 +1,128 @@
+{
+ "plan": "pilot_amendment_4.md",
+ "screen": "replogle_k562",
+ "draws": 10,
+ "n_genes": 1070,
+ "most_common": {
+  "term": "GO:0005515",
+  "genes": 961
+ },
+ "cases": {
+  "RQ2": {
+   "papers": 112,
+   "papers_one_pair": 55,
+   "largest_blocks": [
+    91,
+    37,
+    32,
+    25,
+    20
+   ],
+   "share_of_five_largest": 0.466,
+   "affected_genes": 229,
+   "unrestricted_neighbours": 330.2,
+   "restricted": {
+    "joint_loss": 0.3702,
+    "pairs_touched": 7604.0,
+    "removed_terms": 440.0,
+    "median_frequency": 22.0,
+    "mean_neighbours": 344.7888,
+    "mean_similarity_20": 0.3178,
+    "mean_similarity_20_affected": 0.3623,
+    "overlap_20": 0.93,
+    "neighbours_vs_restricted": 0.0
+   },
+   "I": {
+    "joint_loss": 0.0192,
+    "pairs_touched": 80094.5,
+    "removed_terms": 436.0,
+    "median_frequency": 33.2,
+    "mean_neighbours": 314.5082,
+    "mean_similarity_20": 0.3069,
+    "mean_similarity_20_affected": 0.3258,
+    "overlap_20": 0.9177,
+    "neighbours_vs_restricted": -0.0878
+   },
+   "F": {
+    "joint_loss": 0.0606,
+    "pairs_touched": 21803.8,
+    "removed_terms": 440.0,
+    "median_frequency": 24.3,
+    "mean_neighbours": 338.6654,
+    "mean_similarity_20": 0.3133,
+    "mean_similarity_20_affected": 0.3521,
+    "overlap_20": 0.9341,
+    "neighbours_vs_restricted": -0.0178
+   },
+   "block_placebo": {
+    "joint_loss": 0.2438,
+    "pairs_touched": 8577.0,
+    "removed_terms": 382.8,
+    "median_frequency": 15.4,
+    "mean_neighbours": 340.8118,
+    "mean_similarity_20": 0.3172,
+    "mean_similarity_20_affected": 0.3639,
+    "overlap_20": 0.9508,
+    "neighbours_vs_restricted": -0.0115
+   }
+  },
+  "RQ3": {
+   "papers": 642,
+   "papers_one_pair": 388,
+   "largest_blocks": [
+    38,
+    15,
+    13,
+    10,
+    10
+   ],
+   "share_of_five_largest": 0.074,
+   "affected_genes": 424,
+   "unrestricted_neighbours": 330.2,
+   "restricted": {
+    "joint_loss": 0.1087,
+    "pairs_touched": 11007.0,
+    "removed_terms": 1160.0,
+    "median_frequency": 4.0,
+    "mean_neighbours": 363.8411,
+    "mean_similarity_20": 0.3274,
+    "mean_similarity_20_affected": 0.2711,
+    "overlap_20": 0.9007,
+    "neighbours_vs_restricted": 0.0
+   },
+   "I": {
+    "joint_loss": 0.0298,
+    "pairs_touched": 167952.9,
+    "removed_terms": 1160.0,
+    "median_frequency": 16.45,
+    "mean_neighbours": 300.0077,
+    "mean_similarity_20": 0.3062,
+    "mean_similarity_20_affected": 0.2288,
+    "overlap_20": 0.8535,
+    "neighbours_vs_restricted": -0.1754
+   },
+   "F": {
+    "joint_loss": 0.0286,
+    "pairs_touched": 18558.1,
+    "removed_terms": 1160.0,
+    "median_frequency": 5.0,
+    "mean_neighbours": 360.9888,
+    "mean_similarity_20": 0.3198,
+    "mean_similarity_20_affected": 0.2579,
+    "overlap_20": 0.8927,
+    "neighbours_vs_restricted": -0.0078
+   },
+   "block_placebo": {
+    "joint_loss": 0.0564,
+    "pairs_touched": 13590.9,
+    "removed_terms": 1131.7,
+    "median_frequency": 4.0,
+    "mean_neighbours": 361.785,
+    "mean_similarity_20": 0.3257,
+    "mean_similarity_20_affected": 0.26,
+    "overlap_20": 0.9013,
+    "neighbours_vs_restricted": -0.0057
+   }
+  }
+ }
+}

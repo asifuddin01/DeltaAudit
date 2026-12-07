@@ -1,0 +1,22 @@
+{
+ "n_reps": 40,
+ "margin": 0.021,
+ "per_case": {
+  "RQ2": {
+   "affected_genes": 229,
+   "mean_difference": -0.00016,
+   "sd_over_replicates": 0.00181,
+   "mean_bootstrap_se": 0.00149,
+   "concludes_equivalent": 1.0,
+   "difference_detected": 0.125
+  },
+  "RQ3": {
+   "affected_genes": 424,
+   "mean_difference": 5e-05,
+   "sd_over_replicates": 0.00186,
+   "mean_bootstrap_se": 0.00214,
+   "concludes_equivalent": 1.0,
+   "difference_detected": 0.025
+  }
+ }
+}

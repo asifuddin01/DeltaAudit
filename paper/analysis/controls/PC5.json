@@ -1,0 +1,61 @@
+{
+ "n_reps": 40,
+ "n_draws": 10,
+ "margin": 0.021,
+ "per_case": {
+  "RQ2": {
+   "flagged_pairs_mean": 388.9,
+   "I": {
+    "mean_difference": -0.00123,
+    "se_of_mean": 0.00063,
+    "sd_over_replicates": 0.00399,
+    "mean_bootstrap_se": 0.00182,
+    "mean_widened_se": 0.00442,
+    "mean_sd_between_draws": 0.00129,
+    "concludes_equivalent": 1.0,
+    "difference_detected": 0.075,
+    "difference_detected_without_the_widening": 0.375,
+    "share_of_margin": 0.059
+   },
+   "F": {
+    "mean_difference": -0.00034,
+    "se_of_mean": 0.0006,
+    "sd_over_replicates": 0.00382,
+    "mean_bootstrap_se": 0.00165,
+    "mean_widened_se": 0.00418,
+    "mean_sd_between_draws": 0.00022,
+    "concludes_equivalent": 1.0,
+    "difference_detected": 0.05,
+    "difference_detected_without_the_widening": 0.35,
+    "share_of_margin": 0.016
+   }
+  },
+  "RQ3": {
+   "flagged_pairs_mean": 1131.0,
+   "I": {
+    "mean_difference": 0.00702,
+    "se_of_mean": 0.00043,
+    "sd_over_replicates": 0.00269,
+    "mean_bootstrap_se": 0.0026,
+    "mean_widened_se": 0.00374,
+    "mean_sd_between_draws": 0.00213,
+    "concludes_equivalent": 1.0,
+    "difference_detected": 0.45,
+    "difference_detected_without_the_widening": 0.775,
+    "share_of_margin": 0.335
+   },
+   "F": {
+    "mean_difference": 0.0039,
+    "se_of_mean": 0.00036,
+    "sd_over_replicates": 0.00228,
+    "mean_bootstrap_se": 0.00223,
+    "mean_widened_se": 0.00319,
+    "mean_sd_between_draws": 0.00038,
+    "concludes_equivalent": 1.0,
+    "difference_detected": 0.25,
+    "difference_detected_without_the_widening": 0.35,
+    "share_of_margin": 0.186
+   }
+  }
+ }
+}

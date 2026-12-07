@@ -1,0 +1,13 @@
+title,doi_or_id,year,why
+A systematic comparison of computational methods for expression forecasting,10.1101/2023.07.28.551039,2023,benchmark expected by a reviewer; found by title
+Simple controls exceed best deep learning algorithms and reveal foundation model effectiveness for predicting genetic perturbations,10.1093/bioinformatics/btaf317,2025,benchmark expected by a reviewer; found by title
+PertEval-scFM: Benchmarking Single-Cell Foundation Models for Perturbation Effect Prediction,10.1101/2024.10.02.616248,2024,benchmark expected by a reviewer; found by title
+Virtual Cell Challenge: Toward a Turing test for the virtual cell,10.1016/j.cell.2025.06.008,2025,community benchmark; found by title
+scPerturb: harmonized single-cell perturbation data,10.1038/s41592-023-02144-y,2024,data resource; found by title
+Flaws in evaluation schemes for pair-input computational predictions,10.1038/nmeth.2259,2012,hold-out design in a neighbouring field; found by title
+Improving the generalizability of protein-ligand binding predictions with AI-Bind,10.1038/s41467-023-37572-z,2023,topological shortcuts in a neighbouring field; found by title
+Implications of topological imbalance for representation learning on biomedical knowledge graphs,10.1093/bib/bbac279,2022,degree bias in knowledge graphs; found by title
+Large-scale investigation of the reasons why potentially important genes are ignored,10.1371/journal.pbio.2006643,2018,research attention bias; found by title
+On the limits of active module identification,10.1093/bib/bbab066,2021,degree bias in network methods; found by title
+An expanded evaluation of protein function prediction methods shows an improvement in accuracy,arXiv:1601.00891,2016,time-delayed evaluation; found by title
+Leakage and the reproducibility crisis in machine-learning-based science,10.1016/j.patter.2023.100804,2023,leakage taxonomy; found by title

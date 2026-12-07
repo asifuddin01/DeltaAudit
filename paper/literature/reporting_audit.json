@@ -1,0 +1,23 @@
+{
+ "frame": 273,
+ "open": 125,
+ "eligible": 43,
+ "dated": 2,
+ "partial": 2,
+ "inherited": 20,
+ "undated": 19,
+ "any_date": 4,
+ "no_date": 39,
+ "share_no_date": 0.9069767441860465,
+ "later": 3,
+ "earlier": 1,
+ "restricts_evidence": 1,
+ "restricts_date": 0,
+ "discusses": 6,
+ "stratifies": 6,
+ "stratifies_or_discusses": 9,
+ "from_gears": 11,
+ "from_genept": 5,
+ "open_pmc": 60,
+ "open_arxiv": 65
+}

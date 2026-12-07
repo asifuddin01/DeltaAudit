@@ -1,0 +1,42 @@
+id,doi,pmcid,queries,full_text_read,title
+40640612,10.1038/s44320-025-00131-3,PMC12322087,G1_evidence_codes,yes,PerturbNet predicts single-cell responses to unseen chemical and genetic perturbations.
+40993718,10.1186/s13059-025-03779-0,PMC12462335,G2_dated_release,yes,scKAN: interpretable single-cell analysis for cell-type-specific gene discovery and drug repurposing via Kolmogorov-Arnold networks.
+42412811,10.1093/bioinformatics/btag307,PMC13341120,G2_dated_release,yes,PertAdapt: unlocking single-cell foundation models for genetic perturbation prediction via condition-sensitive adaptation.
+42467671,10.1371/journal.pone.0344826,PMC13378983,G2_dated_release G5_graph_null,yes,What topological and geometric structure do biological foundation models learn? Evidence from 141 hypotheses.
+42502841,10.1016/j.synbio.2026.05.014,PMC13400450,G2_dated_release,yes,scYeast: a biological-knowledge-guided foundation model on yeast single-cell transcriptomics.
+42827388,10.1111/mec.70570,PMC13633471,G2_dated_release G3_annotation_bias G6_circularity,yes,Problems With GO Enrichment as an Endpoint for Ecological Omics Interpretation.
+41614120,10.1038/s44387-025-00060-4,PMC12846910,G3_annotation_bias,yes,AI-powered Immune Cell Knowledge Graph (ICKG) with granular immune contexts enables immune program interpretation.
+42527907,10.1186/s12859-026-06538-5,PMC13418759,G3_annotation_bias,yes,Residual-stream geometry of single-cell foundation models carries incremental gene-regulatory signal across tissues.
+42561151,10.1093/bib/bbag420,PMC13446512,G3_annotation_bias,yes,Data-intensive immune network modelling for One Health.
+42658019,10.1093/bioinformatics/btag640,PMC13576074,G3_annotation_bias,yes,Finetuning Foundation Models for Temporal Clinical Transcriptomics Data.
+42974393,10.3389/fgene.2026.1982712,PMC13727319,G3_annotation_bias,yes,"AI and computational methods for reconstructing cell-state-specific gene regulatory networks from single-cell transcriptome and chromatin accessibility data in cancer: methods, applications, and perspectives."
+PMC13675102,,PMC13675102,G3_annotation_bias G6_circularity,yes,Critical assessment in the age of AI: challenges and opportunities for computational biology
+30567711,10.1101/gr.237156.118,PMC6360811,G4_complex_holdout,yes,Anchor: trans-cell type prediction of transcription factor binding sites.
+37002403,10.1038/s41576-023-00586-w,PMC10066026,G4_complex_holdout,yes,Best practices for single-cell analysis across modalities.
+41094040,10.1038/s43588-025-00870-1,PMC12638242,G4_complex_holdout,yes,In silico biological discovery with large perturbation models.
+41674875,10.1002/qub2.65,PMC12805985,G4_complex_holdout,yes,Current opinions on large cellular models.
+42218140,10.1038/s41467-026-73643-7,PMC13392126,G4_complex_holdout,yes,Brieflow: an integrated computational pipeline for high-throughput analysis of optical pooled screening data.
+42491402,10.1002/imt2.70146,PMC13377418,G4_complex_holdout,yes,"Spatial omics in the AI era: Technologies, algorithmic ecosystems, biological applications, and large model perspectives."
+42664972,10.1016/j.cell.2026.08.002,PMC13614707,G4_complex_holdout,no,Genome-scale perturb-seq in primary human CD4+ T cells maps context-specific regulators of T cell programs and human immune traits.
+42893561,10.1093/bib/bbag562,PMC13677070,G4_complex_holdout,yes,Virtual cells: progress and challenges from mechanistic modeling to data-driven integration.
+43076351,10.1093/bib/bbag536,PMC13794126,G4_complex_holdout G5_graph_null,yes,MitoLODE: a virtual mitochondrion framework with knowledge graph priors for trajectory modeling and mechanistic perturbation analysis.
+PPR913188,10.1101/2024.09.16.613342,,G4_complex_holdout,no,Deep learning-based predictions of gene perturbation effects do not yet outperform simple linear baselines
+40186352,10.1016/j.ymthe.2025.04.001,PMC12126764,G5_graph_null,yes,Machine learning approaches enable the discovery of therapeutics across domains.
+41514902,10.3390/biology15010062,PMC12785065,G5_graph_null,yes,LazyNet: Interpretable ODE Modeling of Sparse CRISPR Single-Cell Screens Reveals New Biological Insights.
+41628222,10.1371/journal.pcbi.1013194,PMC12885384,G5_graph_null,yes,Learning genetic perturbation effects with variational causal inference.
+41639087,10.1038/s41467-026-69102-y,PMC12982784,G5_graph_null,yes,scLong: a billion-parameter foundation model for capturing long-range gene context in single-cell transcriptomics.
+42037106,10.1111/jipb.70272,PMC13446599,G5_graph_null,no,"Single-cell insights into plant growth, adaptation, and evolution."
+42101926,10.1093/bib/bbag004,PMC13155112,G5_graph_null,yes,Strategies for constructing context-specific protein-protein interaction networks.
+42715312,10.1126/sciadv.aed3414,PMC13557097,G5_graph_null,yes,A systematic comparison of single-cell perturbation response prediction models.
+42782810,10.3390/cells15181711,PMC13605750,G5_graph_null G7_prereg,yes,"Explicit Mechanistic Operators in Predictive Virtual Cells: Evidence, Failure Modes, and a Minimum Falsification Framework for Single-Cell Perturbation Prediction."
+42860076,10.1016/j.compbiolchem.2026.109480,,G5_graph_null,no,Benchmarking biological knowledge-graph priors against single-cell foundation models for Perturb-seq prediction.
+PPR1292023,10.64898/2026.07.29.741565,,G5_graph_null,no,Multi-scale modeling of human tissues from spatial transcriptomics with TERRA
+42525854,10.1093/bib/bbag365,PMC13418848,G6_circularity,yes,"Imaging-anchored multiomics in cardiovascular disease: integrating cardiac imaging, bulk, single-cell, and spatial transcriptomics."
+42738734,10.3390/molecules31173075,PMC13567094,G6_circularity,yes,Artificial Intelligence-Powered High-Content Analysis: Methodologies and Applications in Bioactive Compound Discovery from Natural Sources.
+41146276,10.1186/s12967-025-07091-0,PMC12560279,G7_prereg,yes,"Transformative advances in single-cell omics: a comprehensive review of foundation models, multimodal integration and computational ecosystems."
+41381900,10.1038/s41746-025-02198-6,PMC12789685,G7_prereg,no,"AI-driven virtual cell models in preclinical research: technical pathways, validation mechanisms, and clinical translation potential."
+41749716,10.3390/bioengineering13020176,PMC12938576,G7_prereg,yes,"A Systematic Review of Contrastive Learning in Medical AI: Foundations, Biomedical Modalities, and Future Directions."
+43032516,10.3389/fonc.2026.1971798,PMC13760505,G7_prereg,yes,Single-cell and spatial multi-omics for studying cell competition in the tumor microenvironment.
+43088082,10.3390/bioengineering13111358,PMC13799543,G7_prereg,yes,A Testable Framework for Mechanics-Conditioned Perturbation Models in Drug Discovery.
+PPR1255282,10.64898/2026.06.15.731445,,G7_prereg,no,Benchmarking gene expression reconstruction from single-cell latent representations
+PPR1258205,10.64898/2026.06.18.733146,,G7_prereg,no,VCBench: A Multi-Dimensional Benchmark for Single-Cell Foundation Models

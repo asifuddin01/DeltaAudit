@@ -1,0 +1,317 @@
+{
+  "go_release": "2026-08-05",
+  "gaf": {
+    "n_annotations": 910476,
+    "share_by_evidence": {
+      "IPI": 0.3212,
+      "IEA": 0.2159,
+      "IDA": 0.1306,
+      "TAS": 0.1222,
+      "IBA": 0.0748,
+      "ISS": 0.0393,
+      "IMP": 0.0303,
+      "NAS": 0.0285
+    },
+    "share_dated_in_release_year": 0.5313,
+    "annotations_citing_the_screen": {
+      "replogle2022": 0,
+      "norman2019": 0
+    }
+  },
+  "settings": {
+    "top_k": 20,
+    "min_jaccard": 0.1,
+    "cluster_cut": 0.8
+  },
+  "datasets": {
+    "replogle_k562": {
+      "n_targets": 1070,
+      "proximity": {
+        "n_held_out": 1070,
+        "max_jaccard_to_training": {
+          "q05": 0.187,
+          "q25": 0.304,
+          "q50": 0.466,
+          "q75": 0.667,
+          "q95": 0.875
+        },
+        "share_with_training_gene_at_jaccard": {
+          "0.3": 0.76,
+          "0.5": 0.479
+        },
+        "share_in_same_cluster_as_training_gene": 0.852,
+        "cluster_disjoint": {
+          "median_max_jaccard_to_training": 0.263,
+          "q95": 0.417,
+          "share_at_0.5": 0.015,
+          "share_with_a_training_gene_at_min_jaccard": 0.993,
+          "smallest_fold": 214,
+          "largest_fold": 214
+        },
+        "clusters": {
+          "n": 273,
+          "largest": 74,
+          "n_singletons": 142,
+          "share_of_genes_in_five_largest": 0.247,
+          "effective_n": 51.3
+        }
+      },
+      "post_screen": {
+        "preprint_posted": "2021-12-17",
+        "first_post_screen_pmid": 34920475,
+        "share_of_rows_with_pmid": 0.558,
+        "share_of_pmid_rows_post_screen": 0.081,
+        "share_of_targets_with_a_post_screen_term": 0.214,
+        "share_of_current_edges_kept": 0.933,
+        "example": {
+          "gene": "CINP",
+          "n_terms": 7,
+          "n_terms_dated": 2,
+          "neighbours": [
+            "TMA16",
+            "NIP7",
+            "CCDC174"
+          ],
+          "neighbours_dated": [
+            "CCDC174",
+            "RPAP1",
+            "C12orf45"
+          ]
+        }
+      },
+      "attention": {
+        "terms_per_target": {
+          "q25": 11.0,
+          "median": 16.0,
+          "q75": 23.0,
+          "max": 108
+        },
+        "gini_of_terms_per_target": 0.325,
+        "spearman_terms_vs_max_jaccard": -0.214
+      },
+      "evidence_graphs": {
+        "all": {
+          "n_annotated": 1066,
+          "n_with_edge": 1063,
+          "n_edges": 15824,
+          "share_of_edges_in_full_graph": 1.0,
+          "median_terms": 16.0
+        },
+        "no_electronic": {
+          "n_annotated": 1066,
+          "n_with_edge": 1064,
+          "n_edges": 16192,
+          "share_of_edges_in_full_graph": 0.684,
+          "median_terms": 14.0
+        },
+        "experimental_only": {
+          "n_annotated": 1063,
+          "n_with_edge": 1063,
+          "n_edges": 16996,
+          "share_of_edges_in_full_graph": 0.428,
+          "median_terms": 9.0
+        },
+        "electronic_only": {
+          "n_annotated": 1058,
+          "n_with_edge": 1054,
+          "n_edges": 15785,
+          "share_of_edges_in_full_graph": 0.371,
+          "median_terms": 6.0
+        },
+        "no_physical_interaction": {
+          "n_annotated": 1064,
+          "n_with_edge": 1056,
+          "n_edges": 15058,
+          "share_of_edges_in_full_graph": 0.862,
+          "median_terms": 14.0
+        },
+        "no_phenotype_or_genetic": {
+          "n_annotated": 1066,
+          "n_with_edge": 1063,
+          "n_edges": 15887,
+          "share_of_edges_in_full_graph": 0.893,
+          "median_terms": 15.0
+        },
+        "phylogenetic_only": {
+          "n_annotated": 1035,
+          "n_with_edge": 1004,
+          "n_edges": 11354,
+          "share_of_edges_in_full_graph": 0.356,
+          "median_terms": 3.0
+        },
+        "process_only": {
+          "n_annotated": 1050,
+          "n_with_edge": 1000,
+          "n_edges": 10257,
+          "share_of_edges_in_full_graph": 0.589,
+          "median_terms": 5.0
+        },
+        "function_only": {
+          "n_annotated": 1046,
+          "n_with_edge": 1043,
+          "n_edges": 17536,
+          "share_of_edges_in_full_graph": 0.255,
+          "median_terms": 4.0
+        },
+        "component_only": {
+          "n_annotated": 1063,
+          "n_with_edge": 1063,
+          "n_edges": 16053,
+          "share_of_edges_in_full_graph": 0.5,
+          "median_terms": 6.0
+        },
+        "phenotype_or_genetic_only": {
+          "n_annotated": 537,
+          "n_with_edge": 444,
+          "n_edges": 1600,
+          "share_of_edges_in_full_graph": 0.364,
+          "median_terms": 1.0
+        },
+        "physical_only": {
+          "n_annotated": 991,
+          "n_with_edge": 991,
+          "n_edges": 17349,
+          "share_of_edges_in_full_graph": 0.143,
+          "median_terms": 2.0
+        }
+      }
+    },
+    "norman": {
+      "n_targets": 105,
+      "proximity": {
+        "n_held_out": 105,
+        "max_jaccard_to_training": {
+          "q05": 0.093,
+          "q25": 0.171,
+          "q50": 0.254,
+          "q75": 0.356,
+          "q95": 0.53
+        },
+        "share_with_training_gene_at_jaccard": {
+          "0.3": 0.429,
+          "0.5": 0.076
+        },
+        "share_in_same_cluster_as_training_gene": 0.543,
+        "cluster_disjoint": {
+          "median_max_jaccard_to_training": 0.188,
+          "q95": 0.305,
+          "share_at_0.5": 0.0,
+          "share_with_a_training_gene_at_min_jaccard": 0.914,
+          "smallest_fold": 19,
+          "largest_fold": 26
+        },
+        "clusters": {
+          "n": 55,
+          "largest": 26,
+          "n_singletons": 43,
+          "share_of_genes_in_five_largest": 0.429,
+          "effective_n": 12.9
+        }
+      },
+      "post_screen": {
+        "preprint_posted": "2019-04-07",
+        "first_post_screen_pmid": 30954041,
+        "share_of_rows_with_pmid": 0.558,
+        "share_of_pmid_rows_post_screen": 0.384,
+        "share_of_targets_with_a_post_screen_term": 0.21,
+        "share_of_current_edges_kept": 0.942
+      },
+      "attention": {
+        "terms_per_target": {
+          "q25": 11.0,
+          "median": 22.0,
+          "q75": 32.0,
+          "max": 86
+        },
+        "gini_of_terms_per_target": 0.384,
+        "spearman_terms_vs_max_jaccard": -0.064
+      },
+      "evidence_graphs": {
+        "all": {
+          "n_annotated": 103,
+          "n_with_edge": 98,
+          "n_edges": 1048,
+          "share_of_edges_in_full_graph": 1.0,
+          "median_terms": 22.0
+        },
+        "no_electronic": {
+          "n_annotated": 103,
+          "n_with_edge": 99,
+          "n_edges": 1087,
+          "share_of_edges_in_full_graph": 0.778,
+          "median_terms": 17.0
+        },
+        "experimental_only": {
+          "n_annotated": 103,
+          "n_with_edge": 100,
+          "n_edges": 1167,
+          "share_of_edges_in_full_graph": 0.494,
+          "median_terms": 9.0
+        },
+        "electronic_only": {
+          "n_annotated": 102,
+          "n_with_edge": 89,
+          "n_edges": 829,
+          "share_of_edges_in_full_graph": 0.735,
+          "median_terms": 8.0
+        },
+        "no_physical_interaction": {
+          "n_annotated": 103,
+          "n_with_edge": 91,
+          "n_edges": 856,
+          "share_of_edges_in_full_graph": 0.943,
+          "median_terms": 20.0
+        },
+        "no_phenotype_or_genetic": {
+          "n_annotated": 103,
+          "n_with_edge": 99,
+          "n_edges": 1087,
+          "share_of_edges_in_full_graph": 0.934,
+          "median_terms": 19.0
+        },
+        "phylogenetic_only": {
+          "n_annotated": 100,
+          "n_with_edge": 92,
+          "n_edges": 1014,
+          "share_of_edges_in_full_graph": 0.601,
+          "median_terms": 4.0
+        },
+        "process_only": {
+          "n_annotated": 102,
+          "n_with_edge": 76,
+          "n_edges": 418,
+          "share_of_edges_in_full_graph": 0.904,
+          "median_terms": 8.0
+        },
+        "function_only": {
+          "n_annotated": 101,
+          "n_with_edge": 100,
+          "n_edges": 1258,
+          "share_of_edges_in_full_graph": 0.548,
+          "median_terms": 6.0
+        },
+        "component_only": {
+          "n_annotated": 102,
+          "n_with_edge": 102,
+          "n_edges": 1412,
+          "share_of_edges_in_full_graph": 0.5,
+          "median_terms": 4.0
+        },
+        "phenotype_or_genetic_only": {
+          "n_annotated": 59,
+          "n_with_edge": 32,
+          "n_edges": 41,
+          "share_of_edges_in_full_graph": 0.707,
+          "median_terms": 1.0
+        },
+        "physical_only": {
+          "n_annotated": 93,
+          "n_with_edge": 93,
+          "n_edges": 1571,
+          "share_of_edges_in_full_graph": 0.231,
+          "median_terms": 1.0
+        }
+      }
+    }
+  }
+}

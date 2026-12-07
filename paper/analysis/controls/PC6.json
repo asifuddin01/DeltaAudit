@@ -1,0 +1,90 @@
+{
+ "n_reps": 20,
+ "n_draws": 10,
+ "margin": 0.021,
+ "widening_sd": 0.00382,
+ "calibrated_by": 0.0,
+ "per_cell": {
+  "0.05x1": {
+   "fraction": 0.05,
+   "terms": 1,
+   "mean_difference": -0.001,
+   "sd_over_replicates": 0.0011,
+   "concludes_equivalent": 1.0,
+   "difference_detected": 0.0,
+   "mean_widened_se": 0.00399
+  },
+  "0.05x3": {
+   "fraction": 0.05,
+   "terms": 3,
+   "mean_difference": -0.0069,
+   "sd_over_replicates": 0.0028,
+   "concludes_equivalent": 0.95,
+   "difference_detected": 0.25,
+   "mean_widened_se": 0.00483
+  },
+  "0.05x10": {
+   "fraction": 0.05,
+   "terms": 10,
+   "mean_difference": -0.0131,
+   "sd_over_replicates": 0.0046,
+   "concludes_equivalent": 0.35,
+   "difference_detected": 0.55,
+   "mean_widened_se": 0.00626
+  },
+  "0.2x1": {
+   "fraction": 0.2,
+   "terms": 1,
+   "mean_difference": -0.0055,
+   "sd_over_replicates": 0.0024,
+   "concludes_equivalent": 1.0,
+   "difference_detected": 0.0,
+   "mean_widened_se": 0.0049
+  },
+  "0.2x3": {
+   "fraction": 0.2,
+   "terms": 3,
+   "mean_difference": -0.0212,
+   "sd_over_replicates": 0.0053,
+   "concludes_equivalent": 0.0,
+   "difference_detected": 1.0,
+   "mean_widened_se": 0.0069
+  },
+  "0.2x10": {
+   "fraction": 0.2,
+   "terms": 10,
+   "mean_difference": -0.0315,
+   "sd_over_replicates": 0.0074,
+   "concludes_equivalent": 0.0,
+   "difference_detected": 0.9,
+   "mean_widened_se": 0.01031
+  },
+  "0.4x1": {
+   "fraction": 0.4,
+   "terms": 1,
+   "mean_difference": -0.0104,
+   "sd_over_replicates": 0.0027,
+   "concludes_equivalent": 0.75,
+   "difference_detected": 0.45,
+   "mean_widened_se": 0.00564
+  },
+  "0.4x3": {
+   "fraction": 0.4,
+   "terms": 3,
+   "mean_difference": -0.0332,
+   "sd_over_replicates": 0.0051,
+   "concludes_equivalent": 0.0,
+   "difference_detected": 1.0,
+   "mean_widened_se": 0.00879
+  },
+  "0.4x10": {
+   "fraction": 0.4,
+   "terms": 10,
+   "mean_difference": -0.0314,
+   "sd_over_replicates": 0.0077,
+   "concludes_equivalent": 0.0,
+   "difference_detected": 0.7,
+   "mean_widened_se": 0.01429
+  }
+ }
+}

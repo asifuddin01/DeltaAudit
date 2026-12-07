@@ -1,0 +1,416 @@
+title,decision,reason
+Predicting protease types by hybridizing gene ontology and pseudo amino acid composition.,exclude,X8 (title read) not about bias in annotation or network prediction
+The use of multiple hierarchically independent gene ontology terms in gene function prediction and genome annotation.,exclude,X8 (title read) not about bias in annotation or network prediction
+Onto-CC: a web server for identifying Gene Ontology conceptual clusters.,exclude,X8 (title read) not about bias in annotation or network prediction
+The use of gene ontology evidence codes in preventing classifier assessment bias.,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+Text-based over-representation analysis of microarray gene lists with annotation bias.,exclude,X8 (title read) not about bias in annotation or network prediction
+WeGAS: a web-based microbial genome annotation system.,exclude,X8 (title read) not about bias in annotation or network prediction
+From evidence to inference: Probing the evolution of protein interaction networks,exclude,X8 (title read) not about bias in annotation or network prediction
+Gene ontology analysis for RNA-seq: accounting for selection bias.,exclude,X8 (title read) not about bias in annotation or network prediction
+Protein Interaction Networks—More Than Mere Modules,exclude,X8 (title read) not about bias in annotation or network prediction
+Protein interaction network underpins concordant prognosis among heterogeneous breast cancer signatures,exclude,X8 (title read) not about bias in annotation or network prediction
+IntelliGO: a new vector-based semantic similarity measure including annotation origin,exclude,X8 (title read) not about bias in annotation or network prediction
+GO Trimming: Systematically reducing redundancy in large Gene Ontology datasets.,exclude,X8 (title read) not about bias in annotation or network prediction
+"The impact of multifunctional genes on ""guilt by association"" analysis.",include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+The role of indirect connections in gene networks in predicting function,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+Length bias correction in gene ontology enrichment analysis using logistic regression.,exclude,X8 (title read) not about bias in annotation or network prediction
+The ortholog conjecture is untestable by the current gene ontology but is supported by RNA sequencing data.,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+The mammalian adult neurogenesis gene ontology (MANGO) provides a structural framework for published information on genes regulating adult hippocampal neurogenesis.,exclude,X8 (title read) not about bias in annotation or network prediction
+On the Use of Gene Ontology Annotations to Assess Functional Similarity among Orthologs and Paralogs: A Short Report.,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+Progress and challenges in the computational prediction of gene function using networks,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+A Resource of Quantitative Functional Annotation for Homo sapiens Genes,exclude,X8 (title read) not about bias in annotation or network prediction
+“Guilt by Association” Is the Exception Rather Than the Rule in Gene Networks,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+"Assessing identity, redundancy and confounds in Gene Ontology annotations over time.",include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+A novel insight into Gene Ontology semantic similarity.,exclude,X8 (title read) not about bias in annotation or network prediction
+Ribosome traffic on mRNAs maps to gene ontology: genome-wide quantification of translation initiation rates and polysome size regulation.,exclude,X8 (title read) not about bias in annotation or network prediction
+Progress and challenges in the computational prediction of gene function using networks: 2012-2013 update,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+Compensating for literature annotation bias when predicting novel drug-disease relationships through Medical Subject Heading Over-representation Profile (MeSHOP) similarity.,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+Information-theoretic evaluation of predicted ontological annotations.,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+Biases in the Experimental Annotations of Protein Function and Their Effect on Our Understanding of Protein Function Space,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+A weighted multipath measurement based on gene ontology for estimating gene products similarity.,exclude,X8 (title read) not about bias in annotation or network prediction
+Inferring gene function from evolutionary change in signatures of translation efficiency,exclude,X8 (title read) not about bias in annotation or network prediction
+Unbiased Functional Clustering of Gene Variants with a Phenotypic-Linkage Network,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+Bias tradeoffs in the creation and analysis of protein–protein interaction networks,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+Gene Function Prediction from Functional Association Networks Using Kernel Partial Least Squares Regression.,exclude,X8 (title read) not about bias in annotation or network prediction
+Codon bias and gene ontology in holometabolous and hemimetabolous insects.,exclude,X8 (title read) not about bias in annotation or network prediction
+Predicting protein function via downward random walks on a gene ontology.,exclude,X8 (title read) not about bias in annotation or network prediction
+Protein interaction network constructing based on text mining and reinforcement learning with application to prostate cancer.,exclude,X8 (title read) not about bias in annotation or network prediction
+Heterogeneous Network Edge Prediction: A Data Integration Approach to Prioritize Disease-Associated Genes,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+Extreme multifunctional proteins identified from a human protein interaction network,exclude,X8 (title read) not about bias in annotation or network prediction
+Genome-Wide Detection and Analysis of Multifunctional Genes,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+BMRF-MI: integrative identification of protein interaction network by modeling the gene dependency,exclude,X8 (title read) not about bias in annotation or network prediction
+Bridging topological and functional information in protein interaction networks by short loops profiling,exclude,X8 (title read) not about bias in annotation or network prediction
+Positive and negative forms of replicability in gene network analysis,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+A close look at protein function prediction evaluation protocols,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+Gene and protein networks in understanding cellular function,exclude,X8 (title read) not about bias in annotation or network prediction
+Dynamics of the discovery process of protein-protein interactions from low content studies,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+Membrane gene ontology bias in sequencing and microarray obtained by housekeeping-gene analysis.,exclude,X8 (title read) not about bias in annotation or network prediction
+Inferring weighted gene annotations from expression data,exclude,X8 (title read) not about bias in annotation or network prediction
+Structural Comparison of Gene Relevance Networks for Breast Cancer Tissues in Different Grades.,exclude,X8 (title read) not about bias in annotation or network prediction
+The impact of Gene Ontology evolution on GO-Term Information Content,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+"Ligand Similarity Complements Sequence, Physical Interaction, and Co-Expression for Gene Function Prediction",exclude,X8 (title read) not about bias in annotation or network prediction
+EGAD: ultra-fast functional analysis of gene networks,exclude,X8 (title read) not about bias in annotation or network prediction
+Large-scale automated protein function prediction,exclude,X8 (title read) not about bias in annotation or network prediction
+Interpretation of biological experiments changes with evolution of Gene Ontology and its annotations,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+"Gene Ontology: Pitfalls, Biases, and Remedies.",include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+Using Optimal F-Measure and Random Resampling in Gene Ontology Enrichment Calculations,exclude,X8 (title read) not about bias in annotation or network prediction
+Evaluating Computational Gene Ontology Annotations.,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+"De novo assembly and annotation of the whole genomic analysis of Vibrio campbellii RT-1 strain, from infected shrimp: Litopenaeus vannamei.",exclude,X8 (title read) not about bias in annotation or network prediction
+DiffSLC: A graph centrality method to detect essential proteins of a protein-protein interaction network.,exclude,X8 (title read) not about bias in annotation or network prediction
+Functional association networks for disease gene prediction,exclude,X8 (title read) not about bias in annotation or network prediction
+Prediction of optimal gene functions for osteosarcoma using gene ontology and microarray profiles,exclude,X8 (title read) not about bias in annotation or network prediction
+Exploring Approaches for Detecting Protein Functional Similarity within an Orthology-based Framework,exclude,X8 (title read) not about bias in annotation or network prediction
+Combined GWAS and ‘guilt by association’-based prioritization analysis identifies functional candidate genes for body size in sheep,exclude,X8 (title read) not about bias in annotation or network prediction
+Evaluating the effect of annotation size on measures of semantic similarity,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+A network diffusion approach to inferring sample-specific function reveals functional changes associated with breast cancer,exclude,X8 (title read) not about bias in annotation or network prediction
+NoGOA: predicting noisy GO annotations using evidences and sparse representation,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+Interpretation of biological experiments changes with evolution of the Gene Ontology and its annotations.,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+Epigenetic Variability Confounds Transcriptome but Not Proteome Profiling for Coexpression-based Gene Function Prediction.,exclude,X8 (title read) not about bias in annotation or network prediction
+Gene annotation bias impedes biomedical research.,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+CommWalker: correctly evaluating modules in molecular networks in light of annotation bias.,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+pBRIT: gene prioritization by correlating functional and phenotypic annotations through integrative data fusion.,exclude,X8 (title read) not about bias in annotation or network prediction
+Random walk with restart on multiplex and heterogeneous biological networks,exclude,X8 (title read) not about bias in annotation or network prediction
+Identifying noisy functional annotations of proteins using sparse semantic similarity,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+CirGO: an alternative circular way of visualising gene ontology terms.,exclude,X8 (title read) not about bias in annotation or network prediction
+Integrating genome-wide association study with regulatory SNP annotation information identified candidate genes and pathways for schizophrenia.,exclude,X8 (title read) not about bias in annotation or network prediction
+Reconstruction and functional annotation of  <i>Ascosphaera apis</i>  full-length transcriptome via PacBio single-molecule long-read sequencing,exclude,X8 (title read) not about bias in annotation or network prediction
+"GO functional similarity clustering depends on similarity measure, clustering method, and annotation completeness.",include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+Protein-Protein interaction network analyses of human WNT proteins involved in neural development.,exclude,X8 (title read) not about bias in annotation or network prediction
+Prediction of key gene function in spinal muscular atrophy using guilt by association method based on network and gene ontology,exclude,X8 (title read) not about bias in annotation or network prediction
+Annotation of gene product function from high-throughput studies using the Gene Ontology,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+Automatic Gene Function Prediction in the 2020's.,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+Summary Visualisations of Gene Ontology Terms with GO-Figure!,exclude,X8 (title read) not about bias in annotation or network prediction
+"GOMCL: a toolkit to cluster, evaluate, and extract non-redundant associations of Gene Ontology-based functions.",exclude,X8 (title read) not about bias in annotation or network prediction
+circ2GO: A Database Linking Circular RNAs to Gene Function.,exclude,X8 (title read) not about bias in annotation or network prediction
+Reconstruction and functional annotation of Ascosphaera apis full-length transcriptome utilizing PacBio long reads combined with Illumina short reads.,exclude,X8 (title read) not about bias in annotation or network prediction
+circMeta: a unified computational framework for genomic feature annotation and differential expression analysis of circular RNAs.,exclude,X8 (title read) not about bias in annotation or network prediction
+The role of 3'UTR-protein complexes in the regulation of protein multifunctionality and subcellular localization.,exclude,X8 (title read) not about bias in annotation or network prediction
+Constructing cancer patient-specific and group-specific gene networks with multi-omics data.,exclude,X8 (title read) not about bias in annotation or network prediction
+Identification of Functional Genes in Pterygium Based on Bioinformatics Analysis.,exclude,X8 (title read) not about bias in annotation or network prediction
+Network Pharmacology Analysis to Uncover the Potential Mechanisms of Lycium barbarum on Colorectal Cancer.,exclude,X8 (title read) not about bias in annotation or network prediction
+Reappraisal of FDA approved drugs against Alzheimer's disease based on differential gene expression and protein interaction network analysis: an in silico approach.,exclude,X8 (title read) not about bias in annotation or network prediction
+Comparative evaluation of network features for the prediction of breast cancer metastasis.,exclude,X8 (title read) not about bias in annotation or network prediction
+Identification of key genes for type 1 diabetes mellitus by network-based guilt by association.,exclude,X8 (title read) not about bias in annotation or network prediction
+Network and pathway enrichment analysis of Attention Deficit/Hyperactivity Disorder candidate genes.,exclude,X8 (title read) not about bias in annotation or network prediction
+<i>In silico</i> Analysis Excavates A Novel Competing Endogenous RNA Subnetwork in Adolescent Idiopathic Scoliosis.,exclude,X8 (title read) not about bias in annotation or network prediction
+Benchmarking gene ontology function predictions using negative annotations,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+"Functional Annotation of the Transcriptome of the Pig, Sus scrofa, Based Upon Network Analysis of an RNAseq Transcriptional Atlas",exclude,X8 (title read) not about bias in annotation or network prediction
+De novo missense variants disrupting protein–protein interactions affect risk for autism through gene co-expression and protein networks in neuronal cell types,exclude,X8 (title read) not about bias in annotation or network prediction
+Statistical normalisation of network propagation methods for computational biology,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+Summary Visualizations of Gene Ontology Terms With GO-Figure!,exclude,X8 (title read) not about bias in annotation or network prediction
+Predicting trait phenotypes from knowledge of the topology of gene networks,exclude,X8 (title read) not about bias in annotation or network prediction
+Identification of Hub Gene in Cervical Cancer by Weighted Gene Co-Expression Network Analysis,exclude,X8 (title read) not about bias in annotation or network prediction
+PD-1 Coexpression Gene Analysis and the Regulatory Network in Endometrial Cancer Based on Bioinformatics Analysis.,exclude,X8 (title read) not about bias in annotation or network prediction
+A Molecular Interaction Map of <i>Klebsiella pneumoniae</i> and Its Human Host Reveals Potential Mechanisms of Host Cell Subversion.,exclude,X8 (title read) not about bias in annotation or network prediction
+Improving gene function predictions using independent transcriptional components,exclude,X8 (title read) not about bias in annotation or network prediction
+DTI-Voodoo: machine learning over interaction networks and ontology-based background knowledge predicts drug–target interactions,exclude,X8 (title read) not about bias in annotation or network prediction
+Identification and characterization of proteins of unknown function (PUFs) in Clostridium thermocellum DSM 1313 strains as potential genetic engineering targets,exclude,X8 (title read) not about bias in annotation or network prediction
+The Power of Universal Contextualized Protein Embeddings in Cross-species Protein Function Prediction,exclude,X8 (title read) not about bias in annotation or network prediction
+Is there data leakage in protein-protein interaction prediction using knowledge graphs?,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+Modeling Subjective Affect Annotations with Multi-Task Learning.,exclude,X8 (title read) not about bias in annotation or network prediction
+"Whole-Genome Sequence, Assembly and Annotation of an Invasive Plant, <i>Lonicera maackii</i> (Amur Honeysuckle).",exclude,X8 (title read) not about bias in annotation or network prediction
+"Deciphering the potential of a plant growth promoting endophyte <i>Rhizobium</i> sp. WYJ-E13, and functional annotation of the genes involved in the metabolic pathway.",exclude,X8 (title read) not about bias in annotation or network prediction
+"Functional Annotation of circRNAs in Tea Leaves After Infection by the Tea Leaf Spot Pathogen, <i>Lasiodiplodia theobromae</i>.",exclude,X8 (title read) not about bias in annotation or network prediction
+Gene and protein interaction network analysis in the epithelial-mesenchymal transition of Hertwig's Epithelial Root Sheath reveals periodontal regenerative drug targets - An in silico study.,exclude,X8 (title read) not about bias in annotation or network prediction
+Protein-protein interaction network of E. coli K-12 has significant high-dimensional cavities: new insights from algebraic topological studies.,exclude,X8 (title read) not about bias in annotation or network prediction
+WINNER: A network biology tool for biomolecular characterization and prioritization.,exclude,X8 (title read) not about bias in annotation or network prediction
+Biological networks in gestational diabetes mellitus: insights into the mechanism of crosstalk between long non-coding RNA and N<sup>6</sup>-methyladenine modification.,exclude,X8 (title read) not about bias in annotation or network prediction
+Radix &lt;i&gt;Salvia miltiorrhiza&lt;/i&gt; for Ankylosing Spondylitis: Determining Potential Inflammatory Molecular Targets and Mechanism Using Network Pharmacology.,exclude,X8 (title read) not about bias in annotation or network prediction
+A global  <i>Anopheles gambiae</i>  gene co-expression network constructed from hundreds of experimental conditions with missing values,exclude,X8 (title read) not about bias in annotation or network prediction
+<strong> </strong>Spatial and Functional Mapping of Spliceosome and Centrosome Proximity Revealed by Proteogenomics Profiling<strong> </strong>,exclude,X8 (title read) not about bias in annotation or network prediction
+Using network pharmacology and molecular docking verification to explore the mechanism of ursolic acid in the treatment of osteoporosis.,exclude,X8 (title read) not about bias in annotation or network prediction
+The Mechanism Study of Common Flavonoids on Antiglioma Based on Network Pharmacology and Molecular Docking.,exclude,X8 (title read) not about bias in annotation or network prediction
+On functional annotation with gene co-expression networks,exclude,X8 (title read) not about bias in annotation or network prediction
+GOThresher: a program to remove annotation biases from protein function annotation datasets.,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+The potential mechanism of Bu Shen Zhuang Jin Decoction in the treatment of anti-osteoporosis based on mass spectrometry analysis-network pharmacology-molecular docking,exclude,X8 (title read) not about bias in annotation or network prediction
+BioBLP: a modular framework for learning on multimodal biomedical knowledge graphs.,exclude,X8 (title read) not about bias in annotation or network prediction
+Analyzing and Comparing Omicron Lineage Variants Protein-Protein Interaction Network Using Centrality Measure.,exclude,X8 (title read) not about bias in annotation or network prediction
+[Mechanism of Marsdenia tenacissima against ovarian cancer based on network pharmacology and experimental verification].,exclude,X8 (title read) not about bias in annotation or network prediction
+Bioinformatics analysis of competing endogenous RNA network in decidual natural killer cell from unexplained recurrent spontaneous abortion.,exclude,X8 (title read) not about bias in annotation or network prediction
+Bioinformatics and network pharmacology analysis of drug targets and mechanisms related to the comorbidity of epilepsy and migraine.,exclude,X8 (title read) not about bias in annotation or network prediction
+"[Mechanism of active components of ""Notoginseng Radix et Rhizoma-Drynariae Rhizoma"" in treatment of osteoporosis based on network pharmacology and in vitro cell experiment].",exclude,X8 (title read) not about bias in annotation or network prediction
+Identification of the lncRNA-miRNA‒mRNA regulatory network for middle cerebral artery occlusion-induced ischemic stroke.,exclude,X8 (title read) not about bias in annotation or network prediction
+Mechanism of Gynostemmae Pentaphylli Herba in the treatment of ischemic stroke based on network pharmacology and molecular docking.,exclude,X8 (title read) not about bias in annotation or network prediction
+Exploring the mechanism of Wuzi Yanzong Pill in treating menopausal osteoporosis based on bioinformatics and network pharmacology,exclude,X8 (title read) not about bias in annotation or network prediction
+Functional unknomics: Systematic screening of conserved genes of unknown function,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+Identification of Hub Genes Associated with Breast Cancer Using Integrated Gene Expression Data with Protein-Protein Interaction Network,exclude,X8 (title read) not about bias in annotation or network prediction
+Breast Cancer Therapeutics and Hippo Signaling Pathway: Novel MicroRNA-Gene-Protein Interaction Networks,exclude,X8 (title read) not about bias in annotation or network prediction
+A Cyclic Permutation Approach to Removing Spatial Dependency between Clustered Gene Ontology Terms.,exclude,X8 (title read) not about bias in annotation or network prediction
+Adaptive Annotation Correlation Based Multi-Annotation Learning for Calibrated Medical Image Segmentation.,exclude,X8 (title read) not about bias in annotation or network prediction
+Functional annotation of insecta transcriptomes: A cautionary tale from Lepidoptera.,exclude,X8 (title read) not about bias in annotation or network prediction
+Emergence of power law distributions in protein-protein interaction networks through study bias.,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+Regulation of wheat growth by soil multifunctionality and metagenomic-based microbial functional profiles under mulching treatments.,exclude,X8 (title read) not about bias in annotation or network prediction
+Cracking the black box of deep sequence-based protein-protein interaction prediction.,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+"Integrative network pharmacology, molecular docking, and dynamic simulation analysis of a polyherbal formulation for potential therapeutic impact on prostate cancer.",exclude,X8 (title read) not about bias in annotation or network prediction
+Unveiling the potential mechanisms of Amomi fructus against gastric ulcers via integrating network pharmacology and in vivo experiments.,exclude,X8 (title read) not about bias in annotation or network prediction
+The probability of edge existence due to node degree: a baseline for network-based predictions,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+ScorER: Exploring Annotation Bias in Vision-Based Neonatal Pain Assessment.,exclude,X8 (title read) not about bias in annotation or network prediction
+"GhostBuster: A Deep-Learning-based, Literature-Unbiased Gene Prioritization Tool for Gene Annotation Prediction",include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+circGPAcorr: an integrative tool for functional annotation of circular RNAs using expression data.,exclude,X8 (title read) not about bias in annotation or network prediction
+Bakta Web - rapid and standardized genome annotation on scalable infrastructures.,exclude,X8 (title read) not about bias in annotation or network prediction
+Learning maximally spanning representations improves protein function annotation,exclude,X8 (title read) not about bias in annotation or network prediction
+Let there be multifunctionality: Uncovering the criticality zoo of the AC-DC genetic circuit,exclude,X8 (title read) not about bias in annotation or network prediction
+Characterization of PRDM9 Multifunctionality in Yak Testes Through Protein Interaction Mapping.,exclude,X8 (title read) not about bias in annotation or network prediction
+"[Patterns and mechanisms of the &lt;b&gt;""&lt;/b&gt;treating skin with skin&lt;b&gt;""&lt;/b&gt; therapy under traditional Chinese medicine analogical thinking based on data mining and network pharmacology].",exclude,X8 (title read) not about bias in annotation or network prediction
+Predicting functions of uncharacterized gene products from microbial communities,exclude,X8 (title read) not about bias in annotation or network prediction
+EvoWeaver: large-scale prediction of gene functional associations from coevolutionary signals,exclude,X8 (title read) not about bias in annotation or network prediction
+Meta-learning optimizes predictions of missing links in real-world networks,exclude,X8 (title read) not about bias in annotation or network prediction
+Accurate prediction of drug-protein interactions by maintaining the original topological relationships among embeddings,exclude,X8 (title read) not about bias in annotation or network prediction
+A longitudinal analysis of function annotations of the human proteome reveals consistently high biases,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+Differences in GenBank and RefSeq annotations may affect genomics data interpretation for Pseudomonas putida KT2440,exclude,X8 (title read) not about bias in annotation or network prediction
+"ENQUIRE automatically reconstructs, expands, and drives enrichment analysis of gene and Mesh co-occurrence networks from context-specific biomedical literature",exclude,X8 (title read) not about bias in annotation or network prediction
+Exploring the Evolution of the Gene Ontology and its Impact on Enrichment Analysis,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+SparseKG-Flow: A Virtual Cell Generative Architecture Unifying Structural Causal Models and Knowledge Graph Priors for Single-Cell Drug Perturbation Prediction.,exclude,X8 (title read) not about bias in annotation or network prediction
+A Dimension-Matched Quantum Feature Map for Hierarchical Gene Ontology Term Prediction: Attributing the Gain on CAFA6,exclude,X8 (title read) not about bias in annotation or network prediction
+Confidence-aware learning for transcriptome-based prediction of OXPHOS genes in  <i>Caenorhabditis elegans</i>  under incomplete functional annotation,exclude,X8 (title read) not about bias in annotation or network prediction
+Dissect the Common Molecular Origins of Polycystic Ovarian Syndrome and Alzheimer’s Disease: A Review Complemented with Protein-Protein Interaction Network Analysis,exclude,X8 (title read) not about bias in annotation or network prediction
+Let there be multifunctionality: Uncovering the dynamical zoo of the AC-DC genetic circuit.,exclude,X8 (title read) not about bias in annotation or network prediction
+MoBC-Net: computing network inter-module distance and module-based betweenness centrality.,exclude,X8 (title read) not about bias in annotation or network prediction
+Network-based analysis reveals genetic diversity of human-brain expressed genes with high evolutionary rates.,exclude,X8 (title read) not about bias in annotation or network prediction
+"Network Pharmacology and Molecular Mechanisms of Astragalus membranaceus (Huangqi) Targeting Kinase Pathways in Oncological, Cardiovascular, and Metabolic Diseases",exclude,X8 (title read) not about bias in annotation or network prediction
+Single-Sample Network Topology Unveils Pathogenic Hubs in Sjögren’s Disease,exclude,X8 (title read) not about bias in annotation or network prediction
+Identification of potential therapeutic phytochemicals and candidate biomarkers for osteomyelitis using network pharmacology and molecular docking approaches.,exclude,X8 (title read) not about bias in annotation or network prediction
+Bulk RNA-seq datasets analysis integration identifies robust drought-responsive genes and functional networks in &lt;i&gt;Eucalyptus grandis&lt;/i&gt;.,exclude,X8 (title read) not about bias in annotation or network prediction
+ProteinExt3: Adaptive Fusion of Protein Language Models for Protein Function and Target Annotation.,exclude,X8 (title read) not about bias in annotation or network prediction
+Calibrated structural homology transfer yields putative molecular functions for domains of unknown function in four model proteomes,exclude,X8 (title read) not about bias in annotation or network prediction
+LAFA: a framework for reproducible longitudinal assessment of protein function annotation models.,include,"I3 (title read) bias, circularity, evidence or time in annotation/network prediction"
+Beyond Network Topology: Biological Evidence Integration and Reproducible Benchmarking for Protein Complex Detection,exclude,X8 (title read) not about bias in annotation or network prediction
+Protein Functional Semantic Alignment via Representation Rectification,exclude,X8 (title read) not about bias in annotation or network prediction
+Pharmacology Knowledge Graphs: Do We Need Chemical Structure for Drug Repurposing?,exclude,X8 (title read) not about bias in annotation or network prediction
+Confidence-aware learning for transcriptome-based prediction of OXPHOS genes in Caenorhabditis elegans under incomplete functional annotation,exclude,X8 (title read) not about bias in annotation or network prediction
+Computational approaches to quantify and enhance protein function annotations in model organisms,exclude,X8 (title read) not about bias in annotation or network prediction
+Identifying hot-spot pathways in fishery science and technology innovation through temporal heterogeneous graph neural networks,exclude,X8 (title read) not about bias in annotation or network prediction
+PLMView: collaborative protein language model representations for fast and scalable specialized protein function inference,exclude,X8 (title read) not about bias in annotation or network prediction
+Robust causal gene network estimation for large-scale single-cell perturbation screens using reduced control function,exclude,X8 (title read) not about bias in annotation or network prediction
+Network pharmacology and molecular docking-based investigation of flavonoids against diabetes-associated inflammation: Mechanistic insights into a multi-target therapeutic approach.,exclude,X8 (title read) not about bias in annotation or network prediction
+Predicting which genes will respond to transcription factor perturbations,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Improving Genetic Perturbation Response Prediction with an Enhanced Biological Knowledge Graph,include,I1 (title/abstract read) predicts unseen genetic perturbations
+CODEX: COunterfactual Deep learning for the in silico EXploration of cancer cell line perturbations,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Signals in the Cells: Multimodal and Contextualized Machine Learning Foundations for Therapeutics,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+SpatialProp: tissue perturbation modeling with spatially resolved single-cell transcriptomics,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Keeping SCORE enables interpretable uncertainty-aware classification from diffusion models for genomics,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+HypoGeneAgent: A Hypothesis Language Agent for Gene-Set Cluster Resolution Selection Using Perturb-seq Datasets,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Efficient Data Selection for Training Genomic Perturbation Models,include,I1 (title/abstract read) predicts unseen genetic perturbations
+Interpretable Perturbation Modeling Through Biomedical Knowledge Graphs,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+"AI-driven virtual cell models in preclinical research: technical pathways, validation mechanisms, and clinical translation potential",background,"B1 review, perspective or news item"
+"Design-of-Experiments for Nonlinear, Multivariate Biology: Rethinking Experimental Design through Perturb-seq",exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Tabular Foundation Models Are Competitive Cellular Perturbation Predictors Across Biological Scales,include,I1 (title/abstract read) predicts unseen genetic perturbations
+DEG2MOL: Conditional Latent Flow Matching for Transcriptome-Guided &lt;i&gt;de novo&lt;/i&gt; Drug Design.,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+"Causal regulators of human T-cell and macrophage activation from perturbation screens, and a replicated coupling of T-cell exhaustion markers with macrophage M1 activation in patients under checkpoint blockade",exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+A transcription factor regulatory atlas for activity inference and perturbation prediction.,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Target scale shapes which gene relationships are prioritized by single-cell kinetic sensitivity,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+SLIM: A small linear model with STRING embeddings for single-cell genetic perturbation prediction,include,I1 (title/abstract read) predicts unseen genetic perturbations
+EMBER: Contextualized gene representations enable compositional prediction across cellular perturbations,include,I1 (title/abstract read) predicts unseen genetic perturbations
+"ISP Platform powered by Geneformer: Framework for Cross-Species, State-Feedback, and Multi-Gene  <i>In Silico</i>  Perturbation Screens with Application to iPS Cell State Transitions",exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Network-guided discovery and virtual perturbation identify clinically associated gene modules in acute myeloid leukemia,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Perturbation Curve models continuous transcriptional response trajectories and improves prediction of genetic modulations,include,I1 (title/abstract read) predicts unseen genetic perturbations
+A macrophage co-expression signature enables robust prognostic prediction in glioblastoma.,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Prediction of therapeutic targets and drug candidates for pancreatic ductal adenocarcinoma by network-based computational framework.,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Progressive Multi-Agent Reasoning for Biological Perturbation Prediction,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+VCLMU: Mechanism-Centric Virtual Cell World Modeling for Perturbation Response,include,I1 (title/abstract read) predicts unseen genetic perturbations
+Lingshu-Cell: A generative cellular world model for transcriptome modeling toward virtual cells,include,I1 (title/abstract read) predicts unseen genetic perturbations
+MRFlow: Mechanism-Structured Residual Flow Matching for Virtual Cell Perturbation Prediction,include,I1 (title/abstract read) predicts unseen genetic perturbations
+Escaping cells dilute CRISPR screen responses unequally across cell types,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Learning Adaptive Perturbation-Conditioned Contexts for Robust Transcriptional Response Prediction,include,I1 (title/abstract read) predicts unseen genetic perturbations
+Adaptive Data-Knowledge Alignment in Genetic Perturbation Prediction,include,I1 (title/abstract read) predicts unseen genetic perturbations
+Predicting transcriptional interactions with GrnPFN,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+PerturbAgent: an agentic AI system for analysis and prediction of genetic perturbations,include,I1 (title/abstract read) predicts unseen genetic perturbations
+scLDM: a conditional diffusion framework for single-cell perturbation prediction,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+COMPASS: Component-Wise Inference of Shared and Gene-Specific Perturbation Response,include,I1 (title/abstract read) predicts unseen genetic perturbations
+CASCADE: An Agentic Regulatory Network Framework for Patient-Data-Validated Downstream Perturbation Prediction,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+AI for Biologists: The Knowledge Boundaries of Foundation Models in the Age of Agentic Systems,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Do Language Models Know What Compelling Scientific Evidence Looks Like?,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Integrating virtual cell modeling with patient-derived transcriptomics to uncover target signals in rheumatoid arthritis,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+∑ 0 –EvoCell: An AI-Native Ontology that Unifies Evolutionary and Cell Biology in Latent Space,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Source Geometry and Receiver Ascertainment Limit Spatial Perturbation Inference,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Shared clones make random cell halves look reproducible in pooled screens,include,"I2 (title/abstract read) benchmark, metric or evaluation study"
+InDyVAE: An interaction and dependency-aware variational autoencoder for single-cell perturbation response generation.,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+The Library of Integrated Network-Based Cellular Signatures NIH Program: System-Level Cataloging of Human Cells Response to Perturbations,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+KCML: a machine‐learning framework for inference of multi‐scale gene functions from genetic perturbation screens,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+CellBox: Interpretable Machine Learning for Perturbation Biology with Application to the Design of Cancer Combination Therapy,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Predicting the effects of multigene perturbations,background,"B1 review, perspective or news item"
+Machine learning predicts cellular response to genetic perturbation,background,"B1 review, perspective or news item"
+Toward subtask-decomposition-based learning and benchmarking for predicting genetic perturbation outcomes and beyond,include,"I2 (title/abstract read) benchmark, metric or evaluation study"
+Toward a foundation model of causal cell and tissue biology with a Perturbation Cell and Tissue Atlas,background,"B1 review, perspective or news item"
+SynthPert: Enhancing LLM Biological Reasoning via Synthetic Reasoning Traces for Cellular Perturbation Prediction,include,I1 (title/abstract read) predicts unseen genetic perturbations
+Effects of Distance Metrics and Scaling on the Perturbation Discrimination Score,include,"I2 (title/abstract read) benchmark, metric or evaluation study"
+Combinatorial prediction of therapeutic perturbations using causally inspired neural networks,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Causal models and prediction in cell line perturbation experiments,include,I1 (title/abstract read) predicts unseen genetic perturbations
+Unified multimodal learning enables generalized cellular response prediction to diverse perturbations,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Active learning for efficient discovery of optimal gene combinations in the combinatorial perturbation space,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+scCAVAE: Modeling Synergistic Interactions in Perturbation Responses via Attention and Hierarchical Supervised Contrastive Learning,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Perturbation Atlases as Pharmacological Reasoning Engines for Connecting Molecular Interventions to Context-Dependent Cellular Responses,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Differences between in vivo and ex vivo models drive divergent perturbation outcomes,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Evaluating transportability of in vitro cellular models to in vivo human phenotypes using gene perturbation data,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+GRAPE: Heterogeneous Graph Representation Learning for Genetic Perturbation with Coding and Non-Coding Biotype,include,I1 (title/abstract read) predicts unseen genetic perturbations
+Structure search inflates the apparent performance of interpretable gene regulatory models on genetic perturbation data,include,"I2 (title/abstract read) benchmark, metric or evaluation study"
+Cancer Cell Line Heterogeneity Imposes a Primary Bottleneck for Virtual Perturbation Screening at Scale,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Causal Prediction of TP53 Variant Pathogenicity Using a Perturbation-Informed Protein Language Model.,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Predicting the Effects of Perturbation in Biomedical Sequences,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+RELAY: Relational In-Context Learning for Cellular Perturbation Prediction,include,I1 (title/abstract read) predicts unseen genetic perturbations
+SubcellPert: Benchmarking Subcellular Perturbation Prediction,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Deep learning perturbation models can outperform baselines on calibrated metrics,include,"I2 (title/abstract read) benchmark, metric or evaluation study"
+A low-rank decoder bottleneck bounds reliability in foundation-model perturbation prediction,include,"I2 (title/abstract read) benchmark, metric or evaluation study"
+A graph-based learning approach to predict the effects of gene perturbations on molecular phenotypes,include,I1 (title/abstract read) predicts unseen genetic perturbations
+Foundation Models Improve Perturbation Response Prediction,include,"I2 (title/abstract read) benchmark, metric or evaluation study"
+SCALE:Scalable Conditional Atlas-Level Endpoint transport for virtual cell perturbation prediction,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Learning reproducible cellular perturbation responses from limited independent measurements,include,"I2 (title/abstract read) benchmark, metric or evaluation study"
+Learning Perturbation-Specific Representations through Conditional Energy Prior for Cellular Response Prediction,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Condition-Controlled optimal transport for cellular perturbation response prediction,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+AROMA: Augmented Reasoning Over a Multimodal Architecture for Virtual Cell Genetic Perturbation Modeling,include,I1 (title/abstract read) predicts unseen genetic perturbations
+Multimodal physical evidence uncovers interpretable gene regulatory networks for perturbation prediction,include,I1 (title/abstract read) predicts unseen genetic perturbations
+The projection basis determines the information ceiling for perturbation prediction,include,"I2 (title/abstract read) benchmark, metric or evaluation study"
+Can We Trust In-Distribution Success? Locked Evaluation Reveals Transfer Failure and Sampling-Depth Entanglement in CRISPRi Perturbation Prediction,include,"I2 (title/abstract read) benchmark, metric or evaluation study"
+SVC-Probe: A Framework for Evaluating Perturbation Generalization in Spatial Foundation-Model Embeddings,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+PertMind: Eliciting Emergent Biological Reasoning in LLM via Reinforcement Learning on Cellular Perturbation Data,include,I1 (title/abstract read) predicts unseen genetic perturbations
+"An Audit of Perturbation Data and Curated Gene Regulatory Networks: Reliability Spans Two Orders of Magnitude, and Curated Networks Predict almost none of It",include,"I2 (title/abstract read) benchmark, metric or evaluation study"
+An operational perturbation proteomics-based virtual cell model,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+"Right Look, Wrong Destination: What Velocity-Field Models of Perturbation Cannot See Yet",include,"I2 (title/abstract read) benchmark, metric or evaluation study"
+Perturbational Validity for Foundation Models of Brain Dynamics: A Controlled Proof-of-Principle Simulation,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+PerturbTrace: Evaluating Feedback Use by AI Co-Scientist Agents in Perturbation Discovery,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+From Syntax to Semantics: Geometric Stability as the Missing Axis of Perturbation Biology,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Comprehensive benchmarking of single cell RNA sequencing technologies for characterizing cellular perturbation,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Learning to encode cellular responses to systematic perturbations with deep generative models,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Learning single-cell perturbation responses using neural optimal transport,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Modelling Cellular Perturbations with the Sparse Additive Mechanism Shift Variational Autoencoder,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+PerturBench: Benchmarking Machine Learning Models for Cellular Perturbation Analysis,include,"I2 (title/abstract read) benchmark, metric or evaluation study"
+Benchmarking Transcriptomics Foundation Models for Perturbation Analysis : one PCA still rules them all,include,"I2 (title/abstract read) benchmark, metric or evaluation study"
+Efficient Fine-Tuning of Single-Cell Foundation Models Enables Zero-Shot Molecular Perturbation Prediction,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Prediction of Single-Cell perturbation response based on Direction-Constrained diffusion Schrödinger Bridge.,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Tahoe-x1: Scaling Perturbation-Trained Single-Cell Foundation Models to 3 Billion Parameters,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+"Tracking biological hallucinations in single-cell perturbation predictions using scArchon, a comprehensive benchmarking platform",include,"I2 (title/abstract read) benchmark, metric or evaluation study"
+ScAPE: A lightweight multitask learning baseline method to predict transcriptomic responses to perturbations,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+scOTM: A Deep Learning Framework for Predicting Single-Cell Perturbation Responses with Large Language Models,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Generative modeling of spatially resolved perturbation responses with CONCERT,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Generative Intervention Models for Causal Perturbation Modeling,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Tahoe-100M: A Giga-Scale Single-Cell Perturbation Atlas for Context-Dependent Gene Function and Cellular Modeling,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Pertpy: an end-to-end framework for perturbation analysis,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Toward immune virtual cells: an immune-aware benchmark of perturbation-prediction generalization.,include,"I2 (title/abstract read) benchmark, metric or evaluation study"
+Dynamic graph prior-guided latent adaptation for generalizable single-cell perturbation response prediction.,include,I1 (title/abstract read) predicts unseen genetic perturbations
+Predicting Single-Cell Perturbation Responses Across Biological Contexts With a Deep Generative Model Integrating Optimal Transport.,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+PertDiffBench: Benchmarking Diffusion Models for Single-Cell Perturbation Response Prediction,include,"I2 (title/abstract read) benchmark, metric or evaluation study"
+PerturbLDM: conditional latent diffusion for modelling single-cell perturbation responses,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Pre-Existing Heterogeneity Predicts Rare Proteostasis-Stress Programs Across Diverse Perturbations.,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+"A Survey of AI Virtual Cells: Representation Learning, Perturbation Prediction, and Intervention Design",background,"B1 review, perspective or news item"
+OCOO-T : A SIMPLE AND SCALABLE VIRTUAL CELL MODEL FOR TRANSCRIPTIONAL PERTURBATION RESPONSE PREDICTION,include,I1 (title/abstract read) predicts unseen genetic perturbations
+Plate design confounds donor variation and model evaluation in single-cell perturbation screens,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+scArchon: a scalable benchmarking framework for assessing single-cell perturbation models.,include,"I2 (title/abstract read) benchmark, metric or evaluation study"
+Single-cell perturbation prediction near experimental reproducibility with GENESIS,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Predicting cellular responses to perturbation across diverse contexts with State.,include,I1 (title/abstract read) predicts unseen genetic perturbations
+scVAEAT: An Integrative Attention-Augmented Variational Autoencoder for Predicting Single-Cell Perturbation Responses.,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+"Explicit Mechanistic Operators in Predictive Virtual Cells: Evidence, Failure Modes, and a Minimum Falsification Framework for Single-Cell Perturbation Prediction.",background,"B1 review, perspective or news item"
+The recoverable resolution of cellular perturbation-response prediction,include,"I2 (title/abstract read) benchmark, metric or evaluation study"
+"Benchmarking Adversarial Robustness of Deep Learning Models for Perturbation Response Prediction (e.g., scGen, CellOT)",exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+V3Cell: A Vision-Guided Virtual 3D Cell Framework for Phenotypic Modeling and Perturbation Prediction,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Evaluating Single-Cell Perturbation Response Models Is Far from Straightforward,include,"I2 (title/abstract read) benchmark, metric or evaluation study"
+Intervention-Aware Multiscale Representation Learning from Imaging Phenomics and Perturbation Transcriptomics,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+LLM-Guided Retrieval for Prediction of Molecular Perturbation Responses,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+StateXDiff: Cell State-Contextualized Multimodal Diffusion for Single-Cell Perturbation Prediction,include,I1 (title/abstract read) predicts unseen genetic perturbations
+Transferring Dense Response Contrasts to Distinguish Unseen Perturbations,include,I1 (title/abstract read) predicts unseen genetic perturbations
+scDFM: Distributional Flow Matching Model for Robust Single-Cell Perturbation Prediction,include,I1 (title/abstract read) predicts unseen genetic perturbations
+PRiMeFlow: Capturing Complex Expression Heterogeneity in Perturbation Response Modelling,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+PopPert: Population-level Joint-Distribution Modeling for Single-Cell Perturbation Prediction,include,I1 (title/abstract read) predicts unseen genetic perturbations
+Synergy-Aware Residual Flow Matching for Single-Cell Perturbation Prediction,include,I1 (title/abstract read) predicts unseen genetic perturbations
+Predicting Therapeutic Outcome via Aligning Patient-Specific Knowledge Graph and Gene-Level Perturbation Representations,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+PertReason: A Knowledge-Grounded Benchmark and Framework for Cell-State-Conditioned Mechanistic Reasoning of Perturbation Effects,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+VCBench: Benchmarking virtual cell models for in-the-wild perturbation response,include,"I2 (title/abstract read) benchmark, metric or evaluation study"
+CloneOT: predicting clone-specific perturbation responses with lineage-supervised neural inverse optimal transport,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Conditional Monge Gap enables generalizable single-cell perturbation modelling,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+DRIFT: Disentangled Responsive-Invariant Flow Transport for Single-Cell Perturbation Prediction,include,I1 (title/abstract read) predicts unseen genetic perturbations
+CellPert: Graph-based variational learning with biological priors for cross-dataset perturbation prediction,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Departures: Distributional Transport for Single-Cell Perturbation Prediction with Neural Schrödinger Bridges,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Disentangled generative modeling of single-cell perturbation responses across dynamic cellular states,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+RegimeFormer: A Large Protein Model of Global Perturbation Regimes,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+CellChain: Benchmarking Cross-Scale Evidence Use for Perturbation Reasoning,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+MEGA-ODE: Learning Biologically Structured and Navigable Continuous Perturbation Dynamics from Sparse Omics,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Plausibility Is Not Prediction: Contrastive Evidence for LLM-Based Cellular Perturbation Reasoning,include,"I2 (title/abstract read) benchmark, metric or evaluation study"
+PxFquery: A Bioinformatics Tool for Large Language Model-Assisted Functional Analysis of Large-Scale Perturbation Signatures,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+"Single-Cell Perturbation Signatures Can Resolve Heterogeneous Natural Product Responses Across Cell States, Subpopulations, Pathways, and Therapeutic Sensitivities",exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+PerturbJEPA: Joint-Embedding Predictive Learning of Cellular Perturbation Responses,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Machine learning for perturbational single-cell omics,background,"B1 review, perspective or news item"
+CausalBench: A Large-scale Benchmark for Network Inference from Single-cell Perturbation Data,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+The CausalBench challenge: A machine learning contest for gene network inference from single-cell perturbation data,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+A Supervised Contrastive Framework for Learning Disentangled Representations of Cell Perturbation Data,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Mapping Gene Impact on Single-cell Transcriptomic Networks via Perturbation Response Scanning,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+A large-scale benchmark for network inference from single-cell perturbation data.,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+GPerturb: Gaussian process modelling of single-cell perturbation data,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+scCausalVI disentangles single-cell perturbation responses with causality-aware generative model,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Explainable modeling of single-cell perturbation data using attention and sparse dictionary learning,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Machine learning to dissect perturbations in complex cellular systems,background,"B1 review, perspective or news item"
+Decoding heterogeneous single-cell perturbation responses,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Perturbation-aware representation learning for in vivo genetic screens,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+A guide to D-SPIN: constructing regulatory network models from single-cell RNA-seq perturbation data,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+"On a Regulator-Centric Eligible Universe from Three Curated References, a Perturb-seq Edge Benchmark Has Too Few Evaluable Regulators to Resolve Direct-Edge Recovery from Matched Random",exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Robustness to nuisance perturbations enables unsupervised evaluation of single-cell foundation models,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+VQIL: Visible Quantum Interference Learning for Perturbation Response Ranking on Graphs,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Directional coherence and effect magnitude in single-cell CRISPR perturbation responses,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Mapping transcriptional responses to cellular perturbations with RNA fingerprinting,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Hypothesis Generation and Semantic Attribution in Inverse Perturbation Modeling,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Information contracts determine what inverse perturbation benchmarks measure,include,"I2 (title/abstract read) benchmark, metric or evaluation study"
+"Modeling Dynamics, Cell Type Specificity, and Perturbations in Gene Regulatory Networks",exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+D-SPIN constructs regulatory network models from scRNA-seq that reveal organizing principles of perturbation response,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+MOGSP: A MULTI-OMICS GATED SPARSE PERTURBATION FRAMEWORK FOR PAN-CANCER CLASSIFICATION AND BIOMARKER DISCOVERY,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Learning how single cells respond to perturbations,background,"B1 review, perspective or news item"
+Scalable in vivo cardiac functional genomics with compressed AAV-Perturb-seq reveals a common mitochondrial response to perturbation,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+IQCELL: A platform for predicting the effect of gene perturbations on developmental trajectories using single-cell RNA-seq data.,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Co-fluctuations of genes in single cells predict transcriptome-wide outcomes to perturbations,include,I1 (title/abstract read) predicts unseen genetic perturbations
+GPO-VAE: modeling explainable gene perturbation responses utilizing GRN-aligned parameter optimization,include,I1 (title/abstract read) predicts unseen genetic perturbations
+scGPA: an LLM-assisted workflow for directional virtual gene perturbation analysis from single-cell transcriptomes.,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+SPECTRA: predicting cellular perturbation responses with Graph Learning over Gene Regulatory Networks,include,I1 (title/abstract read) predicts unseen genetic perturbations
+D2R2: Discrete Diffusion with Regulation Reinforcement for Single-Cell Perturbation Prediction,include,I1 (title/abstract read) predicts unseen genetic perturbations
+GRN-GEARS: Interpretable Gene Regulatory Modelling for Single-Cell Perturbation Response Prediction in Precision Oncology,include,I1 (title/abstract read) predicts unseen genetic perturbations
+scGen predicts single-cell perturbation responses,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Learning Perturbation-specific Cell Representations for Prediction of Transcriptional Response across Cellular Contexts,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Structural and functional properties of mSWI/SNF chromatin remodeling complexes revealed through single-cell perturbation screens,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Stochastic Modeling of Biophysical Responses to Perturbation,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+scGenePT: Is language all you need for modeling single-cell perturbations?,include,I1 (title/abstract read) predicts unseen genetic perturbations
+scPerb: Predict single-cell perturbation via style transfer-based variational autoencoder,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+The manatee variational autoencoder model for predicting gene expression alterations caused by transcription factor perturbations,include,I1 (title/abstract read) predicts unseen genetic perturbations
+Multimodal foundation model predicts zero-shot functional perturbations and cell fate dynamics,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Fatecode enables cell fate regulator prediction using classification-supervised autoencoder perturbation,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Fluctuation structure predicts genome-wide perturbation outcomes,include,I1 (title/abstract read) predicts unseen genetic perturbations
+scRGP: Prediction of Single-cell Genetic Perturbation Transcriptional Responses based on Rank in Multiple Scenarios,include,I1 (title/abstract read) predicts unseen genetic perturbations
+Squidiff: predicting cellular development and responses to perturbations using a diffusion model,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+CoupleVAE: coupled variational autoencoders for predicting perturbational single-cell RNA sequencing data,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+CycSeq: Leveraging Cyclic Data Generation for Accurate Perturbation Prediction in Single-Cell RNA-Seq,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Fast and scalable Wasserstein-1 neural optimal transport solver for single-cell perturbation prediction,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Cross-modality Matching and Prediction of Perturbation Responses with Labeled Gromov-Wasserstein Optimal Transport,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+A Deep Learning Framework for Modeling Transcriptional Responses to TF Perturbations,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Cradle-VAE: Enhancing Single-Cell Gene Perturbation Modeling with Counterfactual Reasoning-based Artifact Disentanglement,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Discovering Candidate Anti-Aging Perturbations Using a Foundation Model for Gene Expression,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Closing the loop: Teaching single-cell foundation models to learn from perturbations,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Transfer learning using generative pretrained genomic DNA models for predicting perturbation-induced changes in gene expression,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Latent causal diffusions for single-cell perturbation modeling.,include,I1 (title/abstract read) predicts unseen genetic perturbations
+PerturbBridge: Conditional Latent Schrödinger Bridge for Single-Cell Perturbation Response Prediction,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+MultiFlow: coupled flow matching for predicting single-cell multiomic perturbation responses in unseen cellular contexts,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+scREPA: Predicting single-cell perturbation responses with cycle-consistent representation alignment.,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Spectral Adaptive Repositioning for Flow-Based Single-Cell Perturbation Modeling,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+DELPHAI predicts heterogeneous perturbation responses with learned single-cell fitness,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Reliable single-cell perturbations explain and improve model performance,include,"I2 (title/abstract read) benchmark, metric or evaluation study"
+When Do Single-Cell Foundation Models Beat PCA? A Simulation-Based Empirical Analysis of Label Scarcity and Perturbation Generalization,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+On the robustness of scRNA-seq foundation models for plant perturbation response prediction under cross-experiment shift,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+AI-driven framework modeling perturbation in brain organoids reveals candidate genes for autism,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Scouter predicts transcriptional responses to genetic perturbations with large language model embeddings.,include,I1 (title/abstract read) predicts unseen genetic perturbations
+Incorporating valuable prior knowledge to improve deep learning prediction of genetic perturbation responses.,include,I1 (title/abstract read) predicts unseen genetic perturbations
+Predicting neuroblastoma prognosis using machine learning analysis of metabolism-related gene network perturbation.,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Generalizable single-cell perturbation response prediction using energy-guided flow matching,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+MapPFN: Learning Causal Perturbation Maps in Context,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+CellRFT: Reinforcement Fine-Tuning for Single-Cell Perturbation Modeling,include,I1 (title/abstract read) predicts unseen genetic perturbations
+"PIE: Generalizing perturbation effects across unseen perturbations, contexts and datasets",include,I1 (title/abstract read) predicts unseen genetic perturbations
+scDEBART: Predicting in silico Single-Cell Perturbation Responses via Large-Scale Differential Expression Learning,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+In silico perturbation as an adversarial attack: combinatorial searchover cell states in single-cell foundation models,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+PerturbDiff: Functional Diffusion for Single-Cell Perturbation Modeling,include,I1 (title/abstract read) predicts unseen genetic perturbations
+DAPT: Inductive Prediction of Transcriptional Outcomes for Multigene Perturbations Under Multi-omics,include,I1 (title/abstract read) predicts unseen genetic perturbations
+A community machine learning challenge to predict the effects of gene perturbations on T cell differentiation for cancer immunotherapy,include,I1 (title/abstract read) predicts unseen genetic perturbations
+URFPert: Unrolled Regulatory Flow Networks for Out-of-Distribution Single-Cell Perturbation Prediction,include,I1 (title/abstract read) predicts unseen genetic perturbations
+PerturbMap: Cross-Context Transfer of Single-Cell Perturbation Responses,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Predicting how perturbations reshape cellular trajectories with PerturbGen,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+A Topology-Aware Graph Attention Network for Predicting Single-Cell Transcriptomic Responses to Genetic Perturbations,include,I1 (title/abstract read) predicts unseen genetic perturbations
+Towards building a World Model to simulate perturbation-induced cellular dynamics by AlphaCell,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Scalable probe-based single-cell transcriptional profiling for virtual cell perturbation mapping and synthetic biology phenotyping,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+"Trimodal, uncertainty-guided whole-slide framework for genome-scale spatial expression and image-only virtual perturbation in cancer cohorts",exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+HarmonyCell: Automating Single-Cell Perturbation Modeling under Semantic and Distribution Shifts,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+CSTATE: Predicting cellular responses to perturbations,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+CellTarNet: Robust Single-Cell Perturbation Prediction using Transformer Generative Model,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+Global cell-state and gene-program representations reveal conserved and context-specific perturbation responses of cells,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"
+CellScientist: From Execution Feedback to Auditable Model-Revision Trajectories for Cellular Perturbation Prediction,exclude,"X7 (title/abstract read) other task, modality, or seen/chemical perturbations only"

@@ -1,0 +1,55 @@
+{
+ "counts_per_screen": {
+  "RQ1": 440,
+  "matched contrasts": 3465,
+  "block placebos": 2640,
+  "RQ4 thinning": 330,
+  "skills": 6875,
+  "similarities": 754
+ },
+ "discovery": {
+  "n_genes": 1070,
+  "n_measured": 5000,
+  "random": {
+   "max_abs_prediction_difference": 4.440892098500626e-16,
+   "max_abs_skill_difference": 4.440892098500626e-16,
+   "seconds_skill_sparse": 0.236,
+   "seconds_skill_dense": 0.27
+  },
+  "cluster": {
+   "max_abs_prediction_difference": 5.551115123125783e-16,
+   "max_abs_skill_difference": 3.8510861166685117e-16,
+   "seconds_skill_sparse": 0.215,
+   "seconds_skill_dense": 0.267
+  }
+ },
+ "per_size": {
+  "1070": {
+   "seconds_similarity": 0.03,
+   "seconds_skill_sparse": 0.294,
+   "hours_per_screen_sparse": 0.57,
+   "seconds_skill_dense": 0.253,
+   "hours_per_screen_dense": 0.49
+  },
+  "2500": {
+   "seconds_similarity": 0.155,
+   "seconds_skill_sparse": 0.936,
+   "hours_per_screen_sparse": 1.82,
+   "seconds_skill_dense": 1.14,
+   "hours_per_screen_dense": 2.21
+  },
+  "5000": {
+   "seconds_similarity": 0.725,
+   "seconds_skill_sparse": 3.264,
+   "hours_per_screen_sparse": 6.39,
+   "seconds_skill_dense": 6.29,
+   "hours_per_screen_dense": 12.16
+  }
+ },
+ "machine": {
+  "system": "Darwin",
+  "machine": "arm64",
+  "cpus": 8,
+  "numpy": "2.4.6"
+ }
+}

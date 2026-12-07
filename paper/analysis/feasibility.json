@@ -1,0 +1,14 @@
+{
+ "B3": {
+  "n_fits": 5,
+  "s_per_fit": 0.4
+ },
+ "B2-GO": {
+  "n_fits": 5,
+  "s_per_fit": 2.0
+ },
+ "M2": {
+  "n_fits": 25,
+  "s_per_fit": 11.6
+ }
+}
