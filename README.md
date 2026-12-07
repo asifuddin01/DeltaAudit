@@ -51,6 +51,17 @@ Pre-registered comparisons (paired bootstrap over held-out perturbations, Holm-c
 | C5 | M2 vs M3 | pspec_r | 406 | +0.312 [+0.283, +0.340] | 0.0001 | 0.0006 | 4.5e-53 | +0.278 | 0.88 |
 | C6 | B2-GO vs B2 | pspec_r | 406 | +0.232 [+0.204, +0.259] | 0.0001 | 0.0006 | 1.4e-41 | +0.183 | 0.84 |
 
+The same comparisons over all 1,070 knockdowns (registered secondary set). B2 cannot represent 664 of the targets and falls back to the train mean there, which affects C2, C3 and C6:
+
+| # | Comparison | Metric | n | mean d [CI] | p | p Holm | p Wilcoxon | median d | share d > 0 |
+|---|---|---|---|---|---|---|---|---|---|
+| C1 | M2 vs B1 | raw_r | 1070 | +0.150 [+0.139, +0.161] | 0.0001 | 0.0006 | 1.3e-95 | +0.152 | 0.78 |
+| C2 | B2 vs B1 | pspec_r | 1070 | +0.073 [+0.060, +0.085] | 0.0001 | 0.0006 | 3.4e-27 | +0.000 | 0.27 |
+| C3 | M1 vs B2 | pspec_r | 1070 | +0.030 [+0.017, +0.043] | 0.0001 | 0.0006 | 8.4e-09 | +0.046 | 0.59 |
+| C4 | M2 vs M1 | pspec_r | 1070 | +0.332 [+0.311, +0.354] | 0.0001 | 0.0006 | 5e-125 | +0.280 | 0.85 |
+| C5 | M2 vs M3 | pspec_r | 1070 | +0.389 [+0.369, +0.409] | 0.0001 | 0.0006 | 1.2e-150 | +0.356 | 0.91 |
+| C6 | B2-GO vs B2 | pspec_r | 1070 | +0.377 [+0.358, +0.395] | 0.0001 | 0.0006 | 9.2e-146 | +0.366 | 0.89 |
+
 - **H1 not supported:** the train mean scores raw_r 0.401 while knowing nothing about the gene, but the best learned model beats it by 0.125, more than the registered margin of 0.05.
 - **H2 supported:** ridge-linear has specific skill, at 37% of the noise ceiling.
 - **H3 stands:** an MLP without a prior adds nothing over ridge-linear on common support.

@@ -20,7 +20,7 @@ The baselines range from "nothing changes" and "every knockdown has the average 
 
 I wrote down the hypotheses, metrics, tests and decision rules, and tagged that commit in git before scoring any model. The unit of statistics is the held-out knockdown, with a paired bootstrap and Holm correction.
 
-## Finding one: the headline metric mostly measures the average
+## Finding one: the headline metric rewards knowing only the average
 
 The "average effect" baseline knows nothing about the gene, yet its correlation with the truth is {d[B1_raw_r][mean]:.2f}. Its score on any given knockdown is, almost exactly, how similar that knockdown is to the average (Spearman ρ = {d[spearman_B1_raw_r_vs_sys_cos][rho]:.3f}). Once the average effect is subtracted, its score is zero by definition.
 
@@ -30,11 +30,11 @@ I expected this baseline to come within {study[h1_margin]} of the best learned m
 
 ## Finding two: without the map, the network adds nothing over linear regression
 
-On the perturbation-specific metric, the network without a graph scores {d[mean][M1][pspec_r]:.2f} and ridge regression scores {d[mean][B2][pspec_r]:.2f}. The difference is {c[C3][obs]:+.3f} [{c[C3][ci_lo]:+.3f}, {c[C3][ci_hi]:+.3f}], indistinguishable from zero, as I had predicted. Ridge regression does have real skill, but reaches only {d[frac_of_noise_ceiling_pspec][B2]:.0%} of what the measurement noise would allow.
+On the perturbation-specific metric, the network without a graph scores {d[mean][M1][pspec_r]:.2f} and ridge regression scores {d[mean][B2][pspec_r]:.2f}. The difference is {c[C3][obs]:+.3f} [{c[C3][ci_lo]:+.3f}, {c[C3][ci_hi]:+.3f}], indistinguishable from zero, as I had predicted. Over all knockdowns the network is ahead by {ca[C3][obs]:.3f}, because ridge regression can only return the average for those outside the panel. Ridge regression does have real skill, but reaches only {d[frac_of_noise_ceiling_pspec][B2]:.0%} of what the measurement noise would allow.
 
 ## Finding three: the map helps, because of its biology
 
-Adding the GO graph to the same network raises its score by {c[C4][obs]:.2f} [{c[C4][ci_lo]:.2f}, {c[C4][ci_hi]:.2f}]. Replacing the real graph with the shuffled one costs {c[C5][obs]:.2f} [{c[C5][ci_lo]:.2f}, {c[C5][ci_hi]:.2f}]. So the gain comes from which genes are linked, not from smoothing over any graph.
+Adding the GO graph to the same network raises its score by {c[C4][obs]:.2f} [{c[C4][ci_lo]:.2f}, {c[C4][ci_hi]:.2f}]. Replacing the real graph with the shuffled one costs {c[C5][obs]:.2f} [{c[C5][ci_lo]:.2f}, {c[C5][ci_hi]:.2f}]. So the gain comes from which genes are linked, not from smoothing over any graph. Over all {da[n_perturbations]:,} knockdowns, including the {P[n_out_of_panel]} whose target gene is outside the data's gene panel, both effects are larger: {ca[C4][obs]:.2f} [{ca[C4][ci_lo]:.2f}, {ca[C4][ci_hi]:.2f}] and {ca[C5][obs]:.2f} [{ca[C5][ci_lo]:.2f}, {ca[C5][ci_hi]:.2f}].
 
 The network itself is not essential. Simply averaging the effects of a gene's GO neighbours scores {d[mean][B3][pspec_r]:.2f}, against {d[mean][M2][pspec_r]:.2f} for the network. I had not registered a test of that difference, and the network had hit its training cap in {cap[n]} of {cap[of]} main-dataset runs. So I committed a plan for an exploratory rerun with a much higher cap, then ran it. No run reached the new cap, the network's score moved by {e[E1][obs]:+.3f}, and it was still not distinguishable from the simple average on the perturbation-specific score. On all knockdowns it was slightly worse. The information is in the map.
 

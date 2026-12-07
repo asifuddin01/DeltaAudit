@@ -20,7 +20,7 @@ The baselines range from "nothing changes" and "every knockdown has the average 
 
 I wrote down the hypotheses, metrics, tests and decision rules, and tagged that commit in git before scoring any model. The unit of statistics is the held-out knockdown, with a paired bootstrap and Holm correction.
 
-## Finding one: the headline metric mostly measures the average
+## Finding one: the headline metric rewards knowing only the average
 
 The "average effect" baseline knows nothing about the gene, yet its correlation with the truth is 0.40. Its score on any given knockdown is, almost exactly, how similar that knockdown is to the average (Spearman ρ = 0.998). Once the average effect is subtracted, its score is zero by definition.
 
@@ -30,11 +30,11 @@ I expected this baseline to come within 0.05 of the best learned model on the he
 
 ## Finding two: without the map, the network adds nothing over linear regression
 
-On the perturbation-specific metric, the network without a graph scores 0.19 and ridge regression scores 0.19. The difference is -0.003 [-0.026, +0.019], indistinguishable from zero, as I had predicted. Ridge regression does have real skill, but reaches only 37% of what the measurement noise would allow.
+On the perturbation-specific metric, the network without a graph scores 0.19 and ridge regression scores 0.19. The difference is -0.003 [-0.026, +0.019], indistinguishable from zero, as I had predicted. Over all knockdowns the network is ahead by 0.030, because ridge regression can only return the average for those outside the panel. Ridge regression does have real skill, but reaches only 37% of what the measurement noise would allow.
 
 ## Finding three: the map helps, because of its biology
 
-Adding the GO graph to the same network raises its score by 0.22 [0.19, 0.25]. Replacing the real graph with the shuffled one costs 0.31 [0.28, 0.34]. So the gain comes from which genes are linked, not from smoothing over any graph.
+Adding the GO graph to the same network raises its score by 0.22 [0.19, 0.25]. Replacing the real graph with the shuffled one costs 0.31 [0.28, 0.34]. So the gain comes from which genes are linked, not from smoothing over any graph. Over all 1,070 knockdowns, including the 664 whose target gene is outside the data's gene panel, both effects are larger: 0.33 [0.31, 0.35] and 0.39 [0.37, 0.41].
 
 The network itself is not essential. Simply averaging the effects of a gene's GO neighbours scores 0.42, against 0.41 for the network. I had not registered a test of that difference, and the network had hit its training cap in 19 of 25 main-dataset runs. So I committed a plan for an exploratory rerun with a much higher cap, then ran it. No run reached the new cap, the network's score moved by +0.002, and it was still not distinguishable from the simple average on the perturbation-specific score. On all knockdowns it was slightly worse. The information is in the map.
 

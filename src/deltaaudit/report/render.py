@@ -10,12 +10,14 @@ import pandas as pd
 import yaml
 
 from deltaaudit.eval.sensitivity import LABELS
-from deltaaudit.report import tables
+from deltaaudit.report import figures, tables
 
 OUTPUTS = {
     "writeup": "reports/writeup.md",
     "site_post": "reports/site_post.md",
     "readme": "README.md",
+    "project_page": "reports/project_page/index.html",
+    "project_details": "reports/project_page/details.md",
 }
 MARKS = ("<!-- results:start -->", "<!-- results:end -->")
 HEADLINE = ["raw_r", "pspec_r", "mse", "centroid_acc", "pds"]
@@ -115,6 +117,9 @@ def context(root: Path) -> dict:
         "repl_mse": mt[(mt.dataset == r) & (mt.analysis_set == cs) & (mt.fold == "pooled") & (mt.metric == "mse")].set_index("model")["mean"].to_dict(),
         "hvg_ok": all(unchanged("hvg_train", p, st) for st in (cs, "all")),
         "hvg_c3": x.loc[("hvg_all", p, "all", "C3")].to_dict(),
+        "chart": figures.html_headline(mt, diag[p][cs]["mean_ceil_pspec"], p, cs),
+        "chart_all": figures.html_headline(mt, diag[p]["all"]["mean_ceil_pspec"], p, "all"),
+        "css": (root / "reports/project_page.css").read_text(),
         "primary": p, "replication": r,
         "t": {
             "models": tables.models(mt, p, cs, HEADLINE), "models_repl": tables.models(mt, r, cs, HEADLINE),
@@ -150,7 +155,10 @@ def check_claims(k: dict) -> None:
         "C1, C2, C4-C6 significant, C3 null": all(up(c[i]) for i in ("C1", "C2", "C4", "C5", "C6")) and not up(c["C3"]) and not down(c["C3"]),
         "GO baselines are at least level with M2 on pspec_r": min(m["B2-GO"]["pspec_r"], m["B3"]["pspec_r"]) >= m["M2"]["pspec_r"],
         "B3 has the highest raw_r": max(m, key=lambda x: m[x]["raw_r"]) == "B3",
-        "full set: C3 positive": up(a["C3"]),
+        "full set: every registered comparison positive": all(up(a[f"C{i}"]) for i in range(1, 7)),
+        "full set: C4, C5 and C6 larger than on common support": all(a[i]["obs"] > c[i]["obs"] for i in ("C4", "C5", "C6")),
+        "full set: B2 no better than B0 on pspec_r": k["da"]["mean"]["B2"]["pspec_r"] <= k["da"]["mean"]["B0"]["pspec_r"],
+        "full set: B3 best and M2 third on pspec_r": sorted(k["da"]["mean"], key=lambda x: -k["da"]["mean"][x]["pspec_r"])[:3] == ["B3", "B2-GO", "M2"],
         "out of panel: C4 and C5 positive": up(o["C4"]) and up(o["C5"]),
         "replication: C2, C4-C6 positive, C1 and C3 negative": all(up(r[i]) for i in ("C2", "C4", "C5", "C6")) and down(r["C1"]) and down(r["C3"]),
         "replication H1 passes with a negative d": k["wr"]["H1"] == "supported" and r["C1"]["obs"] < 0,
@@ -185,10 +193,11 @@ def render_all(root: Path) -> dict[str, str]:
     ctx = context(root)
     check_claims(ctx)
 
-    def fill(n: str) -> str:
-        return (root / f"reports/{n}_template.md").read_text().format(**ctx)
+    def fill(n: str, ext: str = "md") -> str:
+        return (root / f"reports/{n}_template.{ext}").read_text().format(**ctx)
 
     readme = (root / "README.md").read_text()
     i, j = readme.index(MARKS[0]) + len(MARKS[0]), readme.index(MARKS[1])
     return {"writeup": fill("writeup"), "site_post": fill("site_post"),
+            "project_page": fill("project_page", "html"), "project_details": fill("project_details"),
             "readme": readme[:i] + "\n" + fill("readme_results") + readme[j:]}  # fmt: skip

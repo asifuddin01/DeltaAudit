@@ -4,6 +4,7 @@ Colors: reference data-viz palette, light mode (categorical slots 1-2 are a vali
 """
 
 import json
+import shutil
 from pathlib import Path
 
 import matplotlib
@@ -378,4 +379,60 @@ def all_figures(root: Path) -> list[Path]:
     out.append(
         fig_ladder(read("ladder"), cfg("ladder")["rungs"], figs / "fig6_ladder.png")
     )
-    return out
+    return out + page_images(root, primary)
+
+
+PAGE_NAMES = {
+    "B0": "No change", "B1": "Average effect", "B2": "Ridge-linear", "B2-GO": "Ridge-linear + GO",
+    "B3": "GO-neighbour average", "M1": "Network, no graph", "M2": "Network + GO",
+    "M3": "Network + shuffled GO", "M3b": "Network + rewired GO",
+}  # fmt: skip
+PAGE_FIGURES = ("fig2_headline", "fig3_diagnosed_failure", "fig4_forest", "fig5_prior")
+
+
+def page_images(root: Path, dataset: str) -> list[Path]:
+    """Copies of the figures the project page uses, beside the page so the folder is portable."""
+    out = root / "reports/project_page/images"
+    out.mkdir(parents=True, exist_ok=True)
+    names = [f"{f}_{dataset}.png" for f in PAGE_FIGURES] + ["fig6_ladder.png"]
+    return [Path(shutil.copy(root / "reports/figures" / n, out / n)) for n in names]
+
+
+def html_headline(mt: pd.DataFrame, ceiling: float, dataset: str, set_name: str) -> str:
+    """Fig 2 as HTML rows (readable on a phone and in dark mode): raw_r and pspec_r per model."""
+    s = mt[
+        (mt.dataset == dataset) & (mt.analysis_set == set_name) & (mt.fold == "pooled")
+    ]
+    cell = {(r.model, r.metric): r for r in s.itertuples()}
+    used = [r for (_, k), r in cell.items() if k in ("raw_r", "pspec_r")]
+    top = np.ceil(10 * max(r.ci_hi for r in used)) / 10
+    pct = lambda v: f"{100 * max(v, 0.0) / top:.2f}%"  # noqa: E731
+    ceil = f'<i class="ceil" style="left:{pct(ceiling)}"></i>'
+    rows = []
+    for m in (m for m in ORDER if (m, "raw_r") in cell):
+        raw, spec = cell[(m, "raw_r")], cell[(m, "pspec_r")]
+        lo, hi = sorted((raw.mean, spec.mean))
+        bands = "".join(
+            f'<i class="ci {c}" style="left:{pct(r.ci_lo)};width:{pct(r.ci_hi - max(r.ci_lo, 0))}"></i>'
+            for r, c in ((raw, "r"), (spec, "s"))
+        )
+        dots = "".join(
+            f'<i class="dot {c}" style="left:{pct(r.mean)}"></i>'
+            for r, c in ((raw, "r"), (spec, "s"))
+        )
+        rows.append(
+            f'<div class="row"><span class="name">{PAGE_NAMES[m]}</span><span class="track" aria-hidden="true">{ceil}{bands}'
+            f'<i class="bar" style="left:{pct(lo)};width:{pct(hi - lo)}"></i>{dots}</span>'
+            f'<span class="num">{raw.mean:.3f} → {spec.mean:.3f}</span></div>'
+        )
+    ticks = "".join(
+        f'<span style="left:{pct(t)}">{t:.1f}</span>'
+        for t in np.arange(0, top + 0.05, 0.1)
+    )
+    key = (
+        '<div class="key"><span><i class="r"></i>usual score (raw_r)</span>'
+        '<span><i class="s"></i>specific score (pspec_r)</span>'
+        '<span><i class="c"></i>noise ceiling, specific score</span></div>'
+    )
+    axis = f'<div class="row axis" aria-hidden="true"><span class="name"></span><span class="track">{ticks}</span><span class="num"></span></div>'
+    return "\n".join(['<div class="chart">', key, *rows, axis, "</div>"])

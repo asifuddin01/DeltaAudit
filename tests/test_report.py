@@ -17,7 +17,7 @@ from deltaaudit.report.render import (
     stray_numbers,
 )
 
-TEMPLATES = ["writeup", "site_post", "readme_results"]
+TEMPLATES = ["writeup", "site_post", "readme_results", "project_details"]
 
 
 @pytest.mark.parametrize("name", TEMPLATES)
@@ -76,3 +76,18 @@ def test_code_hash_ignores_report(monkeypatch, tmp_path):
     assert code_hash() == a
     (tmp_path / "eval/y.py").write_text("2")
     assert code_hash() != a
+
+
+def test_project_page_template_has_no_hand_typed_numbers():
+    html = (ROOT / "reports/project_page_template.html").read_text()
+    body = html.split("<article")[1].split("<!-- references -->")[0]
+    text = re.sub(r"<code>.*?</code>|<[^>]+>|&[a-z]+;", " ", body, flags=re.S)
+    assert stray_numbers(text) == []
+
+
+def test_project_page_is_self_contained():
+    page = ROOT / "reports/project_page"
+    html = (page / "index.html").read_text()
+    images = re.findall(r'<img src="([^"]+)" alt="([^"]+)"', html)
+    assert len(images) >= 3 and all((page / src).exists() for src, _ in images)
+    assert "{" not in re.sub(r"<style>.*?</style>", "", html, flags=re.S)
