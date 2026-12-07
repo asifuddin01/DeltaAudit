@@ -1,0 +1,14 @@
+name: nadig_hepg2
+description: >-
+  Nadig et al. 2025 HepG2 essential-gene CRISPRi Perturb-seq, single cells as harmonized by
+  scPerturb (Zenodo record 13350497, version 1.4).
+  Confirmatory screen of the provenance study (paper/): no outcome is read before the analysis plan
+  is registered (CLAUDE.md); only gene lists and cell counts. No h5ad key, so no pipeline step opens it.
+assets:
+  - id: NadigOConner2024_hepg2
+    url: "https://zenodo.org/api/records/13350497/files/NadigOConner2024_hepg2.h5ad/content"
+    filename: NadigOConner2024_hepg2.h5ad
+    md5: af2be47f7477cf32fa6e4bec1c6a4868
+    archive: false
+    licence: CC BY 4.0
+    citation: Nadig A et al., Nat Genet 57:1228 (2025) doi:10.1038/s41588-025-02169-3; harmonized by scPerturb, Peidli S et al., Nat Methods 21:531 (2024) doi:10.1038/s41592-023-02144-y; data doi:10.5281/zenodo.13350497 (version 1.4).

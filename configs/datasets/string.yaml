@@ -1,0 +1,42 @@
+name: string
+description: >-
+  STRING human (9606) protein links with channel scores and protein info, versions 11.5 (last before
+  the Replogle screens), 12.0 (last before the Nadig screens) and 12.5 (current), for the provenance
+  study (paper/, Stage 4; robustness prior). Not used by the released DeltaAudit pipeline.
+assets:
+  - id: protein_links_detailed_v11.5
+    url: "https://stringdb-downloads.org/download/protein.links.detailed.v11.5/9606.protein.links.detailed.v11.5.txt.gz"
+    filename: 9606.protein.links.detailed.v11.5.txt.gz
+    archive: false
+    licence: CC BY 4.0
+    citation: Szklarczyk D et al., The STRING database in 2023, Nucleic Acids Res 51:D638 (2023) doi:10.1093/nar/gkac1000 (version as in the file name).
+  - id: protein_info_v11.5
+    url: "https://stringdb-downloads.org/download/protein.info.v11.5/9606.protein.info.v11.5.txt.gz"
+    filename: 9606.protein.info.v11.5.txt.gz
+    archive: false
+    licence: CC BY 4.0
+    citation: Szklarczyk D et al., The STRING database in 2023, Nucleic Acids Res 51:D638 (2023) doi:10.1093/nar/gkac1000 (version as in the file name).
+  - id: protein_links_detailed_v12.0
+    url: "https://stringdb-downloads.org/download/protein.links.detailed.v12.0/9606.protein.links.detailed.v12.0.txt.gz"
+    filename: 9606.protein.links.detailed.v12.0.txt.gz
+    archive: false
+    licence: CC BY 4.0
+    citation: Szklarczyk D et al., The STRING database in 2023, Nucleic Acids Res 51:D638 (2023) doi:10.1093/nar/gkac1000 (version as in the file name).
+  - id: protein_info_v12.0
+    url: "https://stringdb-downloads.org/download/protein.info.v12.0/9606.protein.info.v12.0.txt.gz"
+    filename: 9606.protein.info.v12.0.txt.gz
+    archive: false
+    licence: CC BY 4.0
+    citation: Szklarczyk D et al., The STRING database in 2023, Nucleic Acids Res 51:D638 (2023) doi:10.1093/nar/gkac1000 (version as in the file name).
+  - id: protein_links_detailed_v12.5
+    url: "https://stringdb-downloads.org/download/protein.links.detailed.v12.5/9606.protein.links.detailed.v12.5.txt.gz"
+    filename: 9606.protein.links.detailed.v12.5.txt.gz
+    archive: false
+    licence: CC BY 4.0
+    citation: Szklarczyk D et al., The STRING database in 2023, Nucleic Acids Res 51:D638 (2023) doi:10.1093/nar/gkac1000 (version as in the file name).
+  - id: protein_info_v12.5
+    url: "https://stringdb-downloads.org/download/protein.info.v12.5/9606.protein.info.v12.5.txt.gz"
+    filename: 9606.protein.info.v12.5.txt.gz
+    archive: false
+    licence: CC BY 4.0
+    citation: Szklarczyk D et al., The STRING database in 2023, Nucleic Acids Res 51:D638 (2023) doi:10.1093/nar/gkac1000 (version as in the file name).

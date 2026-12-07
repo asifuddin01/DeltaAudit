@@ -1,0 +1,21 @@
+name: replogle_k562_gwps
+description: >-
+  Replogle et al. 2022 genome-wide K562 CRISPRi Perturb-seq, the authors' pseudobulk of
+  gem-group z-normalized expression (figshare+ file 35773217) and of raw UMI counts (file 35774443).
+  Confirmatory screen of the provenance study (paper/): no outcome is read before the analysis plan
+  is registered (CLAUDE.md); only gene lists and cell counts. No h5ad key, so no pipeline step opens it.
+assets:
+  - id: K562_gwps_normalized_bulk_01
+    url: "https://ndownloader.figshare.com/files/35773217"
+    filename: K562_gwps_normalized_bulk_01.h5ad
+    md5: a3dfaa94ea8724217f5ecb1e14a5f0c8
+    archive: false
+    licence: CC BY 4.0
+    citation: Replogle JM et al., Cell 185:2559 (2022) doi:10.1016/j.cell.2022.05.013; data doi:10.25452/figshare.plus.20029387.v1.
+  - id: K562_gwps_raw_bulk_01
+    url: "https://ndownloader.figshare.com/files/35774443"
+    filename: K562_gwps_raw_bulk_01.h5ad
+    md5: 4570b53c9d62ff6df281e622f0350060
+    archive: false
+    licence: CC BY 4.0
+    citation: Replogle JM et al., Cell 185:2559 (2022) doi:10.1016/j.cell.2022.05.013; data doi:10.25452/figshare.plus.20029387.v1.

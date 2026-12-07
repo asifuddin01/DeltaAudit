@@ -1,0 +1,13 @@
+name: corum
+description: >-
+  CORUM human protein complexes, release 5.3 (2026-04-14, current when downloaded), tab-delimited,
+  for the secondary definition of relatedness in the provenance study (paper/, Stage 4).
+  Not used by the released DeltaAudit pipeline.
+release: "5.3"
+assets:
+  - id: corum_human_5.3
+    url: "https://mips.helmholtz-muenchen.de/fastapi-corum/public/file/download_current_file?file_id=human&file_format=txt"
+    filename: corum_humanComplexes_5.3.txt
+    archive: false
+    licence: "see the CORUM terms of use (https://mips.helmholtz-muenchen.de/corum/)"
+    citation: "Tsitsiridis G et al., CORUM: the comprehensive resource of mammalian protein complexes-2022, Nucleic Acids Res 51:D539 (2023) doi:10.1093/nar/gkac1015."

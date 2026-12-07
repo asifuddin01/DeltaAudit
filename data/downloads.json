@@ -1,4 +1,13 @@
 {
+  "corum": {
+    "corum_human_5.3": {
+      "bytes": 6268940,
+      "downloaded_utc": "2026-12-04T04:02:32+00:00",
+      "md5": "5cc8f6a98de30907f99f80adafce704a",
+      "sha256": "5e40556eb59bb767f3396ba8c080f64c777903ffca9102345fdc35662a2e0282",
+      "url": "https://mips.helmholtz-muenchen.de/fastapi-corum/public/file/download_current_file?file_id=human&file_format=txt"
+    }
+  },
   "go": {
     "go_human_gaf_2026-08-05": {
       "bytes": 12109254,
@@ -6,6 +15,222 @@
       "md5": "f74b40c53bdf8ed39d300a491eaf852d",
       "sha256": "a0afba19dfb1f8fa996bc1bdcd61fd0c9bd4cf0d2bf2509d09ac86993c0e70a2",
       "url": "https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz"
+    }
+  },
+  "go_archive": {
+    "go_basic_obo_2021-12-15": {
+      "bytes": 30917294,
+      "downloaded_utc": "2026-12-04T04:04:13+00:00",
+      "md5": "430714204a0a84b386d0a491e0d8342b",
+      "sha256": "1ce9dcc9835de8cb7ea670b009c3ea07285aed45a3fb07b98b49ba0b208d944a",
+      "url": "https://release.geneontology.org/2021-12-15/ontology/go-basic.obo"
+    },
+    "go_basic_obo_2024-06-17": {
+      "bytes": 31238841,
+      "downloaded_utc": "2026-12-04T04:04:16+00:00",
+      "md5": "d71ee643aeb3f3bff8ab249c09ee4fa9",
+      "sha256": "052250ec468b4acc7236edc13e17d39b5975e86990dd2d20b816516d7b17448d",
+      "url": "https://release.geneontology.org/2024-06-17/ontology/go-basic.obo"
+    },
+    "go_basic_obo_2026-05-19": {
+      "bytes": 32212518,
+      "downloaded_utc": "2026-12-04T04:04:19+00:00",
+      "md5": "ac0e62d6ead77e98ccbca856c5aaf857",
+      "sha256": "923645000afcb1df0e72e252b64950b1c2bcc98c9393fec8c1dd1a0f7c9d4d77",
+      "url": "https://release.geneontology.org/2026-05-19/ontology/go-basic.obo"
+    },
+    "goa_human_2005-01-01": {
+      "bytes": 1302029,
+      "downloaded_utc": "2026-12-04T04:03:50+00:00",
+      "md5": "0926140a10bb70ca97e77d60f83d2153",
+      "sha256": "d1b3e0910a467b30cef03ca27c65132e96660575626c4ee0a5cd164ede6a0a27",
+      "url": "https://release.geneontology.org/2005-01-01/annotations/goa_human.gaf.gz"
+    },
+    "goa_human_2006-01-01": {
+      "bytes": 1703421,
+      "downloaded_utc": "2026-12-04T04:03:51+00:00",
+      "md5": "22fa6bcb2884dc05a99e2de47f8bae5a",
+      "sha256": "e18cff8eb20ef6717796ed862c1f07dd573823ac7502d3f8bc46eb064dd535e3",
+      "url": "https://release.geneontology.org/2006-01-01/annotations/goa_human.gaf.gz"
+    },
+    "goa_human_2007-01-01": {
+      "bytes": 2482689,
+      "downloaded_utc": "2026-12-04T04:03:51+00:00",
+      "md5": "222a189d303b478baceff8838ef079ac",
+      "sha256": "0e2a4c68ec509d36e58f4d16a5834cc1ad3b6250c92de9ab6262e99883a2f3f4",
+      "url": "https://release.geneontology.org/2007-01-01/annotations/goa_human.gaf.gz"
+    },
+    "goa_human_2008-01-01": {
+      "bytes": 2748794,
+      "downloaded_utc": "2026-12-04T04:03:51+00:00",
+      "md5": "52c8c455834b2a491a6d5b31c8dce079",
+      "sha256": "0aa57931800a530397dc68519da6d56fa37fa6a70eeff1c395e5453dc09fe4fb",
+      "url": "https://release.geneontology.org/2008-01-01/annotations/goa_human.gaf.gz"
+    },
+    "goa_human_2009-01-01": {
+      "bytes": 3202997,
+      "downloaded_utc": "2026-12-04T04:03:52+00:00",
+      "md5": "d5cab4470bc08ccaaef510faf886b43a",
+      "sha256": "4b8503d01ec684da463297e24524ae577a1d93d24aad3105de871a9189e950ee",
+      "url": "https://release.geneontology.org/2009-01-01/annotations/goa_human.gaf.gz"
+    },
+    "goa_human_2010-01-01": {
+      "bytes": 5212902,
+      "downloaded_utc": "2026-12-04T04:03:52+00:00",
+      "md5": "ca611434c37cf0f836298703071bad6f",
+      "sha256": "ddab69ab50da1dad3189d7d57a0ae2ed03943c0af2a1618fd1e411c6660c088a",
+      "url": "https://release.geneontology.org/2010-01-01/annotations/goa_human.gaf.gz"
+    },
+    "goa_human_2011-01-01": {
+      "bytes": 11111826,
+      "downloaded_utc": "2026-12-04T04:03:53+00:00",
+      "md5": "b083a60f6380589a6df02b1c108d45ce",
+      "sha256": "de59c12b3060d8ce6e6fbd538f6f3173d716afd2dc52bfb4adaa4640b06fba1e",
+      "url": "https://release.geneontology.org/2011-01-01/annotations/goa_human.gaf.gz"
+    },
+    "goa_human_2012-01-01": {
+      "bytes": 14840521,
+      "downloaded_utc": "2026-12-04T04:03:54+00:00",
+      "md5": "5119c13815730c9241826fe45c1b1abb",
+      "sha256": "c532e9b2aa690d2b3ea3bdd751945128df2317d15ca25f30a619ae24d3f27379",
+      "url": "https://release.geneontology.org/2012-01-01/annotations/goa_human.gaf.gz"
+    },
+    "goa_human_2013-01-01": {
+      "bytes": 5168018,
+      "downloaded_utc": "2026-12-04T04:03:55+00:00",
+      "md5": "f196ce87b6a7f65b70e2fdfc9f23f4b9",
+      "sha256": "818f805260a31658e13202c91702bb28d88faecad1e2a4ecbe3b5686884f90d3",
+      "url": "https://release.geneontology.org/2013-01-01/annotations/goa_human.gaf.gz"
+    },
+    "goa_human_2014-01-01": {
+      "bytes": 5422137,
+      "downloaded_utc": "2026-12-04T04:03:55+00:00",
+      "md5": "20e6eb9a45655b5dae2778738d9d99c6",
+      "sha256": "337d7e7ae0d8d2dc8329cc62d7b9c10d4a9a613aa081032b65fa66b8c9f20ae9",
+      "url": "https://release.geneontology.org/2014-01-01/annotations/goa_human.gaf.gz"
+    },
+    "goa_human_2015-01-01": {
+      "bytes": 6133425,
+      "downloaded_utc": "2026-12-04T04:03:56+00:00",
+      "md5": "c328e0217c24db6a28f93f0aa7bb4ab6",
+      "sha256": "304803f9d2fb6f22d82484cf0d1d0c0855108a1b4c470ba75508f148716fef58",
+      "url": "https://release.geneontology.org/2015-01-01/annotations/goa_human.gaf.gz"
+    },
+    "goa_human_2016-01-01": {
+      "bytes": 6623890,
+      "downloaded_utc": "2026-12-04T04:03:57+00:00",
+      "md5": "432355800d1953ad58b95b69a26a8b23",
+      "sha256": "f400df6ba15ed7a14d9515abbe11bf9957b244dc4c7f82d7b8586f4c72298f6e",
+      "url": "https://release.geneontology.org/2016-01-01/annotations/goa_human.gaf.gz"
+    },
+    "goa_human_2017-01-01": {
+      "bytes": 5218055,
+      "downloaded_utc": "2026-12-04T04:03:57+00:00",
+      "md5": "a877bc5c5c90fb35aa69a9ab74e2164b",
+      "sha256": "2cd3d2a993189d372d1f1a8a21588ffefcd51efaf8307be98b5c286539e8ded2",
+      "url": "https://release.geneontology.org/2017-01-01/annotations/goa_human.gaf.gz"
+    },
+    "goa_human_2018-01-01": {
+      "bytes": 5733163,
+      "downloaded_utc": "2026-12-04T04:03:58+00:00",
+      "md5": "5ab25029fb9043a4d9bb3194639c8e63",
+      "sha256": "74d65e5a68fae3dac9beac6751e304ee17bcd0388d8614064c96d1f58fc5cd83",
+      "url": "https://release.geneontology.org/2018-01-01/annotations/goa_human.gaf.gz"
+    },
+    "goa_human_2019-01-01": {
+      "bytes": 8488906,
+      "downloaded_utc": "2026-12-04T04:03:59+00:00",
+      "md5": "85f390a596093ff991ba1b4987a63022",
+      "sha256": "0e54313c07f93c9f47fc33160719904ff4c31ad1c320907ce62784618f11a03a",
+      "url": "https://release.geneontology.org/2019-01-01/annotations/goa_human.gaf.gz"
+    },
+    "goa_human_2020-01-01": {
+      "bytes": 9353104,
+      "downloaded_utc": "2026-12-04T04:03:59+00:00",
+      "md5": "06bb9bbceaa54747d102467b8a977acb",
+      "sha256": "11f9735ce743eb529d648477822c5d89f1aae256e7df0495540f34bcad8b0dfb",
+      "url": "https://release.geneontology.org/2020-01-01/annotations/goa_human.gaf.gz"
+    },
+    "goa_human_2021-01-01": {
+      "bytes": 11185535,
+      "downloaded_utc": "2026-12-04T04:04:01+00:00",
+      "md5": "586f55d49a42e9a905dd56096799fa5b",
+      "sha256": "8f0e5d3afbb9ef1476dca0b183610ec0cadc150c2247cdca43d0cfdcca51ad1b",
+      "url": "https://release.geneontology.org/2021-01-01/annotations/goa_human.gaf.gz"
+    },
+    "goa_human_2021-12-15": {
+      "bytes": 11681270,
+      "downloaded_utc": "2026-12-04T04:04:08+00:00",
+      "md5": "8ca3f042043c477f2c35ce9b770ddf61",
+      "sha256": "21d93fd4cf647894ea72dc8d7c2411d50b2d57308de3a019e2555d09711bc7ef",
+      "url": "https://release.geneontology.org/2021-12-15/annotations/goa_human.gaf.gz"
+    },
+    "goa_human_2022-01-13": {
+      "bytes": 11790951,
+      "downloaded_utc": "2026-12-04T04:04:02+00:00",
+      "md5": "58ea445ee34291b9e8fff493160c53cd",
+      "sha256": "c9e760106a69695e23d2e2b198b31739ae78ee7142da2f36f2b41f5a7c6a203c",
+      "url": "https://release.geneontology.org/2022-01-13/annotations/goa_human.gaf.gz"
+    },
+    "goa_human_2023-01-01": {
+      "bytes": 11243270,
+      "downloaded_utc": "2026-12-04T04:04:03+00:00",
+      "md5": "082ce90c7565a48721f403c73b23419c",
+      "sha256": "bdbaa79e247c39910e7fdbcf0e3a733be8c6413a3fdf0f0e505e2608afee6dcd",
+      "url": "https://release.geneontology.org/2023-01-01/annotations/goa_human.gaf.gz"
+    },
+    "goa_human_2024-01-17": {
+      "bytes": 11727601,
+      "downloaded_utc": "2026-12-04T04:04:04+00:00",
+      "md5": "2ea4cef8f75f03c170db8ef5711d93ab",
+      "sha256": "3ccc83fe9e18f8c41374787b0cd3b4fb9737a849096b1be5b9f1d3de9ffa7d27",
+      "url": "https://release.geneontology.org/2024-01-17/annotations/goa_human.gaf.gz"
+    },
+    "goa_human_2024-06-17": {
+      "bytes": 12683756,
+      "downloaded_utc": "2026-12-04T04:04:09+00:00",
+      "md5": "f8f8084b7bc2852b21fd588c0a75fbd2",
+      "sha256": "a3255148daa387a6f20266175583d55daa6057b7a5a720009ab9d9ab2e8ef604",
+      "url": "https://release.geneontology.org/2024-06-17/annotations/goa_human.gaf.gz"
+    },
+    "goa_human_2025-02-06": {
+      "bytes": 13325737,
+      "downloaded_utc": "2026-12-04T04:04:05+00:00",
+      "md5": "25ad35fc291216fe2674b48817d07499",
+      "sha256": "09c7fc875b65f1b399b606684f7d7d12040c939e70b357835ffa93ca41d7361a",
+      "url": "https://release.geneontology.org/2025-02-06/annotations/goa_human.gaf.gz"
+    },
+    "goa_human_2026-01-23": {
+      "bytes": 15307627,
+      "downloaded_utc": "2026-12-04T04:04:06+00:00",
+      "md5": "212d1bbcdf33f8db48283afd49ace113",
+      "sha256": "938917f502ae4448babbcaf85019e4def54aaf6aa823b0a7ea894f4ad3da6ccb",
+      "url": "https://release.geneontology.org/2026-01-23/annotations/goa_human.gaf.gz"
+    },
+    "goa_human_2026-05-19": {
+      "bytes": 15041996,
+      "downloaded_utc": "2026-12-04T04:04:10+00:00",
+      "md5": "3d16e91814f541afc3cdb03153ae0f55",
+      "sha256": "db472faff1785878521693af62646546cea6af4a386609dd01c72c0554a46a30",
+      "url": "https://release.geneontology.org/2026-05-19/annotations/goa_human.gaf.gz"
+    }
+  },
+  "nadig_hepg2": {
+    "NadigOConner2024_hepg2": {
+      "bytes": 850590740,
+      "downloaded_utc": "2026-12-04T04:18:31+00:00",
+      "md5": "af2be47f7477cf32fa6e4bec1c6a4868",
+      "sha256": "1af2f7b3e692ad3d077e6027d68a1f800619e29aa3f7a0efa70146fb7223a4bf",
+      "url": "https://zenodo.org/api/records/13350497/files/NadigOConner2024_hepg2.h5ad/content"
+    }
+  },
+  "nadig_jurkat": {
+    "NadigOConner2024_jurkat": {
+      "bytes": 1293665804,
+      "downloaded_utc": "2026-12-04T04:36:44+00:00",
+      "md5": "d8b05d00bfbd686d37ffdd4293bc6c8c",
+      "sha256": "ade3d83150fd6944212363cd11da77c0d2143fa6df1febb3f15a66d4dab0677f",
+      "url": "https://zenodo.org/api/records/13350497/files/NadigOConner2024_jurkat.h5ad/content"
     }
   },
   "norman": {
@@ -31,6 +256,91 @@
       "md5": "84eed779531de88f83d3eb16a773a261",
       "sha256": "e769c89aa876061fdb3ac02a8de274f19a741a4f95decf14a52fd621d1eea319",
       "url": "https://dataverse.harvard.edu/api/access/datafile/7458695"
+    }
+  },
+  "replogle_k562_essential_bulk": {
+    "K562_essential_normalized_bulk_01": {
+      "bytes": 79766954,
+      "downloaded_utc": "2026-12-05T17:18:45+00:00",
+      "md5": "30496767641cd2e660ee6ecb5baee132",
+      "sha256": "c1ca6456c9c9f1aa2b02c496eb64d1dc3e6a852edbd744d682b8d2c95fd36829",
+      "url": "https://ndownloader.figshare.com/files/35780870"
+    }
+  },
+  "replogle_k562_gwps": {
+    "K562_gwps_normalized_bulk_01": {
+      "bytes": 374587922,
+      "downloaded_utc": "2026-12-04T04:06:18+00:00",
+      "md5": "a3dfaa94ea8724217f5ecb1e14a5f0c8",
+      "sha256": "37e48c474d8b5dead4151f96ea8f5fe7bbe6beb10eeea48685b740c3f74490a2",
+      "url": "https://ndownloader.figshare.com/files/35773217"
+    },
+    "K562_gwps_raw_bulk_01": {
+      "bytes": 374587922,
+      "downloaded_utc": "2026-12-05T17:25:58+00:00",
+      "md5": "4570b53c9d62ff6df281e622f0350060",
+      "sha256": "7cec96b3b76169abbf6b6ab9d10bf00d71d942d89e63292351f745e130b154db",
+      "url": "https://ndownloader.figshare.com/files/35774443"
+    }
+  },
+  "replogle_rpe1": {
+    "rpe1_normalized_bulk_01": {
+      "bytes": 95350546,
+      "downloaded_utc": "2026-12-04T04:04:59+00:00",
+      "md5": "6f1e7d6a09e2f869759e3c4526b7f171",
+      "sha256": "a3c5bfd0f15d63938bc80c9b8874b9cd761e3a23caf5ffe7966bae4e887ec89d",
+      "url": "https://ndownloader.figshare.com/files/35775512"
+    },
+    "rpe1_raw_bulk_01": {
+      "bytes": 95350546,
+      "downloaded_utc": "2026-12-05T17:19:15+00:00",
+      "md5": "74765fa87635467a869ea972356ae0e7",
+      "sha256": "603c655f1cfa41d649baf3ae63fca224cc11f297e40d4ed59d390b1e8d2e2db2",
+      "url": "https://ndownloader.figshare.com/files/35775581"
+    }
+  },
+  "string": {
+    "protein_info_v11.5": {
+      "bytes": 1901833,
+      "downloaded_utc": "2026-12-04T04:03:08+00:00",
+      "md5": "48984ce052e7b4075d7ce8d7c8a96cc7",
+      "sha256": "b0d3ae6cab0059ac08a6a6c53828d61dd3cababf7798ae7d6f922876da7f3ec7",
+      "url": "https://stringdb-downloads.org/download/protein.info.v11.5/9606.protein.info.v11.5.txt.gz"
+    },
+    "protein_info_v12.0": {
+      "bytes": 1970090,
+      "downloaded_utc": "2026-12-04T04:03:32+00:00",
+      "md5": "1ca9efcefcc68b5cc3b037a335cb870b",
+      "sha256": "144de4b0d98c6a7dfde6ddc2591cf88657f27b989eadff4f501450c3ed1f0f1c",
+      "url": "https://stringdb-downloads.org/download/protein.info.v12.0/9606.protein.info.v12.0.txt.gz"
+    },
+    "protein_info_v12.5": {
+      "bytes": 1970090,
+      "downloaded_utc": "2026-12-04T04:03:50+00:00",
+      "md5": "1ca9efcefcc68b5cc3b037a335cb870b",
+      "sha256": "144de4b0d98c6a7dfde6ddc2591cf88657f27b989eadff4f501450c3ed1f0f1c",
+      "url": "https://stringdb-downloads.org/download/protein.info.v12.5/9606.protein.info.v12.5.txt.gz"
+    },
+    "protein_links_detailed_v11.5": {
+      "bytes": 115547735,
+      "downloaded_utc": "2026-12-04T04:03:06+00:00",
+      "md5": "9f2a34b8372b64a06ad0ca4d01fb5c2a",
+      "sha256": "e5acf7c6b657bfbb823630b3065dd1d6baba7176e8e19d11bc199d2814cb9015",
+      "url": "https://stringdb-downloads.org/download/protein.links.detailed.v11.5/9606.protein.links.detailed.v11.5.txt.gz"
+    },
+    "protein_links_detailed_v12.0": {
+      "bytes": 139634808,
+      "downloaded_utc": "2026-12-04T04:03:30+00:00",
+      "md5": "1fbb6885583541bf0b3d82919ed0b649",
+      "sha256": "28a2ea3b22c964e691c0f2f934c5e3e397a4b0a12c833d8787fa02b7847b91b6",
+      "url": "https://stringdb-downloads.org/download/protein.links.detailed.v12.0/9606.protein.links.detailed.v12.0.txt.gz"
+    },
+    "protein_links_detailed_v12.5": {
+      "bytes": 103004268,
+      "downloaded_utc": "2026-12-04T04:03:48+00:00",
+      "md5": "451e1abf4a8fcba7c2987549e5857cf9",
+      "sha256": "2c447172e6440e77d019a19ebfc608b9fa9cac6501461b432868f0b0d359ba51",
+      "url": "https://stringdb-downloads.org/download/protein.links.detailed.v12.5/9606.protein.links.detailed.v12.5.txt.gz"
     }
   }
 }

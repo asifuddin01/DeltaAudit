@@ -1,0 +1,14 @@
+name: replogle_k562_essential_bulk
+description: >-
+  Replogle et al. 2022 K562 essential-gene CRISPRi Perturb-seq (the discovery screen), the authors'
+  pseudobulk of gem-group z-normalized expression (figshare+ file 35780870). Used to check, on
+  already-seen data, whether the margin set on log-normalized responses holds on the z-normalized
+  scale of the confirmatory screens (decision of 2026-12-05). No h5ad key, so no pipeline step opens it.
+assets:
+  - id: K562_essential_normalized_bulk_01
+    url: "https://ndownloader.figshare.com/files/35780870"
+    filename: K562_essential_normalized_bulk_01.h5ad
+    md5: 30496767641cd2e660ee6ecb5baee132
+    archive: false
+    licence: CC BY 4.0
+    citation: Replogle JM et al., Cell 185:2559 (2022) doi:10.1016/j.cell.2022.05.013; data doi:10.25452/figshare.plus.20029387.v1.

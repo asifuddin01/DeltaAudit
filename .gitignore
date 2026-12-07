@@ -16,3 +16,9 @@ results/*
 data/splits/*__hvg_*/
 # Exploratory higher-cap runs: split copies rebuilt by `deltaaudit longcap`
 data/splits/*__longcap/
+
+# Portable project-page bundle (built from reports/project_page)
+dist/
+
+# PDFs of papers (copyright): read locally, never committed
+paper/literature/pdfs/
