@@ -1,0 +1,13 @@
+# 02_nadig_hepg2 | 2026-12-08 14:05:30 +0600 | git 4350c0e | .venv/bin/python paper/analysis/nadig.py hepg2
+{
+ "cells": 145473,
+ "control_cells": 4976,
+ "single_cells": 140497,
+ "gem_groups": 56,
+ "gem_groups_without_two_controls": 0,
+ "single_cells_left_out_by_group": 0,
+ "perturbations": 2549,
+ "targets_not_measured": 247,
+ "seconds": 108
+}
+# exit 0 | 2026-12-08 14:07:21 +0600

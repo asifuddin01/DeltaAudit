@@ -1,0 +1,14 @@
+# 10_G9_jurkat | 2026-12-08 14:09:45 +0600 | git 4350c0e | .venv/bin/python paper/analysis/gates.py G9 jurkat
+{
+ "screen": "jurkat",
+ "source": "nadig.py",
+ "count_of_changed_genes": "z_deg_counts",
+ "more_than": 65,
+ "rows": 2549,
+ "strong_rows": 1325,
+ "genes": 1275,
+ "scored": 1275,
+ "median_cells": 88.0,
+ "list_sha256": "101c52cd571d535e9cee68f164847a7a608c788f3a538645ddf540eac6320e16"
+}
+# exit 0 | 2026-12-08 14:09:46 +0600

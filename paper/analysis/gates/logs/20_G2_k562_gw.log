@@ -1,0 +1,17 @@
+# 20_G2_k562_gw | 2026-12-08 14:09:57 +0600 | git 4350c0e | .venv/bin/python paper/analysis/gates.py G2 k562_gw
+{
+ "screen": "k562_gw",
+ "pre_screen_release": "goa_human_2021-12-15",
+ "coverage": 0.9937,
+ "coverage_passes": true,
+ "preprint": "2021-12-17",
+ "data_release": "2022-06-09",
+ "dates": {
+  "public_date": "2021-12-17",
+  "last_release_before": "2021-12-15",
+  "next_release": "2022-01-13",
+  "matches": true
+ },
+ "passes": true
+}
+# exit 0 | 2026-12-08 14:10:07 +0600

@@ -1,0 +1,12 @@
+{
+ "screen": "k562_gw",
+ "source": "the authors' table (obs only)",
+ "count_of_changed_genes": "anderson_darling_counts",
+ "more_than": 50,
+ "rows": 11258,
+ "strong_rows": 1931,
+ "genes": 1911,
+ "scored": 740,
+ "median_cells": 159.0,
+ "list_sha256": "6ef4508e2d8cd674dd9e57341d6d9a1e83f4cdb90c33c56447d35ac03fdb03e0"
+}

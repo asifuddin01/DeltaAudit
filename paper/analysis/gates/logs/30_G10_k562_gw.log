@@ -1,0 +1,39 @@
+# 30_G10_k562_gw | 2026-12-08 14:10:55 +0600 | git 4350c0e | .venv/bin/python paper/analysis/gates.py G10 k562_gw
+{
+ "screen": "k562_gw",
+ "genes": 1911,
+ "per_restriction": {
+  "RQ2": {
+   "pairs_removed": 8577,
+   "genes_losing_a_term": 1752,
+   "neighbours": {
+    "restricted": 493514,
+    "control_mean": 478342.5,
+    "relative_gap": 0.0307,
+    "within": true
+   },
+   "amount": {
+    "restricted": 8577,
+    "control_mean": 8577.0,
+    "relative_gap": 0.0,
+    "within": true
+   },
+   "within": true,
+   "matched_removal_sensitivity": {
+    "restricted": 493514,
+    "control_mean": 399991.0,
+    "relative_gap": 0.1895,
+    "within": false
+   }
+  },
+  "RQ3": {
+   "pairs_removed": 2014,
+   "genes_losing_a_term": 705,
+   "restricted": 508700,
+   "control_mean": 503905.8,
+   "relative_gap": 0.0094,
+   "within": true
+  }
+ }
+}
+# exit 0 | 2026-12-08 14:11:23 +0600

@@ -1,0 +1,11 @@
+{
+ "cells": 262956,
+ "control_cells": 12013,
+ "single_cells": 250943,
+ "gem_groups": 55,
+ "gem_groups_without_two_controls": 0,
+ "single_cells_left_out_by_group": 0,
+ "perturbations": 2549,
+ "targets_not_measured": 257,
+ "seconds": 137
+}

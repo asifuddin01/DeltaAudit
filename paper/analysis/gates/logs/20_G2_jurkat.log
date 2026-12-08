@@ -1,0 +1,17 @@
+# 20_G2_jurkat | 2026-12-08 14:10:19 +0600 | git 4350c0e | .venv/bin/python paper/analysis/gates.py G2 jurkat
+{
+ "screen": "jurkat",
+ "pre_screen_release": "goa_human_2024-04-24",
+ "coverage": 0.9953,
+ "coverage_passes": true,
+ "preprint": "2024-07-03",
+ "data_release": "2024-05-05",
+ "dates": {
+  "public_date": "2024-05-05",
+  "last_release_before": "2024-04-24",
+  "next_release": "2024-06-10",
+  "matches": true
+ },
+ "passes": true
+}
+# exit 0 | 2026-12-08 14:10:29 +0600

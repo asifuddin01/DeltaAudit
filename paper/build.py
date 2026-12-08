@@ -159,6 +159,13 @@ _hl = (P / "analysis/gates/HASHES.sha256").read_text().split("\n")
 _hl = [x.split("  ", 1) for x in _hl if x.strip()]
 CTX["hashes"] = {"n": len(_hl), "sha": __import__("hashlib").sha256((P / "analysis/gates/HASHES.sha256").read_bytes()).hexdigest()[:12],
                  "stale": [f for h, f in _hl if __import__("hashlib").sha256((P.parent / f).read_bytes()).hexdigest() != h]}  # fmt: skip
+# files changed after step 1 are deviations: each is logged in docs/DECISIONS.md and its new hash is in
+# analysis/gates/DEVIATIONS.sha256 (section 3.14); any other change stops the build
+_dv = P / "analysis/gates/DEVIATIONS.sha256"
+_dv = dict(reversed(x.split("  ", 1)) for x in _dv.read_text().splitlines() if x.strip()) if _dv.exists() else {}
+CTX["hashes"]["deviations"] = sorted(_dv)
+CTX["hashes"]["stale"] = [f for f in CTX["hashes"]["stale"]
+                          if _dv.get(f) != __import__("hashlib").sha256((P.parent / f).read_bytes()).hexdigest()]  # fmt: skip
 # Amendment 10: the registered RQ2 test on the discovery graph
 _g2 = CTX["dry"]["g10"]["RQ2"]
 CTX["rq2_late_share"] = _g2["pairs_removed"] / CTX["ach"]["base_pairs"]

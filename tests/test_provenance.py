@@ -381,6 +381,21 @@ def test_matched_fraction_plants_the_real_number_of_pairs():
         assert added == 4 * m * round(pairs / (4 * m))
 
 
+def test_matched_fraction_plants_at_most_every_gene():
+    """Deviation 1 after step 1 (2026-12-08): a restriction larger than 4m pairs per gene of the
+    screen plants every gene, as copied_genes does (Amendment 8); smaller ones are unchanged.
+    """
+    import positive_controls as pc
+
+    assert pc.matched_fraction(5527, 1, 1070) == 1.0
+    assert pc.matched_fraction(3380, 1, 1070) == round(3380 / 4) / 1070
+    n = 50
+    base = [{f"g{i}"} for i in range(n)]
+    similar = np.array([[(i + k) % n for k in (1, 2, 3)] for i in range(n)])
+    out = pc.planted(base, similar, pc.matched_fraction(10 * n, 1, n), 1, RNG(0))
+    assert all(any(t.startswith("PLANT:") for t in a) for a in out)
+
+
 # --- Amendment 8: PC8 and the interval of section 3.8 -------------------------------------
 def test_widened_t_interval_uses_satterthwaite_degrees_of_freedom():
     from scipy.stats import t as student_t

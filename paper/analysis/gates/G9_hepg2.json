@@ -1,0 +1,12 @@
+{
+ "screen": "hepg2",
+ "source": "nadig.py",
+ "count_of_changed_genes": "z_deg_counts",
+ "more_than": 65,
+ "rows": 2549,
+ "strong_rows": 1240,
+ "genes": 1140,
+ "scored": 1140,
+ "median_cells": 58.0,
+ "list_sha256": "cb8fecf0e413d807bb665e3b31f8e17ea99502c2fd622622b876c7426bf79f9f"
+}

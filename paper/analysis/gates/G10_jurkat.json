@@ -1,0 +1,37 @@
+{
+ "screen": "jurkat",
+ "genes": 1275,
+ "per_restriction": {
+  "RQ2": {
+   "pairs_removed": 4027,
+   "genes_losing_a_term": 1067,
+   "neighbours": {
+    "restricted": 234124,
+    "control_mean": 236071.1,
+    "relative_gap": 0.0083,
+    "within": true
+   },
+   "amount": {
+    "restricted": 4027,
+    "control_mean": 4027.0,
+    "relative_gap": 0.0,
+    "within": true
+   },
+   "within": true,
+   "matched_removal_sensitivity": {
+    "restricted": 234124,
+    "control_mean": 217280.5,
+    "relative_gap": 0.0719,
+    "within": false
+   }
+  },
+  "RQ3": {
+   "pairs_removed": 1453,
+   "genes_losing_a_term": 492,
+   "restricted": 260059,
+   "control_mean": 258110.9,
+   "relative_gap": 0.0075,
+   "within": true
+  }
+ }
+}

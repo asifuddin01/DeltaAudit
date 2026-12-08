@@ -328,8 +328,10 @@ def pc5(w: dict, n_reps: int = 40, margin: float = 0.0, n_draws: int = 10) -> No
 
 def matched_fraction(pairs: int, m: int, n: int) -> float:
     """Share of the n genes to plant with m terms each so that the planted pairs (4m per planted gene,
-    PC6's planting) match a restriction's number of pairs (pilot_amendment_7.md)."""
-    return round(pairs / (4 * m)) / n
+    PC6's planting) match a restriction's number of pairs (pilot_amendment_7.md), at most every gene,
+    as copied_genes (deviation 1 after step 1, 2026-12-08: G3 asked for more genes than there are).
+    """
+    return min(1.0, round(pairs / (4 * m)) / n)
 
 
 def copied_genes(pairs: int, m: int, n: int) -> int:

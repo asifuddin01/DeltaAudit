@@ -1,0 +1,39 @@
+# 30_G10_hepg2 | 2026-12-08 14:11:23 +0600 | git 4350c0e | .venv/bin/python paper/analysis/gates.py G10 hepg2
+{
+ "screen": "hepg2",
+ "genes": 1140,
+ "per_restriction": {
+  "RQ2": {
+   "pairs_removed": 4088,
+   "genes_losing_a_term": 968,
+   "neighbours": {
+    "restricted": 202361,
+    "control_mean": 193650.0,
+    "relative_gap": 0.043,
+    "within": true
+   },
+   "amount": {
+    "restricted": 4088,
+    "control_mean": 4088.0,
+    "relative_gap": 0.0,
+    "within": true
+   },
+   "within": true,
+   "matched_removal_sensitivity": {
+    "restricted": 202361,
+    "control_mean": 178877.0,
+    "relative_gap": 0.1161,
+    "within": false
+   }
+  },
+  "RQ3": {
+   "pairs_removed": 1271,
+   "genes_losing_a_term": 445,
+   "restricted": 212233,
+   "control_mean": 210901.3,
+   "relative_gap": 0.0063,
+   "within": true
+  }
+ }
+}
+# exit 0 | 2026-12-08 14:11:44 +0600

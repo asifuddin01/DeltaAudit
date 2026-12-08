@@ -1,0 +1,12 @@
+{
+ "screen": "jurkat",
+ "source": "nadig.py",
+ "count_of_changed_genes": "z_deg_counts",
+ "more_than": 65,
+ "rows": 2549,
+ "strong_rows": 1325,
+ "genes": 1275,
+ "scored": 1275,
+ "median_cells": 88.0,
+ "list_sha256": "101c52cd571d535e9cee68f164847a7a608c788f3a538645ddf540eac6320e16"
+}

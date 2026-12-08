@@ -1,0 +1,12 @@
+{
+ "screen": "rpe1",
+ "source": "the authors' table (obs only)",
+ "count_of_changed_genes": "anderson_darling_counts",
+ "more_than": 50,
+ "rows": 2679,
+ "strong_rows": 1564,
+ "genes": 1462,
+ "scored": 1462,
+ "median_cells": 71.0,
+ "list_sha256": "98e8af9260d69fc930f07c6e742bc408760dd6b9bc8cef2864578d5ef7c16e33"
+}

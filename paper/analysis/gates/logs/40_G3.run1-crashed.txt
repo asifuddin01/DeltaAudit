@@ -1,0 +1,61 @@
+# 40_G3 | 2026-12-08 14:12:05 +0600 | git 4350c0e | .venv/bin/python paper/analysis/gates.py G3
+placebo RQ2 0 +0.00610
+placebo RQ2 1 +0.01343
+placebo RQ2 2 +0.00333
+placebo RQ2 3 +0.00435
+placebo RQ2 4 -0.00069
+placebo RQ2 5 -0.00133
+placebo RQ2 6 +0.00662
+placebo RQ2 7 -0.00014
+placebo RQ2 8 +0.00214
+placebo RQ2 9 +0.01103
+placebo RQ2 10 +0.00031
+placebo RQ2 11 +0.00490
+placebo RQ2 12 +0.00370
+placebo RQ2 13 +0.00047
+placebo RQ2 14 +0.00255
+placebo RQ2 15 +0.01046
+placebo RQ2 16 -0.00580
+placebo RQ2 17 +0.00803
+placebo RQ2 18 +0.00698
+placebo RQ2 19 -0.00539
+placebo 21000 0 +0.00262
+placebo 21000 1 +0.00308
+placebo 21000 2 +0.00309
+placebo 21000 3 +0.00384
+placebo 21000 4 +0.00550
+placebo 21000 5 +0.00262
+placebo 21000 6 +0.00163
+placebo 21000 7 +0.00240
+placebo 21000 8 +0.00215
+placebo 21000 9 +0.00159
+placebo 21000 10 +0.00007
+placebo 21000 11 +0.00361
+placebo 21000 12 +0.00588
+placebo 21000 13 +0.00340
+placebo 21000 14 +0.00405
+placebo 21000 15 +0.00386
+placebo 21000 16 +0.00328
+placebo 21000 17 +0.00031
+placebo 21000 18 +0.00409
+placebo 21000 19 +0.00285
+PC8 3380 new:1 {'reps': 100, 'mean_planted': -0.05511, 'share_of_margin': 2.828, 'beyond': True, 'inside_share': 0.0}
+PC8 3380 new:3 {'reps': 100, 'mean_planted': -0.05523, 'share_of_margin': 2.835, 'beyond': True, 'inside_share': 0.0}
+PC8 3380 new:10 {'reps': 100, 'mean_planted': -0.03849, 'share_of_margin': 1.975, 'beyond': True, 'inside_share': 0.0}
+PC8 3380 copied:3 {'reps': 100, 'mean_planted': -0.11978, 'share_of_margin': 6.147, 'beyond': True, 'inside_share': 0.0}
+PC8 3380 copied:10 {'reps': 100, 'mean_planted': -0.05249, 'share_of_margin': 2.694, 'beyond': True, 'inside_share': 0.0}
+Traceback (most recent call last):
+  File "/Volumes/Storage/AI_project/DeltaAudit/paper/analysis/gates.py", line 627, in <module>
+    {"G9": g9, "G2": g2, "G10": g10, "G3": g3, "G4": g4, "G7": g7, "r0": r0}[gate](
+  File "/Volumes/Storage/AI_project/DeltaAudit/paper/analysis/gates.py", line 471, in g3
+    by[size] = pc8_at(w, base[q], size, sd, bias, (30, int(q[-1])), controls[q])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Storage/AI_project/DeltaAudit/paper/analysis/gates.py", line 395, in pc8_at
+    late = (pc.planted(base, similar, pc.matched_fraction(pairs, m, n), m, rng) if kind == "new"
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/Storage/AI_project/DeltaAudit/paper/analysis/positive_controls.py", line 126, in planted
+    for i in rng.choice(n, round(frac * n), replace=False):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "numpy/random/_generator.pyx", line 917, in numpy.random._generator.Generator.choice
+ValueError: Cannot take a larger sample than population when replace is False
+# exit 1 | 2026-12-08 17:01:41 +0600

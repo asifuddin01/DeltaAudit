@@ -1,0 +1,37 @@
+{
+ "screen": "rpe1",
+ "genes": 1462,
+ "per_restriction": {
+  "RQ2": {
+   "pairs_removed": 7552,
+   "genes_losing_a_term": 1341,
+   "neighbours": {
+    "restricted": 321975,
+    "control_mean": 316157.7,
+    "relative_gap": 0.0181,
+    "within": true
+   },
+   "amount": {
+    "restricted": 7552,
+    "control_mean": 7552.0,
+    "relative_gap": 0.0,
+    "within": true
+   },
+   "within": true,
+   "matched_removal_sensitivity": {
+    "restricted": 321975,
+    "control_mean": 254232.5,
+    "relative_gap": 0.2104,
+    "within": false
+   }
+  },
+  "RQ3": {
+   "pairs_removed": 1753,
+   "genes_losing_a_term": 607,
+   "restricted": 324830,
+   "control_mean": 321353.5,
+   "relative_gap": 0.0107,
+   "within": true
+  }
+ }
+}
