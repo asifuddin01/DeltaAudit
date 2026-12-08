@@ -593,13 +593,23 @@ def stage4() -> dict:
     for s in ("hepg2", "jurkat"):
         s4[s]["facts"] = lj(f"nadig_{s}_facts")
     s4 |= {"g3": lj("G3"), "g4": lj("G4"), "g7": lj("G7")}
-    logs = sorted((g / "logs").glob("[0-9][0-9]_*.log"))
+    logs = sorted(x for x in (g / "logs").glob("[0-9][0-9]_*.log") if x.name != "00_runner.log")
     times = [_log_times(x) for x in logs]
     assert all(ok for *_, ok in times), "a gate step did not finish"
     s4["run"] = {"start": times[0][0][:16], "end": max(x[1] for x in times)[:16], "steps": len(logs),
                  "hashes_ok": (g / "logs/00_hashes.log").read_text().count(": OK"),
                  "verify": [x for x in (g / "logs/01_verify.log").read_text().splitlines() if x.startswith("verify ok")][0]}  # fmt: skip
     rq2 = [s for s in S4_SCREENS if s4[s]["g2"]["coverage_passes"] and s4[s]["g10"]["RQ2"]["within"]]
+    # G3 was run twice (deviation 1): the rerun must reproduce every line the stopped run wrote
+    first = [x for x in (g / "logs/40_G3.run1-crashed.txt").read_text().splitlines() if x.startswith(("placebo", "PC8"))]
+    again = [x for x in (g / "logs/40_G3.log").read_text().splitlines() if x.startswith(("placebo", "PC8"))]
+    assert again[: len(first)] == first, "the G3 rerun does not reproduce the stopped run"
+    s4["rerun_lines"] = len(first)
+    pooled = s4["g3"]["RQ3"].get("pc8_pooled", {})
+    if pooled:
+        best = max(pooled, key=lambda c: abs(pooled[c]["mean_planted"]))
+        s4["rq3_pc8"] = {"config": best, "share": abs(pooled[best]["mean_planted"]) / s4["g3"]["margin"],
+                         "inside": pooled[best]["inside_share"]}  # fmt: skip
     fam = {"RQ1": s4["g4"]["passes"], "RQ2": s4["g3"]["RQ2"]["in_family"] and bool(rq2), "RQ3": s4["g3"]["RQ3"]["in_family"], "RQ4": True}  # fmt: skip
     s4 |= {"rq2_screens": rq2, "family": fam, "in_family": ", ".join(q for q in fam if fam[q]),
            "out_of_family": ", ".join(q for q in fam if not fam[q]) or "none"}  # fmt: skip

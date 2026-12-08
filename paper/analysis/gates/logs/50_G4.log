@@ -1,0 +1,40 @@
+# 50_G4 | 2026-12-09 04:11:23 +0600 | git fbabc5a | .venv/bin/python paper/analysis/gates.py G4
+rpe1 {'genes': 1462, 'scored': 1462, 'measured_genes_dropped': 2, 'se': 0.01394} 254 s
+k562_gw {'genes': 1911, 'scored': 740, 'measured_genes_dropped': 73, 'se': 0.00474} 587 s
+hepg2 {'genes': 1140, 'scored': 1140, 'measured_genes_dropped': 0, 'se': 0.01965} 783 s
+jurkat {'genes': 1275, 'scored': 1275, 'measured_genes_dropped': 0, 'se': 0.01538} 994 s
+{
+ "B_z": 0.3897,
+ "repeats": 20,
+ "per_screen": {
+  "rpe1": {
+   "genes": 1462,
+   "scored": 1462,
+   "measured_genes_dropped": 2,
+   "se": 0.01394
+  },
+  "k562_gw": {
+   "genes": 1911,
+   "scored": 740,
+   "measured_genes_dropped": 73,
+   "se": 0.00474
+  },
+  "hepg2": {
+   "genes": 1140,
+   "scored": 1140,
+   "measured_genes_dropped": 0,
+   "se": 0.01965
+  },
+  "jurkat": {
+   "genes": 1275,
+   "scored": 1275,
+   "measured_genes_dropped": 0,
+   "se": 0.01538
+  }
+ },
+ "se_pooled": 0.01168,
+ "d": 0.084,
+ "passes": true,
+ "seconds": 994
+}
+# exit 0 | 2026-12-09 04:27:59 +0600

@@ -1,0 +1,8 @@
+{
+ "screen": "hepg2",
+ "genes": 1140,
+ "reps": 20,
+ "noise_sigma": 0.359,
+ "r0": 0.647,
+ "sd": 0.012
+}

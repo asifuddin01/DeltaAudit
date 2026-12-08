@@ -1,0 +1,10 @@
+# 70_r0_k562_gw | 2026-12-09 04:28:59 +0600 | git fbabc5a | .venv/bin/python paper/analysis/gates.py r0 k562_gw
+{
+ "screen": "k562_gw",
+ "genes": 1911,
+ "reps": 20,
+ "noise_sigma": 0.359,
+ "r0": 0.71,
+ "sd": 0.011
+}
+# exit 0 | 2026-12-09 04:30:22 +0600

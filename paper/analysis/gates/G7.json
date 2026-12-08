@@ -1,0 +1,44 @@
+{
+ "rpe1": {
+  "median_cells": 71.0,
+  "reliability_from_pseudobulk": [
+   0.606,
+   0.749,
+   0.857
+  ]
+ },
+ "k562_gw": {
+  "median_cells": 159.0,
+  "reliability_from_pseudobulk": [
+   0.445,
+   0.577,
+   0.732
+  ]
+ },
+ "hepg2": {
+  "median_cells": 58.0,
+  "reliability_from_pseudobulk": [
+   0.457,
+   0.679,
+   0.854
+  ],
+  "split_half": [
+   0.313,
+   0.551,
+   0.762
+  ]
+ },
+ "jurkat": {
+  "median_cells": 88.0,
+  "reliability_from_pseudobulk": [
+   0.47,
+   0.625,
+   0.78
+  ],
+  "split_half": [
+   0.354,
+   0.488,
+   0.656
+  ]
+ }
+}

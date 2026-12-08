@@ -1,0 +1,8 @@
+{
+ "screen": "rpe1",
+ "genes": 1462,
+ "reps": 20,
+ "noise_sigma": 0.297,
+ "r0": 0.684,
+ "sd": 0.008
+}

@@ -1,0 +1,10 @@
+# 70_r0_jurkat | 2026-12-09 04:30:58 +0600 | git fbabc5a | .venv/bin/python paper/analysis/gates.py r0 jurkat
+{
+ "screen": "jurkat",
+ "genes": 1275,
+ "reps": 20,
+ "noise_sigma": 0.391,
+ "r0": 0.661,
+ "sd": 0.014
+}
+# exit 0 | 2026-12-09 04:31:40 +0600

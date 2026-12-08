@@ -1,0 +1,312 @@
+{
+ "scale": "z (Amendment 9)",
+ "control_rq2": "block-matched (Amendment 10)",
+ "margin": 0.01949,
+ "clusters": 273,
+ "RQ2": {
+  "se_bootstrap": 0.00433,
+  "placebo_sd": 0.00512,
+  "placebo_mean": 0.00355,
+  "power": 0.218,
+  "power_at_least_0.9": false,
+  "sizes": {
+   "rpe1": 5527,
+   "k562_gw": 4802,
+   "hepg2": 3837,
+   "jurkat": 3380
+  },
+  "pc8": {
+   "3380": {
+    "pairs": 3380,
+    "per_config": {
+     "new:1": {
+      "reps": 100,
+      "mean_planted": -0.05511,
+      "share_of_margin": 2.828,
+      "beyond": true,
+      "inside_share": 0.0
+     },
+     "new:3": {
+      "reps": 100,
+      "mean_planted": -0.05523,
+      "share_of_margin": 2.835,
+      "beyond": true,
+      "inside_share": 0.0
+     },
+     "new:10": {
+      "reps": 100,
+      "mean_planted": -0.03849,
+      "share_of_margin": 1.975,
+      "beyond": true,
+      "inside_share": 0.0
+     },
+     "copied:3": {
+      "reps": 100,
+      "mean_planted": -0.11978,
+      "share_of_margin": 6.147,
+      "beyond": true,
+      "inside_share": 0.0
+     },
+     "copied:10": {
+      "reps": 100,
+      "mean_planted": -0.05249,
+      "share_of_margin": 2.694,
+      "beyond": true,
+      "inside_share": 0.0
+     }
+    },
+    "beyond": true,
+    "inside_share": 0.0
+   },
+   "5527": {
+    "pairs": 5527,
+    "per_config": {
+     "new:1": {
+      "reps": 100,
+      "mean_planted": -0.06539,
+      "share_of_margin": 3.356,
+      "beyond": true,
+      "inside_share": 0.0
+     },
+     "new:3": {
+      "reps": 100,
+      "mean_planted": -0.07394,
+      "share_of_margin": 3.795,
+      "beyond": true,
+      "inside_share": 0.0
+     },
+     "new:10": {
+      "reps": 100,
+      "mean_planted": -0.0552,
+      "share_of_margin": 2.833,
+      "beyond": true,
+      "inside_share": 0.0
+     },
+     "copied:3": {
+      "reps": 100,
+      "mean_planted": -0.12053,
+      "share_of_margin": 6.186,
+      "beyond": true,
+      "inside_share": 0.0
+     },
+     "copied:10": {
+      "reps": 100,
+      "mean_planted": -0.09252,
+      "share_of_margin": 4.748,
+      "beyond": true,
+      "inside_share": 0.0
+     }
+    },
+    "beyond": true,
+    "inside_share": 0.0
+   }
+  },
+  "g8": "holds",
+  "in_family": false
+ },
+ "RQ3": {
+  "placebo_sd": 0.00145,
+  "placebo_mean": 0.003,
+  "pc8_pooled": {
+   "new:1": {
+    "mean_planted": -0.008735,
+    "inside_share": 0.7625
+   },
+   "new:3": {
+    "mean_planted": -0.012222499999999999,
+    "inside_share": 0.2375
+   },
+   "new:10": {
+    "mean_planted": -0.0091825,
+    "inside_share": 0.6375
+   },
+   "copied:3": {
+    "mean_planted": -0.019639999999999998,
+    "inside_share": 0.0
+   },
+   "copied:10": {
+    "mean_planted": -0.011782500000000001,
+    "inside_share": 0.3125
+   }
+  },
+  "sizes": {
+   "rpe1": 1283,
+   "k562_gw": 1128,
+   "hepg2": 1193,
+   "jurkat": 1219
+  },
+  "pc8": {
+   "1128": {
+    "pairs": 1128,
+    "per_config": {
+     "new:1": {
+      "reps": 20,
+      "mean_planted": -0.00811,
+      "share_of_margin": 0.416,
+      "beyond": false,
+      "inside_share": 0.85
+     },
+     "new:3": {
+      "reps": 20,
+      "mean_planted": -0.01136,
+      "share_of_margin": 0.583,
+      "beyond": false,
+      "inside_share": 0.25
+     },
+     "new:10": {
+      "reps": 20,
+      "mean_planted": -0.00947,
+      "share_of_margin": 0.486,
+      "beyond": false,
+      "inside_share": 0.6
+     },
+     "copied:3": {
+      "reps": 20,
+      "mean_planted": -0.01685,
+      "share_of_margin": 0.865,
+      "beyond": false,
+      "inside_share": 0.0
+     },
+     "copied:10": {
+      "reps": 20,
+      "mean_planted": -0.01071,
+      "share_of_margin": 0.55,
+      "beyond": false,
+      "inside_share": 0.55
+     }
+    },
+    "beyond": false,
+    "inside_share": 1.0
+   },
+   "1283": {
+    "pairs": 1283,
+    "per_config": {
+     "new:1": {
+      "reps": 20,
+      "mean_planted": -0.00998,
+      "share_of_margin": 0.512,
+      "beyond": false,
+      "inside_share": 0.6
+     },
+     "new:3": {
+      "reps": 20,
+      "mean_planted": -0.01311,
+      "share_of_margin": 0.673,
+      "beyond": false,
+      "inside_share": 0.2
+     },
+     "new:10": {
+      "reps": 20,
+      "mean_planted": -0.00988,
+      "share_of_margin": 0.507,
+      "beyond": false,
+      "inside_share": 0.45
+     },
+     "copied:3": {
+      "reps": 100,
+      "mean_planted": -0.02139,
+      "share_of_margin": 1.098,
+      "beyond": true,
+      "inside_share": 0.0
+     },
+     "copied:10": {
+      "reps": 20,
+      "mean_planted": -0.01234,
+      "share_of_margin": 0.633,
+      "beyond": false,
+      "inside_share": 0.2
+     }
+    },
+    "beyond": true,
+    "inside_share": 0.0
+   },
+   "1193": {
+    "pairs": 1193,
+    "per_config": {
+     "new:1": {
+      "reps": 20,
+      "mean_planted": -0.0081,
+      "share_of_margin": 0.416,
+      "beyond": false,
+      "inside_share": 0.85
+     },
+     "new:3": {
+      "reps": 20,
+      "mean_planted": -0.01203,
+      "share_of_margin": 0.617,
+      "beyond": false,
+      "inside_share": 0.3
+     },
+     "new:10": {
+      "reps": 20,
+      "mean_planted": -0.00946,
+      "share_of_margin": 0.486,
+      "beyond": false,
+      "inside_share": 0.55
+     },
+     "copied:3": {
+      "reps": 100,
+      "mean_planted": -0.0199,
+      "share_of_margin": 1.021,
+      "beyond": true,
+      "inside_share": 0.0
+     },
+     "copied:10": {
+      "reps": 20,
+      "mean_planted": -0.0129,
+      "share_of_margin": 0.662,
+      "beyond": false,
+      "inside_share": 0.25
+     }
+    },
+    "beyond": true,
+    "inside_share": 0.0
+   },
+   "1219": {
+    "pairs": 1219,
+    "per_config": {
+     "new:1": {
+      "reps": 20,
+      "mean_planted": -0.00875,
+      "share_of_margin": 0.449,
+      "beyond": false,
+      "inside_share": 0.75
+     },
+     "new:3": {
+      "reps": 20,
+      "mean_planted": -0.01239,
+      "share_of_margin": 0.636,
+      "beyond": false,
+      "inside_share": 0.2
+     },
+     "new:10": {
+      "reps": 20,
+      "mean_planted": -0.00792,
+      "share_of_margin": 0.407,
+      "beyond": false,
+      "inside_share": 0.95
+     },
+     "copied:3": {
+      "reps": 100,
+      "mean_planted": -0.02042,
+      "share_of_margin": 1.048,
+      "beyond": true,
+      "inside_share": 0.0
+     },
+     "copied:10": {
+      "reps": 20,
+      "mean_planted": -0.01118,
+      "share_of_margin": 0.574,
+      "beyond": false,
+      "inside_share": 0.25
+     }
+    },
+    "beyond": true,
+    "inside_share": 0.0
+   }
+  },
+  "g8": "holds",
+  "in_family": true
+ },
+ "seconds": 29265
+}
