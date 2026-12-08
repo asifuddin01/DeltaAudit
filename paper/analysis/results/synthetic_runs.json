@@ -1,0 +1,20 @@
+{
+ "script": "paper/analysis/confirmatory.py",
+ "script_sha256": "671ebc217b3ad501a3fe1b8265cbaea13375722c06afdf0d1424e97702f5d63a",
+ "date": "2026-12-08",
+ "runs": [
+  {
+   "mode": "synthetic",
+   "sha256": "1f3eeb36b96b18078340b3b3ebd0abfea0046a3696eabd20d0ba85bb67f9012b",
+   "seconds": 34,
+   "file_sha256": "1f3eeb36b96b18078340b3b3ebd0abfea0046a3696eabd20d0ba85bb67f9012b"
+  },
+  {
+   "mode": "synthetic",
+   "sha256": "1f3eeb36b96b18078340b3b3ebd0abfea0046a3696eabd20d0ba85bb67f9012b",
+   "seconds": 33,
+   "file_sha256": "1f3eeb36b96b18078340b3b3ebd0abfea0046a3696eabd20d0ba85bb67f9012b"
+  }
+ ],
+ "identical": true
+}

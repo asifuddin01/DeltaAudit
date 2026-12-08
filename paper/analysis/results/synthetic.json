@@ -1,0 +1,456 @@
+{
+ "B": {
+  "ci95": [
+   0.15687,
+   0.186667
+  ],
+  "estimate": 0.17194,
+  "margin": 0.008597,
+  "p_two_sided": 0.0001,
+  "simultaneous": [
+   0.152836,
+   0.190685
+  ]
+ },
+ "RQ1": {
+  "benefit_cluster_disjoint": 0.163423,
+  "benefit_random": 0.171621,
+  "ci95": [
+   0.070296,
+   0.085014
+  ],
+  "claim": "rival: at least half of the benefit remains",
+  "decision": "above",
+  "estimate": 0.077613,
+  "genes_lacking_neighbours": {
+   "hepg2": 0.0,
+   "jurkat": 0.05,
+   "k562_gw": 0.0,
+   "rpe1": 0.25
+  },
+  "genes_lacking_neighbours_random_folds": {
+   "hepg2": 0.0,
+   "jurkat": 0.0,
+   "k562_gw": 0.0,
+   "rpe1": 0.2
+  },
+  "genes_without_annotation": {
+   "hepg2": 0,
+   "jurkat": 0,
+   "k562_gw": 0,
+   "rpe1": 0
+  },
+  "in_family": true,
+  "p_two_sided": 0.0001,
+  "per_screen": {
+   "hepg2": {
+    "ci95": [
+     0.066538,
+     0.091379
+    ],
+    "estimate": 0.078738,
+    "genes": 200,
+    "p_two_sided": 0.0001,
+    "simultaneous": [
+     0.063326,
+     0.094482
+    ]
+   },
+   "jurkat": {
+    "ci95": [
+     0.06424,
+     0.087781
+    ],
+    "estimate": 0.075814,
+    "genes": 200,
+    "p_two_sided": 0.0001,
+    "simultaneous": [
+     0.061215,
+     0.090932
+    ]
+   },
+   "k562_gw": {
+    "ci95": [
+     0.064949,
+     0.092547
+    ],
+    "estimate": 0.078801,
+    "genes": 121,
+    "p_two_sided": 0.0001,
+    "simultaneous": [
+     0.060643,
+     0.096135
+    ]
+   },
+   "rpe1": {
+    "ci95": [
+     0.065101,
+     0.090009
+    ],
+    "estimate": 0.077098,
+    "genes": 200,
+    "p_two_sided": 0.0001,
+    "simultaneous": [
+     0.061478,
+     0.093829
+    ]
+   }
+  },
+  "r0": {},
+  "retained_share": {
+   "ci95": [
+    0.928562,
+    0.976617
+   ],
+   "estimate": 0.952233
+  },
+  "se": 0.00378,
+  "simultaneous": [
+   0.068262,
+   0.087489
+  ],
+  "without_genes_lacking_neighbours": {
+   "ci95": [
+    0.070266,
+    0.085001
+   ],
+   "estimate": 0.077595,
+   "p_two_sided": 0.0001,
+   "simultaneous": [
+    0.068254,
+    0.087453
+   ]
+  }
+ },
+ "RQ2": {
+  "B": 0.17194,
+  "U_secondary": {
+   "ci95": [
+    -0.020958,
+    -0.005965
+   ],
+   "estimate": -0.01333,
+   "p_two_sided": 0.0007,
+   "simultaneous": [
+    -0.023349,
+    -0.004256
+   ]
+  },
+  "ci95": [
+   -0.005601,
+   0.021941
+  ],
+  "ci95_minus_margin": [
+   -0.014229,
+   0.013375
+  ],
+  "ci95_plus_margin": [
+   0.002989,
+   0.030545
+  ],
+  "claim": "cannot be decided",
+  "clusters": 115,
+  "decision": "undecided",
+  "estimate": 0.00817,
+  "in_family": true,
+  "largest_loss_if_affected_genes_lost_all": 0.101482,
+  "loss_among_genes_that_lost_a_term": {
+   "ci95": [
+    -0.005405,
+    0.013792
+   ],
+   "estimate": 0.004357
+  },
+  "margin": 0.008597,
+  "per_screen": {
+   "hepg2": {
+    "ci95": [
+     -0.01627,
+     0.033718
+    ],
+    "estimate": 0.008724,
+    "genes": 200,
+    "genes_losing_a_term": 130,
+    "placebo_mean": 0.000558,
+    "placebo_sd": 0.010249,
+    "uncalibrated": 0.009282
+   },
+   "jurkat": {
+    "ci95": [
+     -0.025164,
+     0.026969
+    ],
+    "estimate": 0.000902,
+    "genes": 200,
+    "genes_losing_a_term": 122,
+    "placebo_mean": 0.000347,
+    "placebo_sd": 0.010489,
+    "uncalibrated": 0.001249
+   },
+   "k562_gw": {
+    "ci95": [
+     -0.021509,
+     0.060246
+    ],
+    "estimate": 0.019368,
+    "genes": 121,
+    "genes_losing_a_term": 78,
+    "placebo_mean": -0.005363,
+    "placebo_sd": 0.016882,
+    "uncalibrated": 0.014005
+   },
+   "rpe1": {
+    "ci95": [
+     -0.018574,
+     0.025947
+    ],
+    "estimate": 0.003686,
+    "genes": 200,
+    "genes_losing_a_term": 126,
+    "placebo_mean": -0.000322,
+    "placebo_sd": 0.007766,
+    "uncalibrated": 0.003364
+   }
+  },
+  "placebo_mean": -0.001195,
+  "placebo_sd": 0.005465,
+  "placebos": 20,
+  "rank_among_placebos": 20,
+  "screens": [
+   "rpe1",
+   "k562_gw",
+   "hepg2",
+   "jurkat"
+  ],
+  "simultaneous": [
+   -0.009652,
+   0.025992
+  ],
+  "simultaneous_minus_margin": [
+   -0.018286,
+   0.017433
+  ],
+  "simultaneous_plus_margin": [
+   -0.001063,
+   0.034598
+  ],
+  "smallest_margin_declaring_equivalence": 0.152679,
+  "smallest_margin_in_benefit": 0.026252,
+  "tost_p": 0.475254,
+  "uncalibrated": 0.006975,
+  "without_genes_lacking_early_pairs_secondary": {
+   "ci95": [
+    -0.000632,
+    0.014441
+   ],
+   "estimate": 0.006975,
+   "genes_lacking_early_pairs": {
+    "hepg2": 0,
+    "jurkat": 0,
+    "k562_gw": 0,
+    "rpe1": 0
+   },
+   "p_two_sided": 0.068493,
+   "simultaneous": [
+    -0.002978,
+    0.016442
+   ]
+  }
+ },
+ "RQ3": {
+  "B": 0.17194,
+  "ci95": [
+   -0.024681,
+   0.019622
+  ],
+  "ci95_minus_margin": [
+   -0.033313,
+   0.011059
+  ],
+  "ci95_plus_margin": [
+   -0.016075,
+   0.028209
+  ],
+  "claim": "cannot be decided",
+  "clusters": 115,
+  "decision": "undecided",
+  "estimate": -0.00253,
+  "in_family": true,
+  "largest_loss_if_affected_genes_lost_all": 0.156135,
+  "loss_among_genes_that_lost_a_term": {
+   "ci95": [
+    -0.025315,
+    0.012138
+   ],
+   "estimate": -0.006574
+  },
+  "margin": 0.008597,
+  "per_screen": {
+   "hepg2": {
+    "ci95": [
+     -0.01241,
+     0.052036
+    ],
+    "estimate": 0.019813,
+    "genes": 200,
+    "genes_losing_a_term": 182,
+    "placebo_mean": -0.017091,
+    "placebo_sd": 0.01138,
+    "uncalibrated": 0.002722
+   },
+   "jurkat": {
+    "ci95": [
+     -0.034608,
+     0.039966
+    ],
+    "estimate": 0.002679,
+    "genes": 200,
+    "genes_losing_a_term": 185,
+    "placebo_mean": -0.00891,
+    "placebo_sd": 0.012569,
+    "uncalibrated": -0.006232
+   },
+   "k562_gw": {
+    "ci95": [
+     -0.081508,
+     0.011305
+    ],
+    "estimate": -0.035101,
+    "genes": 121,
+    "genes_losing_a_term": 113,
+    "placebo_mean": 0.032803,
+    "placebo_sd": 0.013354,
+    "uncalibrated": -0.002298
+   },
+   "rpe1": {
+    "ci95": [
+     -0.038092,
+     0.043072
+    ],
+    "estimate": 0.00249,
+    "genes": 200,
+    "genes_losing_a_term": 187,
+    "placebo_mean": -0.030836,
+    "placebo_sd": 0.014383,
+    "uncalibrated": -0.028346
+   }
+  },
+  "placebo_mean": -0.006009,
+  "placebo_sd": 0.006206,
+  "placebos": 20,
+  "rank_among_placebos": 7,
+  "screens": [
+   "rpe1",
+   "k562_gw",
+   "hepg2",
+   "jurkat"
+  ],
+  "simultaneous": [
+   -0.030923,
+   0.025863
+  ],
+  "simultaneous_minus_margin": [
+   -0.039564,
+   0.01731
+  ],
+  "simultaneous_plus_margin": [
+   -0.022314,
+   0.034448
+  ],
+  "smallest_margin_declaring_equivalence": 0.180468,
+  "smallest_margin_in_benefit": 0.03103,
+  "tost_p": 0.294028,
+  "uncalibrated": -0.008538
+ },
+ "RQ4": {
+  "ci95": [
+   -0.118291,
+   -0.045543
+  ],
+  "claim": "theta_4 < 0",
+  "decision": "below",
+  "estimate": -0.081305,
+  "in_family": true,
+  "p_two_sided": 0.0001,
+  "per_screen": {
+   "hepg2": {
+    "estimate": -0.109757,
+    "spread_p10_p90": 1.925999
+   },
+   "jurkat": {
+    "estimate": -0.021254,
+    "spread_p10_p90": 1.925999
+   },
+   "k562_gw": {
+    "estimate": -0.130503,
+    "spread_p10_p90": 1.925999
+   },
+   "rpe1": {
+    "estimate": -0.063707,
+    "spread_p10_p90": 1.662965
+   }
+  },
+  "simultaneous": [
+   -0.129237,
+   -0.0351
+  ]
+ },
+ "delta": 0.05,
+ "family": {
+  "RQ1": true,
+  "RQ2": true,
+  "RQ3": true,
+  "RQ4": true
+ },
+ "gates": {
+  "family": {
+   "RQ1": true,
+   "RQ2": true,
+   "RQ3": true,
+   "RQ4": true
+  },
+  "r0": {},
+  "rq2_screens": [
+   "rpe1",
+   "k562_gw",
+   "hepg2",
+   "jurkat"
+  ],
+  "rq3_block_placebo_control": []
+ },
+ "genes": {
+  "hepg2": 200,
+  "jurkat": 200,
+  "k562_gw": 200,
+  "rpe1": 200
+ },
+ "holm_for_comparison": {
+  "RQ1": 0.0004,
+  "RQ2": 0.588057,
+  "RQ3": 0.588057,
+  "RQ4": 0.0004
+ },
+ "level": 0.9875,
+ "mode": "synthetic",
+ "rq3_blocks_without_same_aspect": 40,
+ "scored": {
+  "hepg2": 200,
+  "jurkat": 200,
+  "k562_gw": 121,
+  "rpe1": 200
+ },
+ "settings": {
+  "bootstrap": 10000,
+  "folds": 5,
+  "k": 20,
+  "matched_draws": 20,
+  "min_jaccard": 0.1,
+  "null_draws": 10,
+  "placebo_draws": 10,
+  "placebo_null_draws": 3,
+  "placebos": 20,
+  "repeats": 5,
+  "repeats_rq1": 20,
+  "seed": 20261203
+ }
+}

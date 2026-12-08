@@ -1,0 +1,70 @@
+{
+ "rpe1": {
+  "genes": 1462,
+  "measured": 8749,
+  "seconds": {
+   "similarity": 0.048,
+   "benefit_10": 4.372,
+   "benefit_3": 2.014,
+   "rq2_control": 0.393,
+   "matched": 0.077,
+   "no_neighbour": 0.01
+  },
+  "projected_hours": {
+   "20": 0.59,
+   "50": 0.97
+  }
+ },
+ "k562_gw": {
+  "genes": 1911,
+  "measured": 8248,
+  "seconds": {
+   "similarity": 0.142,
+   "benefit_10": 5.987,
+   "benefit_3": 1.811,
+   "rq2_control": 0.352,
+   "matched": 0.051,
+   "no_neighbour": 0.011
+  },
+  "projected_hours": {
+   "20": 0.69,
+   "50": 1.06
+  }
+ },
+ "hepg2": {
+  "genes": 1140,
+  "measured": 9624,
+  "seconds": {
+   "similarity": 0.032,
+   "benefit_10": 5.196,
+   "benefit_3": 1.276,
+   "rq2_control": 0.127,
+   "matched": 0.042,
+   "no_neighbour": 0.004
+  },
+  "projected_hours": {
+   "20": 0.54,
+   "50": 0.79
+  }
+ },
+ "jurkat": {
+  "genes": 1275,
+  "measured": 8882,
+  "seconds": {
+   "similarity": 0.041,
+   "benefit_10": 3.686,
+   "benefit_3": 1.264,
+   "rq2_control": 0.134,
+   "matched": 0.052,
+   "no_neighbour": 0.006
+  },
+  "projected_hours": {
+   "20": 0.44,
+   "50": 0.68
+  }
+ },
+ "total_projected_hours": {
+  "20": 2.26,
+  "50": 3.5
+ }
+}
