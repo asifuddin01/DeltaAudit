@@ -162,7 +162,11 @@ CTX["hashes"] = {"n": len(_hl), "sha": __import__("hashlib").sha256((P / "analys
 # files changed after step 1 are deviations: each is logged in docs/DECISIONS.md and its new hash is in
 # analysis/gates/DEVIATIONS.sha256 (section 3.14); any other change stops the build
 _dv = P / "analysis/gates/DEVIATIONS.sha256"
-_dv = dict(reversed(x.split("  ", 1)) for x in _dv.read_text().splitlines() if x.strip()) if _dv.exists() else {}
+_dv = (
+    dict(reversed(x.split("  ", 1)) for x in _dv.read_text().splitlines() if x.strip())
+    if _dv.exists()
+    else {}
+)
 CTX["hashes"]["deviations"] = sorted(_dv)
 CTX["hashes"]["stale"] = [f for f in CTX["hashes"]["stale"]
                           if _dv.get(f) != __import__("hashlib").sha256((P.parent / f).read_bytes()).hexdigest()]  # fmt: skip
@@ -567,7 +571,12 @@ def check_claims() -> None:
 
 # Stage 4: step 2 of the registration (the addendum), rendered only once its source exists
 S4_SCREENS = ("rpe1", "k562_gw", "hepg2", "jurkat")
-S4_NAME = {"rpe1": "RPE1", "k562_gw": "K562, genome-wide", "hepg2": "HepG2", "jurkat": "Jurkat"}
+S4_NAME = {
+    "rpe1": "RPE1",
+    "k562_gw": "K562, genome-wide",
+    "hepg2": "HepG2",
+    "jurkat": "Jurkat",
+}
 
 
 def _log_times(path: Path) -> tuple[str, str, bool]:
@@ -588,22 +597,45 @@ def stage4() -> dict:
     lj = lambda n: json.loads((g / f"{n}.json").read_text())  # noqa: E731
     s4: dict = {s: {"name": S4_NAME[s]} for s in S4_SCREENS}
     for s in S4_SCREENS:
-        s4[s] |= {"g9": lj(f"G9_{s}"), "g2": lj(f"G2_{s}"), "g10": lj(f"G10_{s}")["per_restriction"], "r0": lj(f"r0_{s}")}
-        assert _sha(g / f"G9_{s}.tsv") == s4[s]["g9"]["list_sha256"], f"gene list of {s} changed"
+        s4[s] |= {
+            "g9": lj(f"G9_{s}"),
+            "g2": lj(f"G2_{s}"),
+            "g10": lj(f"G10_{s}")["per_restriction"],
+            "r0": lj(f"r0_{s}"),
+        }
+        assert (
+            _sha(g / f"G9_{s}.tsv") == s4[s]["g9"]["list_sha256"]
+        ), f"gene list of {s} changed"
     for s in ("hepg2", "jurkat"):
         s4[s]["facts"] = lj(f"nadig_{s}_facts")
     s4 |= {"g3": lj("G3"), "g4": lj("G4"), "g7": lj("G7")}
-    logs = sorted(x for x in (g / "logs").glob("[0-9][0-9]_*.log") if x.name != "00_runner.log")
+    logs = sorted(
+        x for x in (g / "logs").glob("[0-9][0-9]_*.log") if x.name != "00_runner.log"
+    )
     times = [_log_times(x) for x in logs]
     assert all(ok for *_, ok in times), "a gate step did not finish"
     s4["run"] = {"start": times[0][0][:16], "end": max(x[1] for x in times)[:16], "steps": len(logs),
                  "hashes_ok": (g / "logs/00_hashes.log").read_text().count(": OK"),
                  "verify": [x for x in (g / "logs/01_verify.log").read_text().splitlines() if x.startswith("verify ok")][0]}  # fmt: skip
-    rq2 = [s for s in S4_SCREENS if s4[s]["g2"]["coverage_passes"] and s4[s]["g10"]["RQ2"]["within"]]
+    rq2 = [
+        s
+        for s in S4_SCREENS
+        if s4[s]["g2"]["coverage_passes"] and s4[s]["g10"]["RQ2"]["within"]
+    ]
     # G3 was run twice (deviation 1): the rerun must reproduce every line the stopped run wrote
-    first = [x for x in (g / "logs/40_G3.run1-crashed.txt").read_text().splitlines() if x.startswith(("placebo", "PC8"))]
-    again = [x for x in (g / "logs/40_G3.log").read_text().splitlines() if x.startswith(("placebo", "PC8"))]
-    assert again[: len(first)] == first, "the G3 rerun does not reproduce the stopped run"
+    first = [
+        x
+        for x in (g / "logs/40_G3.run1-crashed.txt").read_text().splitlines()
+        if x.startswith(("placebo", "PC8"))
+    ]
+    again = [
+        x
+        for x in (g / "logs/40_G3.log").read_text().splitlines()
+        if x.startswith(("placebo", "PC8"))
+    ]
+    assert (
+        again[: len(first)] == first
+    ), "the G3 rerun does not reproduce the stopped run"
     s4["rerun_lines"] = len(first)
     pooled = s4["g3"]["RQ3"].get("pc8_pooled", {})
     if pooled:
@@ -616,16 +648,32 @@ def stage4() -> dict:
     s4["smoke"] = json.loads((P / "analysis/results/smoke.json").read_text())
     s4["syn"] = json.loads((P / "analysis/results/synthetic_runs.json").read_text())
     assert s4["syn"]["identical"], "the synthetic runs differ"
-    h2 = [x.split(maxsplit=1) for x in (g / "HASHES_step2.sha256").read_text().splitlines()]
+    h2 = [
+        x.split(maxsplit=1)
+        for x in (g / "HASHES_step2.sha256").read_text().splitlines()
+    ]
     stale = [f for d, f in h2 if _sha(P.parent / f) != d]
     assert not stale, f"files changed after the step-2 hash list: {stale}"
     conf = dict((f, d) for d, f in h2)["paper/analysis/confirmatory.py"]
-    assert conf == s4["syn"]["script_sha256"], "the synthetic runs used another version of confirmatory.py"
-    s4["step2"] = {"n": len(h2), "sha": _sha(g / "HASHES_step2.sha256")[:12], "confirmatory": conf[:12]}
-    inputs = [x.split(maxsplit=1) for x in (g / "INPUTS_step2.sha256").read_text().splitlines()]
+    assert (
+        conf == s4["syn"]["script_sha256"]
+    ), "the synthetic runs used another version of confirmatory.py"
+    s4["step2"] = {
+        "n": len(h2),
+        "sha": _sha(g / "HASHES_step2.sha256")[:12],
+        "confirmatory": conf[:12],
+    }
+    inputs = [
+        x.split(maxsplit=1)
+        for x in (g / "INPUTS_step2.sha256").read_text().splitlines()
+    ]
     pinned = dict((f, d) for d, f in (x.split(maxsplit=1) for x in (P.parent / "data/checksums.sha256").read_text().splitlines() if x.strip()))  # fmt: skip
-    assert all(pinned[f] == d for d, f in inputs if f in pinned), "an input differs from its pinned checksum"
-    s4["n_inputs"], s4["n_inputs_pinned"] = len(inputs), sum(f in pinned for _, f in inputs)
+    assert all(
+        pinned[f] == d for d, f in inputs if f in pinned
+    ), "an input differs from its pinned checksum"
+    s4["n_inputs"], s4["n_inputs_pinned"] = len(inputs), sum(
+        f in pinned for _, f in inputs
+    )
     # tables
     f3 = lambda x: f"{x:.3f}"  # noqa: E731
     s4["t_lists"] = md(["Screen", "Rows of the table", "Strong", "Genes (30 cells or more)", "Scored", "Median cells", "SHA-256 of the list"],
@@ -646,7 +694,9 @@ def stage4() -> dict:
     s4["t_smoke"] = md(["Screen", "Genes", "Measured genes", "Projected hours, 20 placebos", "50 placebos"],
                        [[s4[s]["name"], f"{s4['smoke'][s]['genes']:,}", f"{s4['smoke'][s]['measured']:,}",
                          f"{s4['smoke'][s]['projected_hours']['20']:.1f}", f"{s4['smoke'][s]['projected_hours']['50']:.1f}"] for s in S4_SCREENS])  # fmt: skip
-    s4["t_inputs"] = md(["File", "SHA-256"], [[f"`{f}`", f"`{d[:16]}…`"] for d, f in inputs])
+    s4["t_inputs"] = md(
+        ["File", "SHA-256"], [[f"`{f}`", f"`{d[:16]}…`"] for d, f in inputs]
+    )
     pc = {}
     for q in ("RQ2", "RQ3"):
         r = s4["g3"][q]
