@@ -585,7 +585,11 @@ def test_blocks_by_reference_key_late_pairs_and_single_reference_candidates():
 
 
 def test_block_matched_fills_each_block_without_exceeding_it_and_uses_a_candidate_once():
-    full = [{"t1", "t2", "t3", "u1", "u2"}, {"t1", "t2", "u1", "v1"}, {"t3", "u2", "v1", "w1"}]
+    full = [
+        {"t1", "t2", "t3", "u1", "u2"},
+        {"t1", "t2", "u1", "v1"},
+        {"t3", "u2", "v1", "w1"},
+    ]
     real = {"r1": [(0, "x1"), (1, "x2"), (2, "x3")], "r2": [(0, "y1"), (1, "y2")]}
     cand = {"c1": [(0, "t1"), (1, "t1"), (0, "t2")], "c2": [(0, "u1"), (1, "u1")],
             "c3": [(0, "t3"), (2, "t3"), (2, "u2"), (0, "u2"), (1, "v1")], "c4": [(2, "w1")]}  # fmt: skip
@@ -596,5 +600,9 @@ def test_block_matched_fills_each_block_without_exceeding_it_and_uses_a_candidat
     # a block that no candidate fits stays short; filling stops before it would exceed the need
     assert pv.block_matched({"r": [(0, "x")] * 2}, {"big": cand["c3"]}, full, RNG(0), nearest=1) == set()  # fmt: skip
     four = {"r": [(0, "x1"), (0, "x2"), (1, "x3"), (2, "x4")]}
-    got = pv.block_matched(four, {"a": cand["c2"], "c": cand["c1"]}, full, RNG(0), nearest=1)
-    assert got == set(cand["c1"])  # 3 of 4: the nearest size first, then nothing fits the last pair
+    got = pv.block_matched(
+        four, {"a": cand["c2"], "c": cand["c1"]}, full, RNG(0), nearest=1
+    )
+    assert got == set(
+        cand["c1"]
+    )  # 3 of 4: the nearest size first, then nothing fits the last pair
