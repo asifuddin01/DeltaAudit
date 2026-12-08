@@ -105,6 +105,7 @@ References:
 - `results/summary/`: every number in the write-up
 - `reports/`: pre-registration, write-up, site post, figures, templates
 - `docs/DECISIONS.md`: running log of decisions, corrections and deviations
+- `paper/`: the plan of a follow-up study of whether a knowledge prior's benefit depends on the provenance of its knowledge (when it was recorded, on what evidence, about how well-studied genes, and how close the test genes are to the training genes), registered in two steps, each a release of this repository archived by Zenodo, before any of its confirmatory data are opened; see `paper/03_methodology.md`
 
 ## Cite
 
