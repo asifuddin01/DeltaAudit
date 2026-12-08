@@ -105,6 +105,7 @@
    "estimate": 0.952233
   },
   "se": 0.00378,
+  "se_matches_gate_G4": null,
   "simultaneous": [
    0.068262,
    0.087489

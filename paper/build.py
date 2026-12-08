@@ -558,6 +558,96 @@ def check_claims() -> None:
     assert r3["copied_genes"]["10"] < r3["copied_genes"]["3"], "PC8 RQ3: fewer genes with ten copied terms"  # fmt: skip
 
 
+# Stage 4: step 2 of the registration (the addendum), rendered only once its source exists
+S4_SCREENS = ("rpe1", "k562_gw", "hepg2", "jurkat")
+S4_NAME = {"rpe1": "RPE1", "k562_gw": "K562, genome-wide", "hepg2": "HepG2", "jurkat": "Jurkat"}
+
+
+def _log_times(path: Path) -> tuple[str, str, bool]:
+    lines = path.read_text().splitlines()
+    start = lines[0].split(" | ")[1]
+    end = [x for x in lines if x.startswith("# exit")][-1].split(" | ")[1]
+    return start, end, lines[-1].startswith("# exit 0")
+
+
+def _sha(path: Path) -> str:
+    import hashlib
+
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def stage4() -> dict:
+    g = P / "analysis/gates"
+    lj = lambda n: json.loads((g / f"{n}.json").read_text())  # noqa: E731
+    s4: dict = {s: {"name": S4_NAME[s]} for s in S4_SCREENS}
+    for s in S4_SCREENS:
+        s4[s] |= {"g9": lj(f"G9_{s}"), "g2": lj(f"G2_{s}"), "g10": lj(f"G10_{s}")["per_restriction"], "r0": lj(f"r0_{s}")}
+        assert _sha(g / f"G9_{s}.tsv") == s4[s]["g9"]["list_sha256"], f"gene list of {s} changed"
+    for s in ("hepg2", "jurkat"):
+        s4[s]["facts"] = lj(f"nadig_{s}_facts")
+    s4 |= {"g3": lj("G3"), "g4": lj("G4"), "g7": lj("G7")}
+    logs = sorted((g / "logs").glob("[0-9][0-9]_*.log"))
+    times = [_log_times(x) for x in logs]
+    assert all(ok for *_, ok in times), "a gate step did not finish"
+    s4["run"] = {"start": times[0][0][:16], "end": max(x[1] for x in times)[:16], "steps": len(logs),
+                 "hashes_ok": (g / "logs/00_hashes.log").read_text().count(": OK"),
+                 "verify": [x for x in (g / "logs/01_verify.log").read_text().splitlines() if x.startswith("verify ok")][0]}  # fmt: skip
+    rq2 = [s for s in S4_SCREENS if s4[s]["g2"]["coverage_passes"] and s4[s]["g10"]["RQ2"]["within"]]
+    fam = {"RQ1": s4["g4"]["passes"], "RQ2": s4["g3"]["RQ2"]["in_family"] and bool(rq2), "RQ3": s4["g3"]["RQ3"]["in_family"], "RQ4": True}  # fmt: skip
+    s4 |= {"rq2_screens": rq2, "family": fam, "in_family": ", ".join(q for q in fam if fam[q]),
+           "out_of_family": ", ".join(q for q in fam if not fam[q]) or "none"}  # fmt: skip
+    s4["smoke"] = json.loads((P / "analysis/results/smoke.json").read_text())
+    s4["syn"] = json.loads((P / "analysis/results/synthetic_runs.json").read_text())
+    assert s4["syn"]["identical"], "the synthetic runs differ"
+    h2 = [x.split(maxsplit=1) for x in (g / "HASHES_step2.sha256").read_text().splitlines()]
+    stale = [f for d, f in h2 if _sha(P.parent / f) != d]
+    assert not stale, f"files changed after the step-2 hash list: {stale}"
+    conf = dict((f, d) for d, f in h2)["paper/analysis/confirmatory.py"]
+    assert conf == s4["syn"]["script_sha256"], "the synthetic runs used another version of confirmatory.py"
+    s4["step2"] = {"n": len(h2), "sha": _sha(g / "HASHES_step2.sha256")[:12], "confirmatory": conf[:12]}
+    inputs = [x.split(maxsplit=1) for x in (g / "INPUTS_step2.sha256").read_text().splitlines()]
+    pinned = dict((f, d) for d, f in (x.split(maxsplit=1) for x in (P.parent / "data/checksums.sha256").read_text().splitlines() if x.strip()))  # fmt: skip
+    assert all(pinned[f] == d for d, f in inputs if f in pinned), "an input differs from its pinned checksum"
+    s4["n_inputs"], s4["n_inputs_pinned"] = len(inputs), sum(f in pinned for _, f in inputs)
+    # tables
+    f3 = lambda x: f"{x:.3f}"  # noqa: E731
+    s4["t_lists"] = md(["Screen", "Rows of the table", "Strong", "Genes (30 cells or more)", "Scored", "Median cells", "SHA-256 of the list"],
+                       [[s4[s]["name"], f"{s4[s]['g9']['rows']:,}", f"{s4[s]['g9']['strong_rows']:,}", f"{s4[s]['g9']['genes']:,}",
+                         f"{s4[s]['g9']['scored']:,}", f"{s4[s]['g9']['median_cells']:.0f}", f"`{s4[s]['g9']['list_sha256'][:16]}…`"] for s in S4_SCREENS])  # fmt: skip
+    s4["t_g2g10"] = md(["Screen", "Pre-screen release", "Coverage (G2)", "RQ2 pairs removed", "RQ2 amount gap", "RQ2 neighbour gap", "RQ3 pairs removed", "RQ3 neighbour gap"],
+                       [[s4[s]["name"], s4[s]["g2"]["dates"]["last_release_before"], f"{s4[s]['g2']['coverage']:.1%}",
+                         f"{s4[s]['g10']['RQ2']['pairs_removed']:,}", f"{s4[s]['g10']['RQ2']['amount']['relative_gap']:.1%}",
+                         f"{s4[s]['g10']['RQ2']['neighbours']['relative_gap']:.1%}", f"{s4[s]['g10']['RQ3']['pairs_removed']:,}",
+                         f"{s4[s]['g10']['RQ3']['relative_gap']:.1%}"] for s in S4_SCREENS])  # fmt: skip
+    s4["t_g4"] = md(["Screen", "Genes", "Scored", "Measured genes dropped (not finite)", "SE of θ₁", "r₀"],
+                    [[s4[s]["name"], f"{s4['g4']['per_screen'][s]['genes']:,}", f"{s4['g4']['per_screen'][s]['scored']:,}",
+                      str(s4["g4"]["per_screen"][s]["measured_genes_dropped"]), f"{s4['g4']['per_screen'][s]['se']:.4f}",
+                      f"{s4[s]['r0']['r0']:.2f} (SD {s4[s]['r0']['sd']:.2f})"] for s in S4_SCREENS])  # fmt: skip
+    s4["t_g7"] = md(["Screen", "Median cells", "Reliability from the pseudobulk (quartiles)", "Split-half, Spearman–Brown (quartiles)"],
+                    [[s4[s]["name"], f"{s4['g7'][s]['median_cells']:.0f}", ", ".join(f3(q) for q in s4["g7"][s]["reliability_from_pseudobulk"]),
+                      ", ".join(f3(q) for q in s4["g7"][s].get("split_half", [])) or "no single cells here"] for s in S4_SCREENS])  # fmt: skip
+    s4["t_smoke"] = md(["Screen", "Genes", "Measured genes", "Projected hours, 20 placebos", "50 placebos"],
+                       [[s4[s]["name"], f"{s4['smoke'][s]['genes']:,}", f"{s4['smoke'][s]['measured']:,}",
+                         f"{s4['smoke'][s]['projected_hours']['20']:.1f}", f"{s4['smoke'][s]['projected_hours']['50']:.1f}"] for s in S4_SCREENS])  # fmt: skip
+    s4["t_inputs"] = md(["File", "SHA-256"], [[f"`{f}`", f"`{d[:16]}…`"] for d, f in inputs])
+    pc = {}
+    for q in ("RQ2", "RQ3"):
+        r = s4["g3"][q]
+        rows = []
+        for size, v in sorted(r["pc8"].items(), key=lambda kv: int(kv[0])):
+            best = max(v["per_config"].items(), key=lambda kv: kv[1]["share_of_margin"])
+            rows.append([q, f"{int(size):,}", ", ".join(S4_NAME[s] for s in S4_SCREENS if str(r["sizes"][s]) == str(size)) or "(between)",
+                         f"{best[0]}", f"{best[1]['share_of_margin']:.0%}", f"{best[1]['inside_share']:.0%} of {best[1]['reps']}"])  # fmt: skip
+        pc[q] = rows
+    s4["t_pc8"] = md(["Question", "Pairs removed (discovery scale)", "Size of", "Planting with the largest effect", "Its mean effect, share of the margin", "Called equivalent"],
+                     pc["RQ2"] + pc["RQ3"])  # fmt: skip
+    return s4
+
+
+if (P / "src/04_addendum.md").exists():
+    CTX["s4"] = stage4()
+
+
 check_claims()
 
 
@@ -640,6 +730,8 @@ def render(src: Path) -> str:
     t = re.sub(r"\[(@[^\]]+)\]", group, t)
     t = re.sub(r"(?<![\w@/.])@([a-z][a-z0-9_]+)", narrative, t)
     refs = "\n".join(sorted((entry(k) for k in used), key=lambda e: e.lower()))
+    if not used:
+        return f"<!-- Generated by paper/build.py from paper/src/{src.name}. Edit the source, not this file. -->\n\n{t.rstrip()}\n"
     note = ("Every entry was resolved against Crossref or arXiv (`literature/references.json`). Reading level: F full text, "
             "P full text obtained and relevant parts read, A abstract only, R record verified, cited for existence or definition only.")  # fmt: skip
     return f"<!-- Generated by paper/build.py from paper/src/{src.name}. Edit the source, not this file. -->\n\n{t.rstrip()}\n\n## References\n\n{note}\n\n{refs}\n"

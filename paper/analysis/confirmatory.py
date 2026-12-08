@@ -532,6 +532,7 @@ def summarise(screens: list[dict], per: dict, status: dict) -> dict:
     dec = pv.decide(boot)
     out["RQ1"] = {"in_family": fam["RQ1"], **summary_interval(est, boot), "se": float(boot.std(ddof=1)),
                   "decision": dec, "claim": claim("RQ1", dec, fam["RQ1"]),
+                  "se_matches_gate_G4": None if status.get("g4_se_pooled") is None else round(float(boot.std(ddof=1)), 5) == status["g4_se_pooled"],
                   "benefit_cluster_disjoint": cd, "benefit_random": rn,
                   "retained_share": {"estimate": cd / rn, "ci95": percentile(cd_boot / rn_boot, 0.95)},
                   "without_genes_lacking_neighbours": summary_interval(z, z_boot),
@@ -596,7 +597,8 @@ def gate_status(path: Path = gt.OUT) -> dict:
     return {"rq2_screens": rq2, "rq3_block_placebo_control": [s for s in SCREENS if not g10[s]["RQ3"]["within"]],
             "family": {"RQ1": bool(g4["passes"]), "RQ2": bool(g3["RQ2"]["in_family"]) and bool(rq2),
                        "RQ3": bool(g3["RQ3"]["in_family"]), "RQ4": True},
-            "r0": {s: g(f"r0_{s}")["r0"] for s in SCREENS}}  # fmt: skip
+            "r0": {s: g(f"r0_{s}")["r0"] for s in SCREENS},
+        "g4_se_pooled": g4.get("se_pooled")}  # fmt: skip
 
 
 # --- inputs ------------------------------------------------------------------------------------

@@ -1,19 +1,19 @@
 {
  "script": "paper/analysis/confirmatory.py",
- "script_sha256": "671ebc217b3ad501a3fe1b8265cbaea13375722c06afdf0d1424e97702f5d63a",
+ "script_sha256": "e731b5e2633db67bf5c569ebafe68476dac2ef09751ba8ea4c578aa82694fb94",
  "date": "2026-12-08",
  "runs": [
   {
    "mode": "synthetic",
-   "sha256": "1f3eeb36b96b18078340b3b3ebd0abfea0046a3696eabd20d0ba85bb67f9012b",
-   "seconds": 34,
-   "file_sha256": "1f3eeb36b96b18078340b3b3ebd0abfea0046a3696eabd20d0ba85bb67f9012b"
+   "sha256": "7b04c19125c547797c23c2caa7612408a8ec09dde37efc5530c42ab15797bf6d",
+   "seconds": 39,
+   "file_sha256": "7b04c19125c547797c23c2caa7612408a8ec09dde37efc5530c42ab15797bf6d"
   },
   {
    "mode": "synthetic",
-   "sha256": "1f3eeb36b96b18078340b3b3ebd0abfea0046a3696eabd20d0ba85bb67f9012b",
+   "sha256": "7b04c19125c547797c23c2caa7612408a8ec09dde37efc5530c42ab15797bf6d",
    "seconds": 33,
-   "file_sha256": "1f3eeb36b96b18078340b3b3ebd0abfea0046a3696eabd20d0ba85bb67f9012b"
+   "file_sha256": "7b04c19125c547797c23c2caa7612408a8ec09dde37efc5530c42ab15797bf6d"
   }
  ],
  "identical": true
