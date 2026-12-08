@@ -148,14 +148,12 @@ for _g, _s in CTX["dates"]["screens"].items():
 CTX["go"]["last_before_preprint"] = {
     k: dict(v) for k, v in CTX["go"]["last_before"].items()
 }
+_pinned = (P.parent / "data/checksums.sha256").read_text()
 for _g in ("replogle", "nadig"):
-    CTX["go"]["last_before"][_g]["release"] = CTX["pub"][_g]["last"]
-    _f = (
-        P.parent
-        / f"data/raw/go_archive/goa_human_{CTX['pub'][_g]['last']}/goa_human.gaf.gz"
-    )
-    assert _f.exists(), f"pre-screen release of {_g} not downloaded"
-    CTX["go"]["last_before"][_g]["mb"] = round(_f.stat().st_size / 1e6, 1)
+    _rel = CTX["pub"][_g]["last"]
+    CTX["go"]["last_before"][_g] = {"release": _rel}
+    _f = f"data/raw/go_archive/goa_human_{_rel}/goa_human.gaf.gz"
+    assert f"  {_f}\n" in _pinned, f"pre-screen release of {_g} not pinned"
 # the hashed gate scripts (section 3.15): the list, its own hash, and whether every file still matches
 _hl = (P / "analysis/gates/HASHES.sha256").read_text().split("\n")
 _hl = [x.split("  ", 1) for x in _hl if x.strip()]
