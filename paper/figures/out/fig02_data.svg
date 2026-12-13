@@ -1,0 +1,549 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.740157pt" height="442.204724pt" viewBox="0 0 518.740157 442.204724" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>paper/figures (matplotlib)</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 442.204724 
+L 518.740157 442.204724 
+L 518.740157 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="b_table">
+    <path d="M 11.338583 215.433071 
+L 507.401575 215.433071 
+Q 507.401575 215.433071 507.401575 215.433071 
+L 507.401575 297.637795 
+Q 507.401575 297.637795 507.401575 297.637795 
+L 11.338583 297.637795 
+Q 11.338583 297.637795 11.338583 297.637795 
+L 11.338583 215.433071 
+Q 11.338583 215.433071 11.338583 215.433071 
+z
+" clip-path="url(#p2ef686c504)" style="fill: #ffffff"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 131.283951 141.732283 
+L 131.283951 154.488189 
+" clip-path="url(#p2ef686c504)" style="fill: none; stroke-dasharray: 0.8,0.6; stroke-dashoffset: 0; stroke: #c4cbd2; stroke-width: 0.5"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 282.019307 141.732283 
+L 282.019307 154.488189 
+" clip-path="url(#p2ef686c504)" style="fill: none; stroke-dasharray: 0.8,0.6; stroke-dashoffset: 0; stroke: #c4cbd2; stroke-width: 0.5"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 414.197233 141.732283 
+L 414.197233 154.488189 
+" clip-path="url(#p2ef686c504)" style="fill: none; stroke-dasharray: 0.8,0.6; stroke-dashoffset: 0; stroke: #c4cbd2; stroke-width: 0.5"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 102.047244 155.905512 
+L 501.732283 155.905512 
+" clip-path="url(#p2ef686c504)" style="fill: none; stroke: #56606a; stroke-width: 0.6"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 134.260143 155.905512 
+L 134.260143 159.307087 
+" clip-path="url(#p2ef686c504)" style="fill: none; stroke: #56606a; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 198.160729 155.905512 
+L 198.160729 159.307087 
+" clip-path="url(#p2ef686c504)" style="fill: none; stroke: #56606a; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 262.061316 155.905512 
+L 262.061316 159.307087 
+" clip-path="url(#p2ef686c504)" style="fill: none; stroke: #56606a; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 326.136973 155.905512 
+L 326.136973 159.307087 
+" clip-path="url(#p2ef686c504)" style="fill: none; stroke: #56606a; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 390.037559 155.905512 
+L 390.037559 159.307087 
+" clip-path="url(#p2ef686c504)" style="fill: none; stroke: #56606a; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_10">
+    <path d="M 453.938146 155.905512 
+L 453.938146 159.307087 
+" clip-path="url(#p2ef686c504)" style="fill: none; stroke: #56606a; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_11">
+    <path d="M 11.338583 231.874016 
+L 507.401575 231.874016 
+" clip-path="url(#p2ef686c504)" style="fill: none; stroke: #56606a; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_12">
+    <path d="M 11.338583 248.314961 
+L 507.401575 248.314961 
+" clip-path="url(#p2ef686c504)" style="fill: none; stroke: #c4cbd2; stroke-width: 0.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_13">
+    <path d="M 11.338583 262.488189 
+L 507.401575 262.488189 
+" clip-path="url(#p2ef686c504)" style="fill: none; stroke: #c4cbd2; stroke-width: 0.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_14">
+    <path d="M 11.338583 276.661417 
+L 507.401575 276.661417 
+" clip-path="url(#p2ef686c504)" style="fill: none; stroke: #c4cbd2; stroke-width: 0.4; stroke-linecap: square"/>
+   </g>
+   <g id="patch_2">
+    <path d="M 87.874016 360.566929 
+L 154.015087 360.566929 
+L 154.015087 367.937008 
+L 87.874016 367.937008 
+z
+" clip-path="url(#p2ef686c504)" style="fill: #e69f00"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 87.874016 375.307087 
+L 162.992126 375.307087 
+L 162.992126 382.677165 
+L 87.874016 382.677165 
+z
+" clip-path="url(#p2ef686c504)" style="fill: #e69f00"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 87.874016 390.047244 
+L 123.677074 390.047244 
+L 123.677074 397.417323 
+L 87.874016 397.417323 
+z
+" clip-path="url(#p2ef686c504)" style="fill: #e69f00"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 87.874016 404.787402 
+L 123.142831 404.787402 
+L 123.142831 412.15748 
+L 87.874016 412.15748 
+z
+" clip-path="url(#p2ef686c504)" style="fill: #e69f00"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 347.244094 360.566929 
+L 362.597021 360.566929 
+L 362.597021 367.937008 
+L 347.244094 367.937008 
+z
+" clip-path="url(#p2ef686c504)" style="fill: #009e73"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 347.244094 375.307087 
+L 364.882881 375.307087 
+L 364.882881 382.677165 
+L 347.244094 382.677165 
+z
+" clip-path="url(#p2ef686c504)" style="fill: #009e73"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 347.244094 390.047244 
+L 358.375623 390.047244 
+L 358.375623 397.417323 
+L 347.244094 397.417323 
+z
+" clip-path="url(#p2ef686c504)" style="fill: #009e73"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 347.244094 404.787402 
+L 359.969595 404.787402 
+L 359.969595 412.15748 
+L 347.244094 412.15748 
+z
+" clip-path="url(#p2ef686c504)" style="fill: #009e73"/>
+   </g>
+   <g id="line2d_15">
+    <path d="M 131.283951 117.354331 
+L 414.197233 117.354331 
+" clip-path="url(#p2ef686c504)" style="fill: none; stroke: #e69f00; stroke-width: 3.2"/>
+   </g>
+   <g id="line2d_16">
+    <path d="M 282.019307 137.19685 
+L 414.197233 137.19685 
+" clip-path="url(#p2ef686c504)" style="fill: none; stroke: #e69f00; stroke-width: 3.2"/>
+   </g>
+   <g id="arrow21">
+    <path d="M 414.197233 78.23622 
+L 414.197233 67.464567 
+L 435.789709 67.464567 
+" clip-path="url(#p2ef686c504)" style="fill: none; stroke: #c4cbd2; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="arrow22">
+    <path d="M 427.852701 86.173228 
+L 427.852701 96.944882 
+L 435.789709 96.944882 
+" clip-path="url(#p2ef686c504)" style="fill: none; stroke: #c4cbd2; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="letter_a">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="11.338583" y="16.727765" transform="rotate(-0 11.338583 16.727765)">a</text>
+   </g>
+   <g id="text1">
+    <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="25.511811" y="17.121207" transform="rotate(-0 25.511811 17.121207)">Early and late knowledge: each screen is dated, and so is every gene–term pair</text>
+   </g>
+   <g id="text2">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #1b1f23" transform="translate(11.338583 43.710893)">Screens</text>
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #1b1f23" transform="translate(11.338583 51.932768)">made public</text>
+   </g>
+   <g id="text3">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #1b1f23" transform="translate(11.338583 80.563162)">GO releases</text>
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #1b1f23" transform="translate(11.338583 89.525662)">used</text>
+   </g>
+   <g id="text4">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #1b1f23" transform="translate(11.338583 119.458826)">Late pairs,</text>
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #1b1f23" transform="translate(11.338583 129.019451)">removed in RQ2</text>
+   </g>
+   <g id="text5">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #56606a" x="134.260143" y="169.123232" transform="rotate(-0 134.260143 169.123232)">2022</text>
+   </g>
+   <g id="text6">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #56606a" x="198.160729" y="169.121591" transform="rotate(-0 198.160729 169.121591)">2023</text>
+   </g>
+   <g id="text7">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #56606a" x="262.061316" y="169.123232" transform="rotate(-0 262.061316 169.123232)">2024</text>
+   </g>
+   <g id="text8">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #56606a" x="326.136973" y="169.123232" transform="rotate(-0 326.136973 169.123232)">2025</text>
+   </g>
+   <g id="text9">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #56606a" x="390.037559" y="169.123232" transform="rotate(-0 390.037559 169.123232)">2026</text>
+   </g>
+   <g id="text10">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #56606a" x="453.938146" y="169.123232" transform="rotate(-0 453.938146 169.123232)">2027</text>
+   </g>
+   <g id="line2d_17">
+    <path d="M 131.634091 45.354331 
+" clip-path="url(#p2ef686c504)" style="fill: none; stroke: #25313d; stroke-width: 1.5; stroke-linecap: square"/>
+    <defs>
+     <path id="md2037734e7" d="M -0 3.535534 
+L 3.535534 0 
+L 0 -3.535534 
+L -3.535534 -0 
+z
+" style="stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#p2ef686c504)">
+     <use xlink:href="#md2037734e7" x="131.634091" y="45.354331" style="fill: #25313d; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="text11">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="138.437241" y="42.001629" transform="rotate(-0 138.437241 42.001629)">RPE1, K562 genome-wide</text>
+   </g>
+   <g id="text12">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #56606a" x="138.437241" y="52.802606" transform="rotate(-0 138.437241 52.802606)">Replogle et al.: preprint, 17 Dec 2021</text>
+   </g>
+   <g id="line2d_18">
+    <path d="M 131.283951 82.204724 
+" clip-path="url(#p2ef686c504)" style="fill: none; stroke: #e69f00; stroke-width: 1.5; stroke-linecap: square"/>
+    <defs>
+     <path id="m3c7abafb1b" d="M 0 2.3 
+C 0.609967 2.3 1.195034 2.057657 1.626346 1.626346 
+C 2.057657 1.195034 2.3 0.609967 2.3 0 
+C 2.3 -0.609967 2.057657 -1.195034 1.626346 -1.626346 
+C 1.195034 -2.057657 0.609967 -2.3 0 -2.3 
+C -0.609967 -2.3 -1.195034 -2.057657 -1.626346 -1.626346 
+C -2.057657 -1.195034 -2.3 -0.609967 -2.3 0 
+C -2.3 0.609967 -2.057657 1.195034 -1.626346 1.626346 
+C -1.195034 2.057657 -0.609967 2.3 0 2.3 
+z
+" style="stroke: #ffffff; stroke-width: 0.6"/>
+    </defs>
+    <g clip-path="url(#p2ef686c504)">
+     <use xlink:href="#m3c7abafb1b" x="131.283951" y="82.204724" style="fill: #e69f00; stroke: #ffffff; stroke-width: 0.6"/>
+    </g>
+   </g>
+   <g id="text13">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="138.0871" y="78.638898" transform="rotate(-0 138.0871 78.638898)">pre-screen release, 15 Dec 2021</text>
+   </g>
+   <g id="text14">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #56606a" x="138.0871" y="89.642609" transform="rotate(-0 138.0871 89.642609)">pairs already here are early</text>
+   </g>
+   <g id="text15">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #875800" x="131.283951" y="111.38253" transform="rotate(-0 131.283951 111.38253)">late for RPE1 and K562</text>
+   </g>
+   <g id="line2d_19">
+    <path d="M 283.945078 45.354331 
+" clip-path="url(#p2ef686c504)" style="fill: none; stroke: #25313d; stroke-width: 1.5; stroke-linecap: square"/>
+    <g clip-path="url(#p2ef686c504)">
+     <use xlink:href="#md2037734e7" x="283.945078" y="45.354331" style="fill: #25313d; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="text16">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="290.748228" y="42.091004" transform="rotate(-0 290.748228 42.091004)">HepG2, Jurkat</text>
+   </g>
+   <g id="text17">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #56606a" x="290.748228" y="52.83706" transform="rotate(-0 290.748228 52.83706)">Nadig et al.: data on GEO, 5 May 2024</text>
+   </g>
+   <g id="line2d_20">
+    <path d="M 282.019307 82.204724 
+" clip-path="url(#p2ef686c504)" style="fill: none; stroke: #e69f00; stroke-width: 1.5; stroke-linecap: square"/>
+    <g clip-path="url(#p2ef686c504)">
+     <use xlink:href="#m3c7abafb1b" x="282.019307" y="82.204724" style="fill: #e69f00; stroke: #ffffff; stroke-width: 0.6"/>
+    </g>
+   </g>
+   <g id="text18">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="288.822457" y="78.638898" transform="rotate(-0 288.822457 78.638898)">pre-screen release, 24 Apr 2024</text>
+   </g>
+   <g id="text19">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #56606a" x="288.822457" y="89.642609" transform="rotate(-0 288.822457 89.642609)">pairs already here are early</text>
+   </g>
+   <g id="text20">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #875800" x="282.019307" y="130.572081" transform="rotate(-0 282.019307 130.572081)">late for HepG2 and Jurkat</text>
+   </g>
+   <g id="line2d_21">
+    <path d="M 414.197233 82.204724 
+" clip-path="url(#p2ef686c504)" style="fill: none; stroke: #25313d; stroke-width: 1.5; stroke-linecap: square"/>
+    <defs>
+     <path id="m27f99e5e6f" d="M 0 2.3 
+C 0.609967 2.3 1.195034 2.057657 1.626346 1.626346 
+C 2.057657 1.195034 2.3 0.609967 2.3 0 
+C 2.3 -0.609967 2.057657 -1.195034 1.626346 -1.626346 
+C 1.195034 -2.057657 0.609967 -2.3 0 -2.3 
+C -0.609967 -2.3 -1.195034 -2.057657 -1.626346 -1.626346 
+C -2.057657 -1.195034 -2.3 -0.609967 -2.3 0 
+C -2.3 0.609967 -2.057657 1.195034 -1.626346 1.626346 
+C -1.195034 2.057657 -0.609967 2.3 0 2.3 
+z
+" style="stroke: #ffffff; stroke-width: 0.6"/>
+    </defs>
+    <g clip-path="url(#p2ef686c504)">
+     <use xlink:href="#m27f99e5e6f" x="414.197233" y="82.204724" style="fill: #25313d; stroke: #ffffff; stroke-width: 0.6"/>
+    </g>
+   </g>
+   <g id="line2d_22">
+    <path d="M 427.852701 82.204724 
+" clip-path="url(#p2ef686c504)" style="fill: none; stroke: #25313d; stroke-width: 1.5; stroke-linecap: square"/>
+    <g clip-path="url(#p2ef686c504)">
+     <use xlink:href="#m27f99e5e6f" x="427.852701" y="82.204724" style="fill: #25313d; stroke: #ffffff; stroke-width: 0.6"/>
+    </g>
+   </g>
+   <g id="text23">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #1b1f23" transform="translate(438.057425 65.336403)">base graph of RQ2</text>
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #1b1f23" transform="translate(438.057425 73.185153)">19 May 2026</text>
+   </g>
+   <g id="text24">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #1b1f23" transform="translate(438.057425 94.771874)">registered graph</text>
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #1b1f23" transform="translate(438.057425 102.665468)">5 Aug 2026</text>
+   </g>
+   <g id="letter_b">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="11.338583" y="201.907077" transform="rotate(-0 11.338583 201.907077)">b</text>
+   </g>
+   <g id="text25">
+    <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="25.511811" y="201.42802" transform="rotate(-0 25.511811 201.42802)">Four confirmatory CRISPRi screens, whose outcomes were opened only after registration</text>
+   </g>
+   <g id="text26">
+    <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #56606a" x="15.590551" y="226.204724" transform="rotate(-0 15.590551 226.204724)">Cell line</text>
+   </g>
+   <g id="text27">
+    <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #56606a" x="100.629921" y="226.204724" transform="rotate(-0 100.629921 226.204724)">Study</text>
+   </g>
+   <g id="text28">
+    <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #56606a" x="211.181102" y="226.204724" transform="rotate(-0 211.181102 226.204724)">Knockdowns</text>
+   </g>
+   <g id="text29">
+    <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #56606a" x="250.866142" y="226.204724" transform="rotate(-0 250.866142 226.204724)">Scored</text>
+   </g>
+   <g id="text30">
+    <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #56606a" x="313.228346" y="226.204724" transform="rotate(-0 313.228346 226.204724)">Measured genes</text>
+   </g>
+   <g id="text31">
+    <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #56606a" x="364.251969" y="226.204724" transform="rotate(-0 364.251969 226.204724)">Median cells</text>
+   </g>
+   <g id="text32">
+    <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #56606a" x="372.755906" y="226.204724" transform="rotate(-0 372.755906 226.204724)">Pre-screen GO release</text>
+   </g>
+   <g id="text33">
+    <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #56606a" x="503.149606" y="226.204724" transform="rotate(-0 503.149606 226.204724)">GO coverage</text>
+   </g>
+   <g id="text34">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="15.590551" y="245.055118" transform="rotate(-0 15.590551 245.055118)">RPE1</text>
+   </g>
+   <g id="text35">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="100.629921" y="245.055118" transform="rotate(-0 100.629921 245.055118)">Replogle 2022</text>
+   </g>
+   <g id="text36">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1b1f23" x="211.181102" y="245.055118" transform="rotate(-0 211.181102 245.055118)">1,462</text>
+   </g>
+   <g id="text37">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1b1f23" x="250.866142" y="245.055118" transform="rotate(-0 250.866142 245.055118)">1,462</text>
+   </g>
+   <g id="text38">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1b1f23" x="313.228346" y="245.055118" transform="rotate(-0 313.228346 245.055118)">8,747</text>
+   </g>
+   <g id="text39">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1b1f23" x="364.251969" y="245.055118" transform="rotate(-0 364.251969 245.055118)">71</text>
+   </g>
+   <g id="text40">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="372.755906" y="245.055118" transform="rotate(-0 372.755906 245.055118)">15 Dec 2021</text>
+   </g>
+   <g id="text41">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1b1f23" x="503.149606" y="245.055118" transform="rotate(-0 503.149606 245.055118)">99.4%</text>
+   </g>
+   <g id="text42">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="15.590551" y="259.228346" transform="rotate(-0 15.590551 259.228346)">K562 genome-wide</text>
+   </g>
+   <g id="text43">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="100.629921" y="259.228346" transform="rotate(-0 100.629921 259.228346)">Replogle 2022</text>
+   </g>
+   <g id="text44">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1b1f23" x="211.181102" y="259.228346" transform="rotate(-0 211.181102 259.228346)">1,911</text>
+   </g>
+   <g id="text45">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1b1f23" x="250.866142" y="259.228346" transform="rotate(-0 250.866142 259.228346)">740</text>
+   </g>
+   <g id="text46">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1b1f23" x="313.228346" y="259.228346" transform="rotate(-0 313.228346 259.228346)">8,175</text>
+   </g>
+   <g id="text47">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1b1f23" x="364.251969" y="259.228346" transform="rotate(-0 364.251969 259.228346)">159</text>
+   </g>
+   <g id="text48">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="372.755906" y="259.228346" transform="rotate(-0 372.755906 259.228346)">15 Dec 2021</text>
+   </g>
+   <g id="text49">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1b1f23" x="503.149606" y="259.228346" transform="rotate(-0 503.149606 259.228346)">99.4%</text>
+   </g>
+   <g id="text50">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="15.590551" y="273.401575" transform="rotate(-0 15.590551 273.401575)">HepG2</text>
+   </g>
+   <g id="text51">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="100.629921" y="273.401575" transform="rotate(-0 100.629921 273.401575)">Nadig 2025</text>
+   </g>
+   <g id="text52">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1b1f23" x="211.181102" y="273.401575" transform="rotate(-0 211.181102 273.401575)">1,140</text>
+   </g>
+   <g id="text53">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1b1f23" x="250.866142" y="273.401575" transform="rotate(-0 250.866142 273.401575)">1,140</text>
+   </g>
+   <g id="text54">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1b1f23" x="313.228346" y="273.401575" transform="rotate(-0 313.228346 273.401575)">9,624</text>
+   </g>
+   <g id="text55">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1b1f23" x="364.251969" y="273.401575" transform="rotate(-0 364.251969 273.401575)">58</text>
+   </g>
+   <g id="text56">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="372.755906" y="273.401575" transform="rotate(-0 372.755906 273.401575)">24 Apr 2024</text>
+   </g>
+   <g id="text57">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1b1f23" x="503.149606" y="273.401575" transform="rotate(-0 503.149606 273.401575)">99.7%</text>
+   </g>
+   <g id="text58">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="15.590551" y="287.574803" transform="rotate(-0 15.590551 287.574803)">Jurkat</text>
+   </g>
+   <g id="text59">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="100.629921" y="287.574803" transform="rotate(-0 100.629921 287.574803)">Nadig 2025</text>
+   </g>
+   <g id="text60">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1b1f23" x="211.181102" y="287.574803" transform="rotate(-0 211.181102 287.574803)">1,275</text>
+   </g>
+   <g id="text61">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1b1f23" x="250.866142" y="287.574803" transform="rotate(-0 250.866142 287.574803)">1,275</text>
+   </g>
+   <g id="text62">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1b1f23" x="313.228346" y="287.574803" transform="rotate(-0 313.228346 287.574803)">8,882</text>
+   </g>
+   <g id="text63">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1b1f23" x="364.251969" y="287.574803" transform="rotate(-0 364.251969 287.574803)">88</text>
+   </g>
+   <g id="text64">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="372.755906" y="287.574803" transform="rotate(-0 372.755906 287.574803)">24 Apr 2024</text>
+   </g>
+   <g id="text65">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1b1f23" x="503.149606" y="287.574803" transform="rotate(-0 503.149606 287.574803)">99.5%</text>
+   </g>
+   <g id="letter_c">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="11.338583" y="325.704143" transform="rotate(-0 11.338583 325.704143)">c</text>
+   </g>
+   <g id="text66">
+    <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="25.511811" y="326.097585" transform="rotate(-0 25.511811 326.097585)">What the registered restrictions remove, and how closely their controls match them</text>
+   </g>
+   <g id="text67">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="11.338583" y="349.566813" transform="rotate(-0 11.338583 349.566813)">Late pairs removed (RQ2)</text>
+   </g>
+   <g id="text68">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="11.338583" y="367.126969" transform="rotate(-0 11.338583 367.126969)">RPE1</text>
+   </g>
+   <g id="text69">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #56606a" x="157.983591" y="366.063219" transform="rotate(-0 157.983591 366.063219)">7,552  ·  92% of genes</text>
+   </g>
+   <g id="text70">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="11.338583" y="381.818376" transform="rotate(-0 11.338583 381.818376)">K562</text>
+   </g>
+   <g id="text71">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #56606a" x="166.96063" y="380.803376" transform="rotate(-0 166.96063 380.803376)">8,577  ·  92% of genes</text>
+   </g>
+   <g id="text72">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="11.338583" y="395.849158" transform="rotate(-0 11.338583 395.849158)">HepG2</text>
+   </g>
+   <g id="text73">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #56606a" x="127.645578" y="395.543533" transform="rotate(-0 127.645578 395.543533)">4,088  ·  85% of genes</text>
+   </g>
+   <g id="text74">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="11.338583" y="411.286816" transform="rotate(-0 11.338583 411.286816)">Jurkat</text>
+   </g>
+   <g id="text75">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #56606a" x="127.111335" y="410.283691" transform="rotate(-0 127.111335 410.283691)">4,027  ·  84% of genes</text>
+   </g>
+   <g id="text76">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #875800" x="11.338583" y="428.681985" transform="rotate(-0 11.338583 428.681985)">its control matches it within 4.3% in neighbour pairs (gate G10)</text>
+   </g>
+   <g id="text77">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="270.708661" y="349.566813" transform="rotate(-0 270.708661 349.566813)">Phenotype and interaction pairs removed (RQ3)</text>
+   </g>
+   <g id="text78">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="270.708661" y="367.126969" transform="rotate(-0 270.708661 367.126969)">RPE1</text>
+   </g>
+   <g id="text79">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #56606a" x="366.565525" y="366.063219" transform="rotate(-0 366.565525 366.063219)">1,753  ·  42% of genes</text>
+   </g>
+   <g id="text80">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="270.708661" y="381.818376" transform="rotate(-0 270.708661 381.818376)">K562</text>
+   </g>
+   <g id="text81">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #56606a" x="368.851385" y="380.803376" transform="rotate(-0 368.851385 380.803376)">2,014  ·  37% of genes</text>
+   </g>
+   <g id="text82">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="270.708661" y="395.849158" transform="rotate(-0 270.708661 395.849158)">HepG2</text>
+   </g>
+   <g id="text83">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #56606a" x="362.344127" y="395.543533" transform="rotate(-0 362.344127 395.543533)">1,271  ·  39% of genes</text>
+   </g>
+   <g id="text84">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="270.708661" y="411.286816" transform="rotate(-0 270.708661 411.286816)">Jurkat</text>
+   </g>
+   <g id="text85">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #56606a" x="363.938099" y="410.283691" transform="rotate(-0 363.938099 410.283691)">1,453  ·  39% of genes</text>
+   </g>
+   <g id="text86">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #006b4e" x="270.708661" y="428.681985" transform="rotate(-0 270.708661 428.681985)">its control matches it within 1.1% in neighbour pairs (gate G10)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p2ef686c504">
+   <rect x="0" y="0" width="518.740157" height="442.204724"/>
+  </clipPath>
+ </defs>
+</svg>

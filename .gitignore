@@ -22,3 +22,6 @@ dist/
 
 # PDFs of papers (copyright): read locally, never committed
 paper/literature/pdfs/
+
+# working pictures of the figures (layout and colour-vision checks), not deliverables
+paper/figures/out/check/
