@@ -435,12 +435,15 @@ def panel_d(cv, prim, x0, w, y0) -> float:
 
 def layout(cv, prim, fp) -> float:
     y = panel_a(cv, prim, 3.0) + 5.0
-    w3 = (R - L - 2 * GAP) / 3
-    xs = [L + i * (w3 + GAP) for i in range(3)]
+    # c carries the reading of RQ1 -- the observed retained share against the reference r0 -- so it
+    # takes the room, at the cost of a tenth of the width of each of its neighbours
+    span = R - L - 2 * GAP
+    ws = [span * f for f in (0.30, 0.40, 0.30)]
+    xs = [L, L + ws[0] + GAP, L + ws[0] + ws[1] + 2 * GAP]
     return max(
-        panel_b(cv, prim, xs[0], w3, y),
-        panel_c(cv, prim, fp, xs[1], w3, y),
-        panel_d(cv, prim, xs[2], w3, y),
+        panel_b(cv, prim, xs[0], ws[0], y),
+        panel_c(cv, prim, fp, xs[1], ws[1], y),
+        panel_d(cv, prim, xs[2], ws[2], y),
     )
 
 

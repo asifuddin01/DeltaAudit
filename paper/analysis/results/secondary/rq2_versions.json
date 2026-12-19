@@ -1,0 +1,250 @@
+{
+ "U_dated_2021": {
+  "ci95": [
+   -0.041577,
+   -0.026245
+  ],
+  "estimate": -0.033383,
+  "per_screen": {
+   "hepg2": -0.040066,
+   "jurkat": -0.0267
+  },
+  "screens": [
+   "hepg2",
+   "jurkat"
+  ]
+ },
+ "U_own_papers_removed": {
+  "ci95": [
+   -0.034881,
+   -0.022789
+  ],
+  "estimate": -0.028529,
+  "per_screen": {
+   "hepg2": -0.038991,
+   "jurkat": -0.013723,
+   "k562_gw": -0.025687,
+   "rpe1": -0.035714
+  },
+  "screens": [
+   "rpe1",
+   "k562_gw",
+   "hepg2",
+   "jurkat"
+  ]
+ },
+ "U_registered": {
+  "ci95": [
+   -0.034881,
+   -0.022789
+  ],
+  "estimate": -0.028529,
+  "per_screen": {
+   "hepg2": -0.038991,
+   "jurkat": -0.013723,
+   "k562_gw": -0.025687,
+   "rpe1": -0.035714
+  }
+ },
+ "cut": false,
+ "dated_2021": {
+  "calibrated": {
+   "ci95_widened": [
+    -0.038852,
+    -0.015368
+   ],
+   "estimate": -0.02711,
+   "margin": 0.015469,
+   "primary_placebo_mean": -0.011853,
+   "primary_placebo_sd": 0.003907,
+   "share_of_margin": -1.75252
+  },
+  "ci95": [
+   -0.047847,
+   -0.030857
+  ],
+  "estimate": -0.038963,
+  "per_screen": {
+   "hepg2": -0.05042,
+   "jurkat": -0.027506
+  },
+  "registered_dating_same_screens": {
+   "calibrated": {
+    "ci95_widened": [
+     -0.020081,
+     0.004346
+    ],
+    "estimate": -0.007867,
+    "margin": 0.015469,
+    "primary_placebo_mean": -0.011853,
+    "primary_placebo_sd": 0.003907,
+    "share_of_margin": -0.508573
+   },
+   "ci95": [
+    -0.029281,
+    -0.011098
+   ],
+   "estimate": -0.01972,
+   "per_screen": {
+    "hepg2": -0.035681,
+    "jurkat": -0.00376
+   },
+   "screens": [
+    "hepg2",
+    "jurkat"
+   ]
+  },
+  "screens": [
+   "hepg2",
+   "jurkat"
+  ]
+ },
+ "matched_removal": {
+  "calibrated": {
+   "ci95_widened": [
+    0.000574,
+    0.01577
+   ],
+   "estimate": 0.008172,
+   "margin": 0.012823,
+   "primary_placebo_mean": -0.005614,
+   "primary_placebo_sd": 0.001868,
+   "share_of_margin": 0.637295
+  },
+  "ci95": [
+   -0.00389,
+   0.009353
+  ],
+  "estimate": 0.002558,
+  "per_screen": {
+   "hepg2": -0.002102,
+   "jurkat": 0.010738,
+   "k562_gw": 0.003396,
+   "rpe1": -0.001801
+  },
+  "screens": [
+   "rpe1",
+   "k562_gw",
+   "hepg2",
+   "jurkat"
+  ]
+ },
+ "own_papers": {
+  "nadig": [
+   "PMID:39005298",
+   "PMID:40259084"
+  ],
+  "replogle": [
+   "PMID:35688146"
+  ]
+ },
+ "own_papers_removed": {
+  "calibrated": {
+   "ci95_widened": [
+    -0.026299,
+    -0.01024
+   ],
+   "estimate": -0.01827,
+   "margin": 0.012823,
+   "primary_placebo_mean": -0.005614,
+   "primary_placebo_sd": 0.001868,
+   "share_of_margin": -1.424743
+  },
+  "ci95": [
+   -0.031099,
+   -0.017
+  ],
+  "estimate": -0.023884,
+  "per_screen": {
+   "hepg2": -0.036171,
+   "jurkat": -0.002991,
+   "k562_gw": -0.028015,
+   "rpe1": -0.028359
+  },
+  "screens": [
+   "rpe1",
+   "k562_gw",
+   "hepg2",
+   "jurkat"
+  ]
+ },
+ "per_screen": {
+  "hepg2": {
+   "early_pairs_2021": 16020,
+   "early_pairs_registered": 17804,
+   "own_papers_early_pairs_removed": 0,
+   "own_papers_pairs_removed": 0,
+   "second_dating_genes_losing_a_term": 50,
+   "second_dating_pairs_removed": 78
+  },
+  "jurkat": {
+   "early_pairs_2021": 17352,
+   "early_pairs_registered": 19469,
+   "own_papers_early_pairs_removed": 0,
+   "own_papers_pairs_removed": 0,
+   "second_dating_genes_losing_a_term": 52,
+   "second_dating_pairs_removed": 84
+  },
+  "k562_gw": {
+   "own_papers_early_pairs_removed": 0,
+   "own_papers_pairs_removed": 0,
+   "second_dating_genes_losing_a_term": 288,
+   "second_dating_pairs_removed": 497
+  },
+  "rpe1": {
+   "own_papers_early_pairs_removed": 0,
+   "own_papers_pairs_removed": 0,
+   "second_dating_genes_losing_a_term": 293,
+   "second_dating_pairs_removed": 570
+  }
+ },
+ "second_dating": {
+  "calibrated": {
+   "ci95_widened": [
+    0.000226,
+    0.008624
+   ],
+   "estimate": 0.004425,
+   "margin": 0.012823,
+   "primary_placebo_mean": -0.005614,
+   "primary_placebo_sd": 0.001868,
+   "share_of_margin": 0.345049
+  },
+  "ci95": [
+   -0.002538,
+   0.000155
+  ],
+  "estimate": -0.00119,
+  "per_screen": {
+   "hepg2": -0.00048,
+   "jurkat": 0.000145,
+   "k562_gw": -0.003027,
+   "rpe1": -0.001397
+  },
+  "screens": [
+   "rpe1",
+   "k562_gw",
+   "hepg2",
+   "jurkat"
+  ]
+ },
+ "seconds": 5605,
+ "settings": {
+  "boot": 10000,
+  "draws": 10,
+  "null": 10,
+  "p_null": 3,
+  "pc8_reps": 5,
+  "placebo_graphs": 10,
+  "pred_draws": 5,
+  "pred_rq1_repeats": 2,
+  "repeats": 5,
+  "repeats_rq1": 20,
+  "theta1_repeats": 5,
+  "thin_repeats": 2
+ },
+ "thresholds": {
+  "nadig": 38706110,
+  "replogle": 34920475
+ }
+}

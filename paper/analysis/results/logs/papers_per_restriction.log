@@ -1,0 +1,9 @@
+RQ2 rpe1 7552 pairs, 1486 papers, largest 1.4% five largest 4.3% without a paper 3413
+RQ2 k562_gw 8577 pairs, 1734 papers, largest 1.2% five largest 3.3% without a paper 4148
+RQ2 hepg2 4088 pairs, 634 papers, largest 2.3% five largest 7.2% without a paper 2041
+RQ2 jurkat 4027 pairs, 688 papers, largest 2.0% five largest 5.8% without a paper 2177
+RQ3 rpe1 1753 pairs, 979 papers, largest 1.6% five largest 5.2% without a paper 0
+RQ3 k562_gw 2014 pairs, 1134 papers, largest 1.9% five largest 4.7% without a paper 0
+RQ3 hepg2 1271 pairs, 696 papers, largest 2.8% five largest 7.6% without a paper 0
+RQ3 jurkat 1453 pairs, 818 papers, largest 1.9% five largest 5.4% without a paper 0
+wrote paper/analysis/results/secondary/papers_per_restriction.json 23 s

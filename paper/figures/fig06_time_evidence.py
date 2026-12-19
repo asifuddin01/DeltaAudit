@@ -157,6 +157,16 @@ def pc8_panel(cv, letter, q, x0, y0, prim, pc8) -> float:
     ax.spines["left"].set_visible(False)
     ax.set_xlabel("share of the screen's margin")
     ax.text(-1, -0.62, "margin", fontsize=7, color=INK, ha="center", va="bottom")
+    # the axis runs -30, -10, -3, -1, 0, 1, so name the side rather than leave it to the caption
+    ax.text(
+        -34,
+        -0.62,
+        "beyond the margin",
+        fontsize=7,
+        color=INK2,
+        ha="center",
+        va="bottom",
+    )
     return top + pitch * len(rows) + 10.0
 
 

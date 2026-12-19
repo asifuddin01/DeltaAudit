@@ -280,7 +280,7 @@ L 307.275591 388.346457
     <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="21.543307" y="272.458322" transform="rotate(-0 21.543307 272.458322)">P1: kernel ridge</text>
    </g>
    <g id="text22">
-    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="21.543307" y="284.930763" transform="rotate(-0 21.543307 284.930763)">P2: ridge on a graph embedding</text>
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="21.543307" y="284.930763" transform="rotate(-0 21.543307 284.930763)">P2: graph-embedding ridge</text>
    </g>
    <g id="text23">
     <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="14.173228" y="297.440079" transform="rotate(-0 14.173228 297.440079)">Screens and weights</text>
@@ -292,7 +292,7 @@ L 307.275591 388.346457
     <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="21.543307" y="323.179961" transform="rotate(-0 21.543307 323.179961)">corrected for attenuation</text>
    </g>
    <g id="text26">
-    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="21.543307" y="335.096152" transform="rotate(-0 21.543307 335.096152)">without K562, the least reliable</text>
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1b1f23" x="21.543307" y="334.857402" transform="rotate(-0 21.543307 334.857402)">without K562, the least reliable (pseudobulk)</text>
    </g>
    <g id="text27">
     <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #56606a" x="35.716535" y="386.189203" transform="rotate(-0 35.716535 386.189203)">registered analysis, 95% interval</text>

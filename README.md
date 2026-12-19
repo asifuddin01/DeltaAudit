@@ -109,7 +109,7 @@ References:
 
 ## Cite
 
-Uddin, Md Asif. *DeltaAudit: What the metric hides: predicting unseen gene knockdowns.* Zenodo. [doi for all versions](https://doi.org/10.5281/zenodo.24752503); the page lists a doi for each version.
+Uddin, Md. Asif. *DeltaAudit: What the metric hides: predicting unseen gene knockdowns.* Zenodo. [doi for all versions](https://doi.org/10.5281/zenodo.24752503); the page lists a doi for each version.
 
 ## Licence
 

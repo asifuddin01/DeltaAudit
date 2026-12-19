@@ -1,4 +1,4 @@
-"""Figure 3. The registered workflow: what was fixed on the discovery screen before step 1, the blinded
+"""Figure 3. The registered workflow: what was fixed on the design screen before step 1, the blinded
 gates between the two registration steps and what each decided, and the order in which the outcomes
 were opened.
 
@@ -139,7 +139,7 @@ def draw_all(cv, st, dsc, gr, reg, ms, sec) -> float:
         "Blinded pilot",
         [
             (
-                f"discovery screen (K562 essential), {facts.thousands(dsc['genes'])} genes: standard errors only, which set the margin (δ = {st['delta']:g})",
+                f"design screen (K562 essential), {facts.thousands(dsc['genes'])} genes: standard errors only, which set the margin (δ = {st['delta']:g})",
                 None,
             )
         ],
@@ -154,7 +154,7 @@ def draw_all(cv, st, dsc, gr, reg, ms, sec) -> float:
         "Tests of the tests",
         [
             (
-                f"{dsc['controls'][0]} to {dsc['controls'][-1]}: planted effects and placebos on the discovery screen",
+                f"{dsc['controls'][0]} to {dsc['controls'][-1]}: planted effects and placebos on the design screen",
                 None,
             )
         ],

@@ -1,4 +1,12 @@
-"""Resolve every reference key against Crossref (DOI) or arXiv; write references.json and ../references.bib."""
+"""Resolve every reference key against Crossref (DOI) or arXiv; write references.json and ../references.bib.
+
+Three things the resolved record does not give correctly, handled below: works with no DOI
+(MANUAL), fields a publisher deposited wrongly (CORRECTIONS, YEAR_FROM_PRINT_ISSUE), and the
+U+2010 hyphens some publishers put in titles and surnames (fix). The manuscript's own
+bibliography is built by paper/build.py from references.json; ../references.bib is a copy for
+reading. Re-running the script keeps entries it has already resolved, so every correction is
+applied to each entry on the way out and not only when it is first fetched.
+"""
 
 import json
 import re
@@ -62,6 +70,94 @@ REFS = {
  "maccoun2015": "10.1038/526187a", "kramer2010": "10.1021/ci100264e", "roberts2017": "10.1111/ecog.02881", "sheridan2013": "10.1021/ci400084k",
  "friede2006": "10.1002/bimj.200510238", "bouchard2013": "10.1016/j.ijar.2013.01.006", "aickin1996": "10.2105/ajph.86.5.726", "goeman2010": "10.1002/sim.4002", "kapoor2024reforms": "10.1126/sciadv.adk3452", }
 # fmt: on
+
+# Works with no DOI, or none that Crossref or arXiv holds. Written out as they stand.
+MANUAL = {
+    # Cited beside aickin1996 for the Holm adjustment the plan reports. Scandinavian Journal of
+    # Statistics has no DOI for it and Crossref holds no record (10.2307/4615733 returns 404),
+    # so the entry carries no DOI. JSTOR 4615733.
+    "holm1979": {
+        "id": "",
+        "status": "manual",
+        "type": "journal-article",
+        "title": "A simple sequentially rejective multiple test procedure",
+        "year": "1979",
+        "authors": ["Sture Holm"],
+        "families": ["Holm"],
+        "venue": "Scandinavian Journal of Statistics",
+        "volume": "6",
+        "pages": "65-70",
+    },
+    # The release of this predictor that the manuscript refers to when it says that our own
+    # earlier release used a GO release later than both screens. Verified 19 December 2026 at
+    # https://doi.org/10.5281/zenodo.24759526: v1.1.0, 2 December 2026, resource type Software.
+    "deltaaudit2026": {
+        "id": "10.5281/zenodo.24759526",
+        "status": "Zenodo",
+        "type": "software",
+        "title": "DeltaAudit: What the metric hides: predicting unseen gene knockdowns",
+        "year": "2026",
+        "authors": ["Md. Asif Uddin"],
+        "families": ["Uddin"],
+        "venue": "Zenodo",
+        "volume": "",
+        "pages": "",
+        "note": "Software, version v1.1.0",
+    },
+}
+
+# Fields that the resolved record gets wrong, with the evidence for each. Applied to every
+# entry, cached ones included, so a correction is not lost when the script runs again.
+#
+# Year: Crossref's "issued" is the earliest date it holds, which for an article published
+# online first is the year before the volume it is bound into. Volume and pages come from the
+# printed issue, so the year has to come from there too or the three disagree in the reference
+# list. Checked on 19 December 2026 against the record of every reference: seven entries move,
+# and five of them then agree with the year in their own key. The script now prefers
+# published-print over issued, so these are the entries resolved before that change.
+YEAR_FROM_PRINT_ISSUE = {
+    "gaudet2017": "2017",
+    "giurgiu2019corum": "2019",
+    "natmeth2026bench": "2026",
+    "roohani2023gears": "2024",
+    "szklarczyk2023string": "2023",
+    "tsitsiridis2023corum": "2023",
+    "vinas2025systema": "2026",
+}
+CORRECTIONS = {
+    # Crossref holds no page range for this article and deposits the DOI suffix in its place.
+    # Europe PMC gives the article number as 41 (pageInfo), and the journal writes its own
+    # name with a capital S.
+    "kahanda2015": {"pages": "41", "venue": "GigaScience"},
+    # the publisher deposits the journal's name in capitals; every other venue in the list is in
+    # title case, so it is set the same way here (the co-author's review, 20 December)
+    "go2023": {"venue": "Genetics"},
+    # Published since the draft was written, under a different title: Proceedings of the 17th
+    # ACM International Conference on Bioinformatics, Computational Biology and Health
+    # Informatics (BCB '26), 1-6, doi 10.1145/3807503.3820871. The manuscript quotes a sentence
+    # from the reproducibility section of the preprint, which the six-page proceedings version
+    # does not carry, so the preprint stays the cited version and the published one is noted.
+    "stableshift2026": {
+        "note": "Preprint; published as Proc. ACM-BCB '26, 1-6, doi:10.1145/3807503.3820871"
+    },
+}
+
+
+def fix(key, r):
+    """Apply the corrections above, and normalise the hyphens that publishers deposit."""
+    r = dict(r)
+    if key in YEAR_FROM_PRINT_ISSUE:
+        r["year"] = YEAR_FROM_PRINT_ISSUE[key]
+    r |= CORRECTIONS.get(key, {})
+    # U+2010 HYPHEN, deposited by some publishers in titles and in hyphenated surnames, is not
+    # the ASCII hyphen the rest of the file uses and BibTeX does not treat it as one.
+    r["title"] = r["title"].replace("\u2010", "-")
+    r["authors"] = [a.replace("\u2010", "-") for a in r["authors"]]
+    if r.get("families"):  # arXiv entries carry none; don't add an empty one
+        r["families"] = [a.replace("\u2010", "-") for a in r["families"]]
+    return r
+
+
 UA = {"User-Agent": "literature-review-script/1.0"}
 
 
@@ -126,7 +222,10 @@ for key, rid in REFS.items():
             "title": re.sub(
                 r"\s+", " ", re.sub(r"<[^>]+>", "", (m.get("title") or [""])[0])
             ),
-            "year": str(m["issued"]["date-parts"][0][0]),
+            # the printed issue's year where there is one: it is the year the volume and
+            # pages below belong to. "issued" is the earliest date Crossref holds, which for
+            # an online-first article is usually the year before.
+            "year": str((m.get("published-print") or m["issued"])["date-parts"][0][0]),
             "authors": [
                 f"{a.get('given','')} {a.get('family', a.get('name',''))}".strip()
                 for a in m.get("author", [])
@@ -145,6 +244,7 @@ for key, rid in REFS.items():
             "volume": m.get("volume", ""),
             "pages": m.get("page", m.get("article-number", "")),
         }
+    r = fix(key, r)
     out[key] = r
     if key not in old:
         print(
@@ -176,6 +276,19 @@ for key, rid in REFS.items():
     bib.append(
         f"@{kind}{{{key},\n  title = {{{{{r['title']}}}}},\n  author = {{{' and '.join(r['authors'])}}},\n  year = {{{r['year']}}},\n  {ven} = {{{r['venue']}}},\n  volume = {{{r['volume']}}}, pages = {{{r['pages']}}},\n{doi}}}\n"
     )
+# the works with no record to resolve, written as they stand
+for key, r in MANUAL.items():
+    out[key] = fix(key, r)
+    article = r["type"] == "journal-article"
+    bib.append(
+        f"@{'article' if article else 'misc'}{{{key},\n"
+        f"  title = {{{{{r['title']}}}}},\n  author = {{{' and '.join(r['authors'])}}},\n"
+        f"  year = {{{r['year']}}},\n  {'journal' if article else 'howpublished'} = {{{r['venue']}}},\n"
+        f"  volume = {{{r['volume']}}}, pages = {{{r['pages']}}},\n"
+        + (f"  doi = {{{r['id']}}},\n" if r["id"] else "")
+        + "}\n"
+    )
+
 (HERE / "references.json").write_text(
     json.dumps(out, indent=1, ensure_ascii=False) + "\n"
 )

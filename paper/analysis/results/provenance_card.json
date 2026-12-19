@@ -1,0 +1,946 @@
+{
+ "code": {
+  "hash_list_step2_sha256": "829658f810ef91d8ddfa724f3cc8779fdaa54e97ebd46341775dff97ad0ef505",
+  "primary_json_sha256": "305355ef9a8c9e2df5c3793e6d8f9b7487e6842438d69f4bc8152912ea24af74",
+  "primary_run": "primary | 2026-12-09 10:32:50 +0600 | git f174857 | confirmatory.py primary"
+ },
+ "corum": {
+  "complexes": 4953,
+  "file": "data/raw/corum/corum_human_5.3/corum_humanComplexes_5.3.txt",
+  "sha256": "5e40556eb59bb767f3396ba8c080f64c777903ffca9102345fdc35662a2e0282"
+ },
+ "gene_table": "provenance_card_genes.tsv",
+ "item": "provenance card (methodology, section 3.12; Supplementary Data 1)",
+ "nulls": {
+  "definition": "each gene takes the terms of another gene from the same quintile of annotation count",
+  "draws_per_screen": 10,
+  "seed": 20261203,
+  "streams": "numpy default_rng([seed, 40 + i]) for the i-th screen"
+ },
+ "pooled": {
+  "B": {
+   "ci95": [
+    0.214931,
+    0.295303
+   ],
+   "estimate": 0.256462,
+   "margin": 0.012823,
+   "p_two_sided": 0.0001,
+   "simultaneous": [
+    0.204994,
+    0.304653
+   ]
+  },
+  "RQ1": {
+   "ci95": [
+    0.004846,
+    0.050678
+   ],
+   "claim": "undecided",
+   "decision": "undecided",
+   "estimate": 0.028025,
+   "in_family": true,
+   "simultaneous": [
+    -0.001432,
+    0.056268
+   ]
+  },
+  "RQ2": {
+   "ci95": [
+    -0.026332,
+    -0.01029
+   ],
+   "claim": "estimate only: the gates left it out of the family",
+   "decision": "undecided",
+   "estimate": -0.018311,
+   "in_family": false,
+   "simultaneous": [
+    -0.028554,
+    -0.008068
+   ]
+  },
+  "RQ3": {
+   "ci95": [
+    -0.003317,
+    0.002109
+   ],
+   "claim": "H3: the restriction changes the benefit by less than the margin",
+   "decision": "inside",
+   "estimate": -0.000604,
+   "in_family": true,
+   "simultaneous": [
+    -0.004098,
+    0.00289
+   ]
+  },
+  "RQ4": {
+   "ci95": [
+    -0.051792,
+    0.052692
+   ],
+   "claim": "no detectable dependence",
+   "decision": "undecided",
+   "estimate": -0.000348,
+   "in_family": true,
+   "simultaneous": [
+    -0.067052,
+    0.064934
+   ]
+  }
+ },
+ "produced": "after the results, from the files the analysis wrote; nothing is estimated anew",
+ "screens": {
+  "hepg2": {
+   "attention": {
+    "publication_count": "not computed",
+    "terms_per_gene_quartiles": [
+     11.0,
+     16.0,
+     23.0
+    ]
+   },
+   "closeness": {
+    "corum": {
+     "genes": 1140,
+     "genes_in_a_complex": 760,
+     "largest_unit": 68,
+     "units": 655
+    },
+    "genes_with_a_CORUM_unit_relative_in_screen": 583,
+    "genes_with_a_GO_cluster_relative_in_screen": 940,
+    "go_clusters": 342,
+    "largest_similarity_to_a_training_gene_quartiles": [
+     0.294773,
+     0.434416,
+     0.631579
+    ],
+    "share_above_0.3": 0.729825,
+    "share_above_0.5": 0.373684
+   },
+   "coverage": {
+    "genes_with_a_term": 1138,
+    "share": 0.998246,
+    "share_with_a_term_in_pre_screen_release_G2": 0.9974,
+    "terms_per_gene_quartiles": [
+     11.0,
+     16.0,
+     23.0
+    ]
+   },
+   "evidence": {
+    "codes_removed_by_RQ3": [
+     "HGI",
+     "HMP",
+     "IGI",
+     "IMP"
+    ],
+    "genes_losing_a_term": 445,
+    "pairs": 21934,
+    "pairs_supported_only_by_them": 1271,
+    "rows": 81756,
+    "rows_by_code": {
+     "EXP": 1624,
+     "HDA": 1486,
+     "HEP": 7,
+     "HMP": 26,
+     "HTP": 110,
+     "IBA": 4122,
+     "IC": 307,
+     "IDA": 11148,
+     "IEA": 10032,
+     "IEP": 25,
+     "IGI": 63,
+     "IMP": 2198,
+     "IPI": 27646,
+     "ISA": 28,
+     "ISS": 1159,
+     "NAS": 3914,
+     "RCA": 5,
+     "TAS": 17856
+    },
+    "rows_with_those_codes": 2287
+   },
+   "genes": 1140,
+   "prior": {
+    "base": {
+     "date_generated": [
+      "2026-05-21T08:10",
+      "2026-05-20T11:45",
+      "2026-04-30 09:29",
+      "2026-01-05"
+     ],
+     "file": "data/raw/go_archive/goa_human_2026-05-19/goa_human.gaf.gz",
+     "release": "2026-05-19",
+     "sha256": "db472faff1785878521693af62646546cea6af4a386609dd01c72c0554a46a30"
+    },
+    "pre_screen": {
+     "date_generated": [
+      "2024-04-25T15:19",
+      "2024-04-25T01:44",
+      "2024-04-16 15:07",
+      "2024-02-13"
+     ],
+     "file": "data/raw/go_archive/goa_human_2024-04-24/goa_human.gaf.gz",
+     "last_release_before_public_date": true,
+     "next_release": "2024-06-10",
+     "release": "2024-04-24",
+     "sha256": "e2907d67519ac79232581bc356c3a9a02e6811bc90e7690b6c7b0d4c03ddb97f"
+    },
+    "registered": {
+     "date_generated": [
+      "2026-07-28 19:42"
+     ],
+     "file": "data/raw/go/go_human_gaf_2026-08-05/HUMAN-uniprot.gaf.gz",
+     "release": "2026-08-05",
+     "sha256": "a0afba19dfb1f8fa996bc1bdcd61fd0c9bd4cf0d2bf2509d09ac86993c0e70a2"
+    },
+    "registered_release_later_than_public_date": true
+   },
+   "public_date": "2024-05-05",
+   "results": {
+    "B": 0.325017,
+    "RQ1": {
+     "ci95": [
+      -0.014926,
+      0.061003
+     ],
+     "estimate": 0.024077,
+     "genes": 1140,
+     "p_two_sided": 0.223278,
+     "simultaneous": [
+      -0.026926,
+      0.071061
+     ]
+    },
+    "RQ2": {
+     "ci95": [
+      -0.040534,
+      -0.007059
+     ],
+     "estimate": -0.023797,
+     "genes": 1140,
+     "genes_losing_a_term": 968,
+     "placebo_mean": -0.011884,
+     "placebo_sd": 0.005724,
+     "uncalibrated": -0.035681
+    },
+    "RQ3": {
+     "ci95": [
+      -0.004922,
+      0.003647
+     ],
+     "estimate": -0.000638,
+     "genes": 1140,
+     "genes_losing_a_term": 445,
+     "placebo_mean": 0.004081,
+     "placebo_sd": 0.001475,
+     "uncalibrated": 0.003444
+    },
+    "RQ4": {
+     "estimate": -0.030307,
+     "spread_p10_p90": 2.209453
+    }
+   },
+   "scored": 1140,
+   "splits": {
+    "cluster_disjoint_largest_fold": [
+     228,
+     276
+    ],
+    "cluster_disjoint_smallest_fold": [
+     211,
+     228
+    ],
+    "random_folds": [
+     [
+      228,
+      228,
+      228,
+      228,
+      228
+     ]
+    ]
+   },
+   "timing": {
+    "genes_with_a_late_pair": 968,
+    "genes_without_an_early_pair": 3,
+    "late_pairs_RQ2": 4088,
+    "own_paper_pairs": 0,
+    "own_papers": [
+     "PMID:39005298",
+     "PMID:40259084"
+    ],
+    "papers_behind_late_pairs": {
+     "largest_other_reference": "GO_REF:0000002",
+     "largest_other_reference_codes": {
+      "IEA": 685
+     },
+     "largest_paper_pairs": 94,
+     "other_references": 31,
+     "pairs": 4088,
+     "pairs_without_a_paper": 2041,
+     "papers": 634,
+     "papers_with_one_pair": 356,
+     "share_of_five_largest": 0.07191780821917808,
+     "share_of_largest": 0.02299412915851272,
+     "share_of_largest_other_reference": 0.16218199608610567
+    },
+    "papers_behind_phenotype_only_pairs": {
+     "largest_paper_pairs": 36,
+     "pairs": 1271,
+     "pairs_without_a_paper": 0,
+     "papers": 696,
+     "papers_with_one_pair": 422,
+     "share_of_five_largest": 0.07631785995279308,
+     "share_of_largest": 0.02832415420928403
+    },
+    "second_dating": {
+     "genes_losing_a_term": 50,
+     "pairs_removed": 78,
+     "pmid_threshold": 38706110
+    }
+   }
+  },
+  "jurkat": {
+   "attention": {
+    "publication_count": "not computed",
+    "terms_per_gene_quartiles": [
+     10.0,
+     15.0,
+     22.0
+    ]
+   },
+   "closeness": {
+    "corum": {
+     "genes": 1275,
+     "genes_in_a_complex": 846,
+     "largest_unit": 68,
+     "units": 749
+    },
+    "genes_with_a_CORUM_unit_relative_in_screen": 643,
+    "genes_with_a_GO_cluster_relative_in_screen": 1062,
+    "go_clusters": 374,
+    "largest_similarity_to_a_training_gene_quartiles": [
+     0.29344,
+     0.433333,
+     0.610717
+    ],
+    "share_above_0.3": 0.728627,
+    "share_above_0.5": 0.368627
+   },
+   "coverage": {
+    "genes_with_a_term": 1270,
+    "share": 0.996078,
+    "share_with_a_term_in_pre_screen_release_G2": 0.9953,
+    "terms_per_gene_quartiles": [
+     10.0,
+     15.0,
+     22.0
+    ]
+   },
+   "evidence": {
+    "codes_removed_by_RQ3": [
+     "HGI",
+     "HMP",
+     "IGI",
+     "IMP"
+    ],
+    "genes_losing_a_term": 492,
+    "pairs": 23554,
+    "pairs_supported_only_by_them": 1453,
+    "rows": 84302,
+    "rows_by_code": {
+     "EXP": 1721,
+     "HDA": 1603,
+     "HEP": 4,
+     "HMP": 21,
+     "HTP": 162,
+     "IBA": 4445,
+     "IC": 347,
+     "IDA": 12151,
+     "IEA": 11007,
+     "IEP": 31,
+     "IGI": 96,
+     "IMP": 2563,
+     "IPI": 28384,
+     "ISA": 26,
+     "ISS": 1397,
+     "NAS": 3622,
+     "ND": 6,
+     "RCA": 4,
+     "TAS": 16712
+    },
+    "rows_with_those_codes": 2680
+   },
+   "genes": 1275,
+   "prior": {
+    "base": {
+     "date_generated": [
+      "2026-05-21T08:10",
+      "2026-05-20T11:45",
+      "2026-04-30 09:29",
+      "2026-01-05"
+     ],
+     "file": "data/raw/go_archive/goa_human_2026-05-19/goa_human.gaf.gz",
+     "release": "2026-05-19",
+     "sha256": "db472faff1785878521693af62646546cea6af4a386609dd01c72c0554a46a30"
+    },
+    "pre_screen": {
+     "date_generated": [
+      "2024-04-25T15:19",
+      "2024-04-25T01:44",
+      "2024-04-16 15:07",
+      "2024-02-13"
+     ],
+     "file": "data/raw/go_archive/goa_human_2024-04-24/goa_human.gaf.gz",
+     "last_release_before_public_date": true,
+     "next_release": "2024-06-10",
+     "release": "2024-04-24",
+     "sha256": "e2907d67519ac79232581bc356c3a9a02e6811bc90e7690b6c7b0d4c03ddb97f"
+    },
+    "registered": {
+     "date_generated": [
+      "2026-07-28 19:42"
+     ],
+     "file": "data/raw/go/go_human_gaf_2026-08-05/HUMAN-uniprot.gaf.gz",
+     "release": "2026-08-05",
+     "sha256": "a0afba19dfb1f8fa996bc1bdcd61fd0c9bd4cf0d2bf2509d09ac86993c0e70a2"
+    },
+    "registered_release_later_than_public_date": true
+   },
+   "public_date": "2024-05-05",
+   "results": {
+    "B": 0.293749,
+    "RQ1": {
+     "ci95": [
+      0.008767,
+      0.068625
+     ],
+     "estimate": 0.036971,
+     "genes": 1275,
+     "p_two_sided": 0.016398,
+     "simultaneous": [
+      0.00159,
+      0.077179
+     ]
+    },
+    "RQ2": {
+     "ci95": [
+      -0.003961,
+      0.020085
+     ],
+     "estimate": 0.008062,
+     "genes": 1275,
+     "genes_losing_a_term": 1067,
+     "placebo_mean": -0.011822,
+     "placebo_sd": 0.003577,
+     "uncalibrated": -0.00376
+    },
+    "RQ3": {
+     "ci95": [
+      -0.000838,
+      0.006275
+     ],
+     "estimate": 0.002719,
+     "genes": 1275,
+     "genes_losing_a_term": 492,
+     "placebo_mean": 0.00163,
+     "placebo_sd": 0.001372,
+     "uncalibrated": 0.004348
+    },
+    "RQ4": {
+     "estimate": -0.02078,
+     "spread_p10_p90": 2.087463
+    }
+   },
+   "scored": 1275,
+   "splits": {
+    "cluster_disjoint_largest_fold": [
+     256,
+     307
+    ],
+    "cluster_disjoint_smallest_fold": [
+     227,
+     254
+    ],
+    "random_folds": [
+     [
+      255,
+      255,
+      255,
+      255,
+      255
+     ]
+    ]
+   },
+   "timing": {
+    "genes_with_a_late_pair": 1067,
+    "genes_without_an_early_pair": 6,
+    "late_pairs_RQ2": 4027,
+    "own_paper_pairs": 0,
+    "own_papers": [
+     "PMID:39005298",
+     "PMID:40259084"
+    ],
+    "papers_behind_late_pairs": {
+     "largest_other_reference": "GO_REF:0000002",
+     "largest_other_reference_codes": {
+      "IEA": 735
+     },
+     "largest_paper_pairs": 79,
+     "other_references": 53,
+     "pairs": 4027,
+     "pairs_without_a_paper": 2177,
+     "papers": 688,
+     "papers_with_one_pair": 391,
+     "share_of_five_largest": 0.05810777253538614,
+     "share_of_largest": 0.01961758132604917,
+     "share_of_largest_other_reference": 0.174819965234666
+    },
+    "papers_behind_phenotype_only_pairs": {
+     "largest_paper_pairs": 27,
+     "pairs": 1453,
+     "pairs_without_a_paper": 0,
+     "papers": 818,
+     "papers_with_one_pair": 502,
+     "share_of_five_largest": 0.053682037164487266,
+     "share_of_largest": 0.018582243633860976
+    },
+    "second_dating": {
+     "genes_losing_a_term": 52,
+     "pairs_removed": 84,
+     "pmid_threshold": 38706110
+    }
+   }
+  },
+  "k562_gw": {
+   "attention": {
+    "publication_count": "not computed",
+    "terms_per_gene_quartiles": [
+     10.0,
+     14.0,
+     21.0
+    ]
+   },
+   "closeness": {
+    "corum": {
+     "genes": 1911,
+     "genes_in_a_complex": 1120,
+     "largest_unit": 76,
+     "units": 1239
+    },
+    "genes_with_a_CORUM_unit_relative_in_screen": 821,
+    "genes_with_a_GO_cluster_relative_in_screen": 1593,
+    "go_clusters": 566,
+    "largest_similarity_to_a_training_gene_quartiles": [
+     0.292534,
+     0.411765,
+     0.583333
+    ],
+    "share_above_0.3": 0.726845,
+    "share_above_0.5": 0.333333
+   },
+   "coverage": {
+    "genes_with_a_term": 1903,
+    "share": 0.995814,
+    "share_with_a_term_in_pre_screen_release_G2": 0.9937,
+    "terms_per_gene_quartiles": [
+     10.0,
+     14.0,
+     21.0
+    ]
+   },
+   "evidence": {
+    "codes_removed_by_RQ3": [
+     "HGI",
+     "HMP",
+     "IGI",
+     "IMP"
+    ],
+    "genes_losing_a_term": 705,
+    "pairs": 34089,
+    "pairs_supported_only_by_them": 2014,
+    "rows": 117579,
+    "rows_by_code": {
+     "EXP": 2433,
+     "HDA": 1975,
+     "HEP": 7,
+     "HMP": 34,
+     "HTP": 286,
+     "IBA": 6664,
+     "IC": 342,
+     "IDA": 16689,
+     "IEA": 17077,
+     "IEP": 43,
+     "IGI": 158,
+     "IMP": 3641,
+     "IPI": 40700,
+     "ISA": 95,
+     "ISS": 2679,
+     "NAS": 4182,
+     "ND": 6,
+     "RCA": 9,
+     "TAS": 20559
+    },
+    "rows_with_those_codes": 3833
+   },
+   "genes": 1911,
+   "prior": {
+    "base": {
+     "date_generated": [
+      "2026-05-21T08:10",
+      "2026-05-20T11:45",
+      "2026-04-30 09:29",
+      "2026-01-05"
+     ],
+     "file": "data/raw/go_archive/goa_human_2026-05-19/goa_human.gaf.gz",
+     "release": "2026-05-19",
+     "sha256": "db472faff1785878521693af62646546cea6af4a386609dd01c72c0554a46a30"
+    },
+    "pre_screen": {
+     "date_generated": [
+      "2021-12-16T19:33",
+      "2021-12-16T07:45",
+      "2021-11-08 15:48",
+      "2021-11-15"
+     ],
+     "file": "data/raw/go_archive/goa_human_2021-12-15/goa_human.gaf.gz",
+     "last_release_before_public_date": true,
+     "next_release": "2022-01-13",
+     "release": "2021-12-15",
+     "sha256": "21d93fd4cf647894ea72dc8d7c2411d50b2d57308de3a019e2555d09711bc7ef"
+    },
+    "registered": {
+     "date_generated": [
+      "2026-07-28 19:42"
+     ],
+     "file": "data/raw/go/go_human_gaf_2026-08-05/HUMAN-uniprot.gaf.gz",
+     "release": "2026-08-05",
+     "sha256": "a0afba19dfb1f8fa996bc1bdcd61fd0c9bd4cf0d2bf2509d09ac86993c0e70a2"
+    },
+    "registered_release_later_than_public_date": true
+   },
+   "public_date": "2021-12-17",
+   "results": {
+    "B": 0.10363,
+    "RQ1": {
+     "ci95": [
+      0.01808,
+      0.036659
+     ],
+     "estimate": 0.026694,
+     "genes": 740,
+     "p_two_sided": 0.0001,
+     "simultaneous": [
+      0.015923,
+      0.039711
+     ]
+    },
+    "RQ2": {
+     "ci95": [
+      -0.046574,
+      -0.018557
+     ],
+     "estimate": -0.032566,
+     "genes": 740,
+     "genes_losing_a_term": 662,
+     "placebo_mean": 0.004421,
+     "placebo_sd": 0.004484,
+     "uncalibrated": -0.028144
+    },
+    "RQ3": {
+     "ci95": [
+      -0.004481,
+      0.006732
+     ],
+     "estimate": 0.001125,
+     "genes": 740,
+     "genes_losing_a_term": 249,
+     "placebo_mean": -8.3e-05,
+     "placebo_sd": 0.002254,
+     "uncalibrated": 0.001042
+    },
+    "RQ4": {
+     "estimate": -0.006052,
+     "spread_p10_p90": 2.321928
+    }
+   },
+   "scored": 740,
+   "splits": {
+    "cluster_disjoint_largest_fold": [
+     385,
+     435
+    ],
+    "cluster_disjoint_smallest_fold": [
+     365,
+     380
+    ],
+    "random_folds": [
+     [
+      382,
+      382,
+      382,
+      382,
+      383
+     ]
+    ]
+   },
+   "timing": {
+    "genes_with_a_late_pair": 1752,
+    "genes_without_an_early_pair": 14,
+    "late_pairs_RQ2": 8577,
+    "own_paper_pairs": 0,
+    "own_papers": [
+     "PMID:35688146"
+    ],
+    "papers_behind_late_pairs": {
+     "largest_other_reference": "GO_REF:0000107",
+     "largest_other_reference_codes": {
+      "IEA": 1456
+     },
+     "largest_paper_pairs": 99,
+     "other_references": 114,
+     "pairs": 8577,
+     "pairs_without_a_paper": 4148,
+     "papers": 1734,
+     "papers_with_one_pair": 982,
+     "share_of_five_largest": 0.03322840153899965,
+     "share_of_largest": 0.011542497376705142,
+     "share_of_largest_other_reference": 0.1268508802611636
+    },
+    "papers_behind_phenotype_only_pairs": {
+     "largest_paper_pairs": 38,
+     "pairs": 2014,
+     "pairs_without_a_paper": 0,
+     "papers": 1134,
+     "papers_with_one_pair": 686,
+     "share_of_five_largest": 0.04667328699106256,
+     "share_of_largest": 0.018867924528301886
+    },
+    "second_dating": {
+     "genes_losing_a_term": 288,
+     "pairs_removed": 497,
+     "pmid_threshold": 34920475
+    }
+   }
+  },
+  "rpe1": {
+   "attention": {
+    "publication_count": "not computed",
+    "terms_per_gene_quartiles": [
+     11.0,
+     16.0,
+     23.0
+    ]
+   },
+   "closeness": {
+    "corum": {
+     "genes": 1462,
+     "genes_in_a_complex": 958,
+     "largest_unit": 82,
+     "units": 880
+    },
+    "genes_with_a_CORUM_unit_relative_in_screen": 717,
+    "genes_with_a_GO_cluster_relative_in_screen": 1219,
+    "go_clusters": 453,
+    "largest_similarity_to_a_training_gene_quartiles": [
+     0.285714,
+     0.408378,
+     0.575484
+    ],
+    "share_above_0.3": 0.714774,
+    "share_above_0.5": 0.336525
+   },
+   "coverage": {
+    "genes_with_a_term": 1455,
+    "share": 0.995212,
+    "share_with_a_term_in_pre_screen_release_G2": 0.9938,
+    "terms_per_gene_quartiles": [
+     11.0,
+     16.0,
+     23.0
+    ]
+   },
+   "evidence": {
+    "codes_removed_by_RQ3": [
+     "HGI",
+     "HMP",
+     "IGI",
+     "IMP"
+    ],
+    "genes_losing_a_term": 607,
+    "pairs": 28577,
+    "pairs_supported_only_by_them": 1753,
+    "rows": 104412,
+    "rows_by_code": {
+     "EXP": 2035,
+     "HDA": 1698,
+     "HEP": 8,
+     "HMP": 24,
+     "HTP": 113,
+     "IBA": 5399,
+     "IC": 338,
+     "IDA": 14190,
+     "IEA": 13298,
+     "IEP": 39,
+     "IGI": 116,
+     "IMP": 3086,
+     "IPI": 37043,
+     "ISA": 46,
+     "ISS": 1857,
+     "NAS": 4301,
+     "ND": 3,
+     "RCA": 4,
+     "TAS": 20814
+    },
+    "rows_with_those_codes": 3226
+   },
+   "genes": 1462,
+   "prior": {
+    "base": {
+     "date_generated": [
+      "2026-05-21T08:10",
+      "2026-05-20T11:45",
+      "2026-04-30 09:29",
+      "2026-01-05"
+     ],
+     "file": "data/raw/go_archive/goa_human_2026-05-19/goa_human.gaf.gz",
+     "release": "2026-05-19",
+     "sha256": "db472faff1785878521693af62646546cea6af4a386609dd01c72c0554a46a30"
+    },
+    "pre_screen": {
+     "date_generated": [
+      "2021-12-16T19:33",
+      "2021-12-16T07:45",
+      "2021-11-08 15:48",
+      "2021-11-15"
+     ],
+     "file": "data/raw/go_archive/goa_human_2021-12-15/goa_human.gaf.gz",
+     "last_release_before_public_date": true,
+     "next_release": "2022-01-13",
+     "release": "2021-12-15",
+     "sha256": "21d93fd4cf647894ea72dc8d7c2411d50b2d57308de3a019e2555d09711bc7ef"
+    },
+    "registered": {
+     "date_generated": [
+      "2026-07-28 19:42"
+     ],
+     "file": "data/raw/go/go_human_gaf_2026-08-05/HUMAN-uniprot.gaf.gz",
+     "release": "2026-08-05",
+     "sha256": "a0afba19dfb1f8fa996bc1bdcd61fd0c9bd4cf0d2bf2509d09ac86993c0e70a2"
+    },
+    "registered_release_later_than_public_date": true
+   },
+   "public_date": "2021-12-17",
+   "results": {
+    "B": 0.303453,
+    "RQ1": {
+     "ci95": [
+      -0.004239,
+      0.050214
+     ],
+     "estimate": 0.024359,
+     "genes": 1462,
+     "p_two_sided": 0.079192,
+     "simultaneous": [
+      -0.011615,
+      0.057172
+     ]
+    },
+    "RQ2": {
+     "ci95": [
+      -0.038741,
+      -0.011146
+     ],
+     "estimate": -0.024944,
+     "genes": 1462,
+     "genes_losing_a_term": 1341,
+     "placebo_mean": -0.003172,
+     "placebo_sd": 0.004194,
+     "uncalibrated": -0.028116
+    },
+    "RQ3": {
+     "ci95": [
+      -0.011116,
+      -0.00013
+     ],
+     "estimate": -0.005623,
+     "genes": 1462,
+     "genes_losing_a_term": 607,
+     "placebo_mean": 0.004649,
+     "placebo_sd": 0.001998,
+     "uncalibrated": -0.000974
+    },
+    "RQ4": {
+     "estimate": 0.055749,
+     "spread_p10_p90": 2.24408
+    }
+   },
+   "scored": 1462,
+   "splits": {
+    "cluster_disjoint_largest_fold": [
+     293,
+     347
+    ],
+    "cluster_disjoint_smallest_fold": [
+     273,
+     292
+    ],
+    "random_folds": [
+     [
+      292,
+      292,
+      292,
+      293,
+      293
+     ]
+    ]
+   },
+   "timing": {
+    "genes_with_a_late_pair": 1341,
+    "genes_without_an_early_pair": 10,
+    "late_pairs_RQ2": 7552,
+    "own_paper_pairs": 0,
+    "own_papers": [
+     "PMID:35688146"
+    ],
+    "papers_behind_late_pairs": {
+     "largest_other_reference": "GO_REF:0000107",
+     "largest_other_reference_codes": {
+      "IEA": 1290
+     },
+     "largest_paper_pairs": 106,
+     "other_references": 80,
+     "pairs": 7552,
+     "pairs_without_a_paper": 3413,
+     "papers": 1486,
+     "papers_with_one_pair": 821,
+     "share_of_five_largest": 0.04303495762711865,
+     "share_of_largest": 0.014036016949152543,
+     "share_of_largest_other_reference": 0.13360699152542374
+    },
+    "papers_behind_phenotype_only_pairs": {
+     "largest_paper_pairs": 28,
+     "pairs": 1753,
+     "pairs_without_a_paper": 0,
+     "papers": 979,
+     "papers_with_one_pair": 592,
+     "share_of_five_largest": 0.05191100969766115,
+     "share_of_largest": 0.015972618368511125
+    },
+    "second_dating": {
+     "genes_losing_a_term": 293,
+     "pairs_removed": 570,
+     "pmid_threshold": 34920475
+    }
+   }
+  }
+ },
+ "seconds": 9,
+ "splits": {
+  "cluster_disjoint_repeats_RQ1": 20,
+  "folds": 5,
+  "go_clusters": "average linkage on 1 - Jaccard similarity, cut at the registered height, on the union of the screens' genes",
+  "random_fold_repeats": 5
+ }
+}

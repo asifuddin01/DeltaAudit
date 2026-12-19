@@ -1,0 +1,160 @@
+{
+ "P1": {
+  "B": {
+   "ci95": [
+    0.247181,
+    0.314585
+   ],
+   "estimate": 0.282241,
+   "per_screen": {
+    "hepg2": 0.34578,
+    "jurkat": 0.318869,
+    "k562_gw": 0.135128,
+    "rpe1": 0.329189
+   }
+  },
+  "theta1": {
+   "ci95": [
+    0.041084,
+    0.080741
+   ],
+   "estimate": 0.060774,
+   "per_screen": {
+    "hepg2": 0.065203,
+    "jurkat": 0.072232,
+    "k562_gw": 0.052823,
+    "rpe1": 0.052838
+   }
+  },
+  "theta3": {
+   "calibrated": {
+    "ci95_widened": [
+     -0.002679,
+     0.003012
+    ],
+    "estimate": 0.000167,
+    "margin": 0.012823,
+    "primary_placebo_mean": 0.002569,
+    "primary_placebo_sd": 0.000992,
+    "share_of_margin": 0.013014
+   },
+   "ci95": [
+    0.000748,
+    0.004669
+   ],
+   "estimate": 0.002736,
+   "per_screen": {
+    "hepg2": 0.003025,
+    "jurkat": 0.003064,
+    "k562_gw": 0.00218,
+    "rpe1": 0.002675
+   },
+   "screens": [
+    "rpe1",
+    "k562_gw",
+    "hepg2",
+    "jurkat"
+   ]
+  },
+  "theta4": {
+   "ci95": [
+    0.002019,
+    0.091614
+   ],
+   "estimate": 0.045216,
+   "per_screen": {
+    "hepg2": 0.033847,
+    "jurkat": -0.002454,
+    "k562_gw": 0.04912,
+    "rpe1": 0.100352
+   }
+  }
+ },
+ "P2": {
+  "B": {
+   "ci95": [
+    0.209522,
+    0.285525
+   ],
+   "estimate": 0.248491,
+   "per_screen": {
+    "hepg2": 0.313483,
+    "jurkat": 0.276616,
+    "k562_gw": 0.116349,
+    "rpe1": 0.287514
+   }
+  },
+  "theta1": {
+   "ci95": [
+    0.023036,
+    0.069754
+   ],
+   "estimate": 0.047726,
+   "per_screen": {
+    "hepg2": 0.044322,
+    "jurkat": 0.041995,
+    "k562_gw": 0.043431,
+    "rpe1": 0.061157
+   }
+  },
+  "theta3": {
+   "calibrated": {
+    "ci95_widened": [
+     -0.005468,
+     0.002406
+    ],
+    "estimate": -0.001531,
+    "margin": 0.012823,
+    "primary_placebo_mean": 0.002569,
+    "primary_placebo_sd": 0.000992,
+    "share_of_margin": -0.11941
+   },
+   "ci95": [
+    -0.002354,
+    0.004492
+   ],
+   "estimate": 0.001038,
+   "per_screen": {
+    "hepg2": -0.00171,
+    "jurkat": -0.000863,
+    "k562_gw": 0.00342,
+    "rpe1": 0.003305
+   },
+   "screens": [
+    "rpe1",
+    "k562_gw",
+    "hepg2",
+    "jurkat"
+   ]
+  },
+  "theta4": {
+   "ci95": [
+    -0.04305,
+    0.057679
+   ],
+   "estimate": 0.005687,
+   "per_screen": {
+    "hepg2": -0.00332,
+    "jurkat": -0.029774,
+    "k562_gw": -0.008738,
+    "rpe1": 0.064579
+   }
+  }
+ },
+ "cut": false,
+ "seconds": 1354,
+ "settings": {
+  "boot": 10000,
+  "draws": 10,
+  "null": 10,
+  "p_null": 3,
+  "pc8_reps": 5,
+  "placebo_graphs": 10,
+  "pred_draws": 5,
+  "pred_rq1_repeats": 2,
+  "repeats": 5,
+  "repeats_rq1": 20,
+  "theta1_repeats": 5,
+  "thin_repeats": 2
+ }
+}

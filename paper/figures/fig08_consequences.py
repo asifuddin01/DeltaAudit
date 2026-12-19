@@ -13,15 +13,35 @@ C = RQ[5]
 NAMES = {
     "na": "neighbour average",
     "kr": "P1, kernel ridge",
-    "p2": "P2, embedding ridge",
+    "p2": "P2, graph-embedding ridge",
 }
 STYLE = {
     "na": (C["text"], "o", "bold"),
     "kr": (INK2, "s", "normal"),
     "p2": (INK2, "^", "normal"),
 }
+# the full name identifies each predictor once, on the left; the right-hand labels, which show
+# the new order, carry the short name so that two long labels do not meet in the middle
+SHORT = {"na": "neighbour average", "kr": "P1", "p2": "P2"}
 EVAL = {"standard": ("Standard", "random folds, registered graph"),
         "restricted": ("Restricted", "relatives held out, early pairs only,\nno phenotype or interaction evidence")}  # fmt: skip
+
+
+def reordering(r5) -> str:
+    """How far the two orderings differ: the pairs that changed order and Spearman's rho, over the
+    methods of the result including the training mean, as the text reports them."""
+    ms = list(r5["standard"]["order"])
+    rank = {e: {m: i for i, m in enumerate(r5[e]["order"])} for e in EVAL}
+    pairs = [(a, b) for i, a in enumerate(ms) for b in ms[i + 1 :]]
+    changed = sum(
+        (rank["standard"][a] < rank["standard"][b])
+        != (rank["restricted"][a] < rank["restricted"][b])
+        for a, b in pairs
+    )
+    n = len(ms)
+    d2 = sum((rank["standard"][m] - rank["restricted"][m]) ** 2 for m in ms)
+    rho = 1 - 6 * d2 / (n * (n * n - 1))
+    return f"{changed} of {len(pairs)} pairs changed order (Spearman ρ = {rho:.1f}), counting the training mean"
 
 
 def panel_a(cv, r5, x0, w, y0) -> float:
@@ -56,14 +76,14 @@ def panel_a(cv, r5, x0, w, y0) -> float:
         ax.text(
             1.06,
             ys[1],
-            f"{ys[1]:.2f}  {NAMES[m]}",
+            f"{ys[1]:.2f}  {SHORT[m]}",
             fontsize=7,
             color=col,
             weight=wt,
             ha="left",
             va="center",
         )
-    lim = (-1.25, 2.25)
+    lim = (-1.7, 2.45)  # room at the left for the longest name beside its value
     ax.set_xlim(*lim)
     ax.set_ylim(0.12, 0.32)
     ax.set_xticks([])
@@ -82,7 +102,8 @@ def panel_a(cv, r5, x0, w, y0) -> float:
         size="note",
         color=INK2,
     )
-    return top + h + 6.0
+    cv.text(x0 + 1.0, top + h + 6.6, reordering(r5), size="note", color=INK)
+    return top + h + 10.6
 
 
 def panel_b(cv, r5, x0, w, y0) -> float:

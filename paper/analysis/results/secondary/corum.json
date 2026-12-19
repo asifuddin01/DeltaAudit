@@ -1,0 +1,78 @@
+{
+ "complexes": 4953,
+ "cut": false,
+ "minus_theta1_of_go_clusters": {
+  "ci95": [
+   0.024944,
+   0.074673
+  ],
+  "estimate": 0.047768,
+  "per_screen": {
+   "hepg2": 0.061641,
+   "jurkat": 0.052168,
+   "k562_gw": 0.014861,
+   "rpe1": 0.062401
+  }
+ },
+ "per_screen": {
+  "hepg2": {
+   "genes": 1140,
+   "genes_in_a_complex": 760,
+   "largest_unit": 68,
+   "units": 655
+  },
+  "jurkat": {
+   "genes": 1275,
+   "genes_in_a_complex": 846,
+   "largest_unit": 68,
+   "units": 749
+  },
+  "k562_gw": {
+   "genes": 1911,
+   "genes_in_a_complex": 1120,
+   "largest_unit": 76,
+   "units": 1239
+  },
+  "rpe1": {
+   "genes": 1462,
+   "genes_in_a_complex": 958,
+   "largest_unit": 82,
+   "units": 880
+  }
+ },
+ "retained_share": {
+  "ci95": [
+   0.708129,
+   0.863446
+  ],
+  "estimate": 0.795411
+ },
+ "seconds": 1384,
+ "settings": {
+  "boot": 10000,
+  "draws": 10,
+  "null": 10,
+  "p_null": 3,
+  "pc8_reps": 5,
+  "placebo_graphs": 10,
+  "pred_draws": 5,
+  "pred_rq1_repeats": 2,
+  "repeats": 5,
+  "repeats_rq1": 20,
+  "theta1_repeats": 5,
+  "thin_repeats": 2
+ },
+ "theta1": {
+  "ci95": [
+   0.050554,
+   0.098101
+  ],
+  "estimate": 0.075793,
+  "per_screen": {
+   "hepg2": 0.085718,
+   "jurkat": 0.089139,
+   "k562_gw": 0.041555,
+   "rpe1": 0.08676
+  }
+ }
+}

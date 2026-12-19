@@ -41,10 +41,10 @@ def items(prim) -> list:
         ("Metric", [{"label": "20 genes that change most", **pair(me["top20"])},
                     {"label": "training-mean component removed", **pair(me["component_removed"])},
                     {"label": "retrieval (0.5 at chance)", **pair(me["retrieval"])}]),
-        ("Predictor", [{"label": "P1: kernel ridge", **pair(pr["P1"])}, {"label": "P2: ridge on a graph embedding", **pair(pr["P2"])}]),
+        ("Predictor", [{"label": "P1: kernel ridge", **pair(pr["P1"])}, {"label": "P2: graph-embedding ridge", **pair(pr["P2"])}]),
         ("Screens and weights", [{"label": "genes weighted by reliability", **pair(fp["reliability_weighted"])},
                                  {"label": "corrected for attenuation", **pair(fp["attenuation_corrected"])},
-                                 {"label": f"without {facts.SHORT[left]}, the least reliable", **pair(fp["without_least_reliable_screen"])}]),
+                                 {"label": f"without {facts.SHORT[left]}, the least reliable (pseudobulk)", **pair(fp["without_least_reliable_screen"])}]),
     ]  # fmt: skip
     return fo.rows(groups)
 

@@ -1215,7 +1215,7 @@ L 210.625493 342.992126
        <use xlink:href="#mdcccc385ca" x="135.301395" y="448.440945" style="fill: #56606a; stroke: #56606a; stroke-width: 0.6"/>
       </g>
      </g>
-     <g id="c_ax:4">
+     <g id="c_ax:5">
       <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #56606a" x="135.301395" y="459.537136" transform="rotate(-0 135.301395 459.537136)">−30</text>
      </g>
     </g>
@@ -1225,7 +1225,7 @@ L 210.625493 342.992126
        <use xlink:href="#mdcccc385ca" x="152.065519" y="448.440945" style="fill: #56606a; stroke: #56606a; stroke-width: 0.6"/>
       </g>
      </g>
-     <g id="c_ax:5">
+     <g id="c_ax:6">
       <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #56606a" x="152.065519" y="459.537136" transform="rotate(-0 152.065519 459.537136)">−10</text>
      </g>
     </g>
@@ -1235,7 +1235,7 @@ L 210.625493 342.992126
        <use xlink:href="#mdcccc385ca" x="170.437379" y="448.440945" style="fill: #56606a; stroke: #56606a; stroke-width: 0.6"/>
       </g>
      </g>
-     <g id="c_ax:6">
+     <g id="c_ax:7">
       <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #56606a" x="170.437379" y="459.537136" transform="rotate(-0 170.437379 459.537136)">−3</text>
      </g>
     </g>
@@ -1245,7 +1245,7 @@ L 210.625493 342.992126
        <use xlink:href="#mdcccc385ca" x="187.201503" y="448.440945" style="fill: #56606a; stroke: #56606a; stroke-width: 0.6"/>
       </g>
      </g>
-     <g id="c_ax:7">
+     <g id="c_ax:8">
       <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #56606a" x="187.201503" y="459.537136" transform="rotate(-0 187.201503 459.537136)">−1</text>
      </g>
     </g>
@@ -1255,7 +1255,7 @@ L 210.625493 342.992126
        <use xlink:href="#mdcccc385ca" x="210.625493" y="448.440945" style="fill: #56606a; stroke: #56606a; stroke-width: 0.6"/>
       </g>
      </g>
-     <g id="c_ax:8">
+     <g id="c_ax:9">
       <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #56606a" x="210.625493" y="459.537136" transform="rotate(-0 210.625493 459.537136)">0</text>
      </g>
     </g>
@@ -1265,11 +1265,11 @@ L 210.625493 342.992126
        <use xlink:href="#mdcccc385ca" x="234.049482" y="448.440945" style="fill: #56606a; stroke: #56606a; stroke-width: 0.6"/>
       </g>
      </g>
-     <g id="c_ax:9">
+     <g id="c_ax:10">
       <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #56606a" x="234.049482" y="459.537136" transform="rotate(-0 234.049482 459.537136)">1</text>
      </g>
     </g>
-    <g id="c_ax:1">
+    <g id="c_ax:2">
      <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1b1f23" x="186.377953" y="470.8345" transform="rotate(-0 186.377953 470.8345)">share of the screen's margin</text>
     </g>
    </g>
@@ -1286,6 +1286,9 @@ L 248.031496 448.440945
    </g>
    <g id="c_ax:0">
     <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1b1f23" x="187.201503" y="339.409868" transform="rotate(-0 187.201503 339.409868)">margin</text>
+   </g>
+   <g id="c_ax:1">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #56606a" x="133.391485" y="339.409868" transform="rotate(-0 133.391485 339.409868)">beyond the margin</text>
    </g>
    <g id="line2d_79">
     <defs>
@@ -1488,7 +1491,7 @@ L 469.995572 342.992126
        <use xlink:href="#mdcccc385ca" x="394.671473" y="448.440945" style="fill: #56606a; stroke: #56606a; stroke-width: 0.6"/>
       </g>
      </g>
-     <g id="d_ax:4">
+     <g id="d_ax:5">
       <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #56606a" x="394.671473" y="459.537136" transform="rotate(-0 394.671473 459.537136)">−30</text>
      </g>
     </g>
@@ -1498,7 +1501,7 @@ L 469.995572 342.992126
        <use xlink:href="#mdcccc385ca" x="411.435598" y="448.440945" style="fill: #56606a; stroke: #56606a; stroke-width: 0.6"/>
       </g>
      </g>
-     <g id="d_ax:5">
+     <g id="d_ax:6">
       <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #56606a" x="411.435598" y="459.537136" transform="rotate(-0 411.435598 459.537136)">−10</text>
      </g>
     </g>
@@ -1508,7 +1511,7 @@ L 469.995572 342.992126
        <use xlink:href="#mdcccc385ca" x="429.807457" y="448.440945" style="fill: #56606a; stroke: #56606a; stroke-width: 0.6"/>
       </g>
      </g>
-     <g id="d_ax:6">
+     <g id="d_ax:7">
       <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #56606a" x="429.807457" y="459.537136" transform="rotate(-0 429.807457 459.537136)">−3</text>
      </g>
     </g>
@@ -1518,7 +1521,7 @@ L 469.995572 342.992126
        <use xlink:href="#mdcccc385ca" x="446.571582" y="448.440945" style="fill: #56606a; stroke: #56606a; stroke-width: 0.6"/>
       </g>
      </g>
-     <g id="d_ax:7">
+     <g id="d_ax:8">
       <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #56606a" x="446.571582" y="459.537136" transform="rotate(-0 446.571582 459.537136)">−1</text>
      </g>
     </g>
@@ -1528,7 +1531,7 @@ L 469.995572 342.992126
        <use xlink:href="#mdcccc385ca" x="469.995572" y="448.440945" style="fill: #56606a; stroke: #56606a; stroke-width: 0.6"/>
       </g>
      </g>
-     <g id="d_ax:8">
+     <g id="d_ax:9">
       <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #56606a" x="469.995572" y="459.537136" transform="rotate(-0 469.995572 459.537136)">0</text>
      </g>
     </g>
@@ -1538,11 +1541,11 @@ L 469.995572 342.992126
        <use xlink:href="#mdcccc385ca" x="493.419561" y="448.440945" style="fill: #56606a; stroke: #56606a; stroke-width: 0.6"/>
       </g>
      </g>
-     <g id="d_ax:9">
+     <g id="d_ax:10">
       <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #56606a" x="493.419561" y="459.537136" transform="rotate(-0 493.419561 459.537136)">1</text>
      </g>
     </g>
-    <g id="d_ax:1">
+    <g id="d_ax:2">
      <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1b1f23" x="445.748031" y="470.8345" transform="rotate(-0 445.748031 470.8345)">share of the screen's margin</text>
     </g>
    </g>
@@ -1559,6 +1562,9 @@ L 507.401575 448.440945
    </g>
    <g id="d_ax:0">
     <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1b1f23" x="446.571582" y="339.409868" transform="rotate(-0 446.571582 339.409868)">margin</text>
+   </g>
+   <g id="d_ax:1">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #56606a" x="392.761563" y="339.409868" transform="rotate(-0 392.761563 339.409868)">beyond the margin</text>
    </g>
    <g id="line2d_111">
     <g clip-path="url(#p4cfbde562d)">

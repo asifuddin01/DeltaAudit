@@ -1,0 +1,118 @@
+% !TEX program = xelatex
+% Supporting information S2 Text: every registered gate, control and amendment, with its outcome.
+% paper/build.py fills in every number in double angle brackets from the result files and writes
+% paper/latex/S2_Text.tex. Edit this file, not the rendered one.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{FreeSerif}{\setmainfont{FreeSerif}}{\setmainfont{DejaVu Serif}}
+\usepackage{setspace}
+\setstretch{1.1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\usepackage{array,booktabs,longtable}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\newcommand{\pathx}[1]{\texttt{#1}}
+\let\path\pathx
+\begin{document}
+
+\textbf{\large S2 Text. The registered gates, controls and amendments.}
+
+\medskip
+
+Uddin and Akter, \emph{When does biological knowledge help predict unseen gene perturbations? A pre-registered audit across four Perturb-seq screens}
+
+\medskip
+
+The manuscript names the gates and controls that bear on its conclusions. This note lists all of them, so that a reader can see which were met, which were not, and what followed. Section numbers are those of the manuscript unless they begin with 3, which are sections of the registered methodology (\path{paper/03\_methodology.md}); paths are those of the repository. The gates and their order, the controls and their criteria, and amendments 1 to 10 were all fixed before any confirmatory outcome was opened; the outcomes in the third column are as they now stand.
+
+\medskip
+
+\textbf{Table A. The eleven gates.} G1, G5 and G8 were settled on the design screen before step 1 of the registration. G9, G2, G10, G3 (with G8 again at the confirmatory sizes), G4 and the inputs of G7 ran in that order between step 1 and the addendum, each only if the one before it had succeeded. G6 closed with the addendum and G11 held throughout.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.8cm}>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{8.3cm}@{}}
+\toprule
+Gate & What it required & Outcome \\
+\midrule
+\endfirsthead
+\toprule
+Gate & What it required & Outcome \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+G1 & The eight closest texts read in full, and none already reporting a provenance intervention with matched controls & Met for all eight (\path{paper/literature/g1\_reading.md}): seven on 3 December 2026, the Stable-Shift supplement and the full text of Ni et al.\ on 6 December. None intervenes on time, evidence or attention. Four hold out or select related genes, which narrows the claim of RQ1 but not its design \\
+G2 & Per screen: the last GO release before the screen covers at least 90\% of the screen's genes, and the screen's public date agrees with its data release & Passed in all four screens. The Nadig screens' GEO release moved their pre-screen release to <<pub.nadig.last>>; the Replogle release stood \\
+G3 & At least 90\% power for the registered RQ2 equivalence test to conclude equivalence at zero difference, from its standard error on the design screen with its block-matched control and block placebos & \textbf{Not met.} With the spread between its block placebos added to the bootstrap variance, the power was <<s4.g3.RQ2.power|.2f>> against the 0.90 required, so RQ2 left the confirmatory family and is reported as an estimate without a decision \\
+G4 & Blinded precision of RQ1: the detectable distance of the retained share from one half, $d$, at most 0.15, from standard errors alone & Met: $d$ = <<s4.g4.d|.3f>>. RQ1 stayed in the family \\
+G5 & Every control of section 3.10 meets its criterion, or the part of the test it concerns is changed or dropped before any confirmatory data are opened & Met, with changes: PC1, PC2 and PC4 met; PC3 after redesign (amendments 2 to 4); PC5 for RQ3 and PC6 not met, so RQ3 is calibrated and neither RQ2 nor RQ3 makes a statement against zero; PC7 not met as scored and replaced by PC8. Every run is reported in Table B \\
+G6 & Registration in two steps on Zenodo through GitHub releases, the second before any confirmatory outcome is opened & Met: step 1 on 8 December 2026 (release v1.2.0, 10.5281/zenodo.24967590) and step 2, the dated addendum, on 9 December (v1.2.1, 10.5281/zenodo.24993082) \\
+G7 & A reporting rule, not a gate: the cells and the reliability of each screen, computed without any prediction & Met: both are reported with the results. No screen is dropped for low reliability; the estimate without the least reliable screen is a declared sensitivity analysis \\
+G8 & Planted hindsight of a restriction's real size must move the contrast beyond the margin, and the decision rule must then conclude equivalence in at most 10\% of 100 replicates & RQ3 met, narrowly, on the design screen and again at the confirmatory sizes, where its strongest planting reached <<s4.rq3_pc8.share|.1%>> of the margin. RQ2 was checked at G3 \\
+G9 & Each screen's gene list fixed by the rule of section 3.2, by a script hashed before any outcome is opened & Passed in all four screens; each list and its SHA-256 are in \path{paper/analysis/gates/} \\
+G10 & Each control within 5\% of its restriction in pairs of neighbours, and for the registered RQ2 test in pairs removed as well & Passed in all four screens. The largest gap was <<res.d.ex.g10.RQ2.largest|.1%>> for RQ2 and <<res.d.ex.g10.RQ3.largest|.1%>> for RQ3 \\
+G11 & Every blinded script hashed before it runs, its console output kept, and no confirmatory outcome file opened by hand before the addendum is deposited & Held throughout; no breach to report \\
+\end{longtable}
+}
+
+\medskip
+
+\textbf{Table B. The eight positive and placebo controls, and the check of the decision rule.} All were run on the design screen (the K562 essential library), whose genes are not scored in the confirmatory analysis, before step 1 of the registration. The criteria were fixed before each run.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{7.6cm}@{}}
+\toprule
+Control & Criterion fixed in advance & Outcome \\
+\midrule
+\endfirsthead
+\toprule
+Control & Criterion fixed in advance & Outcome \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+PC1, known retention & Coverage of the 95\% interval at least 90\% & Met: at least <<pc1_min_coverage|.1%>> in every world, and no decision in the wrong direction \\
+PC2, planted hindsight & Ten terms planted on 40\% of the genes are detected & Met: the difference was detected in every replicate and equivalence concluded in none \\
+PC3, placebo & Equivalence in at least 90\% of replicates; the difference rejected in about 5\% (after the redesign, at most 10\% of 40) & First run not met for RQ2 (<<pc.PC3_first.per_case.RQ2.difference_detected|.1%>>); redesigned in amendments 2 to 4. Runs 2 to 4 met, the last with the matched removal: equivalence in every replicate, the difference rejected in <<pc.PC3.per_case.RQ2.difference_detected|.1%>> for RQ2 and <<pc.PC3.per_case.RQ3.difference_detected|.1%>> for RQ3 \\
+PC4, planted duplicates & Detected in at least 80\% of replicates at 30\% duplicates & Met: detected in every replicate \\
+PC5, block placebo & (a) mean contrast at most 10\% of the margin; (b) equivalence in at least 90\%; (c) the difference rejected in at most 10\% & RQ2 met (<<pc.PC5.per_case.RQ2.F.share_of_margin|.1%>>, <<pc.PC5.per_case.RQ2.F.concludes_equivalent|.0%>>, <<pc.PC5.per_case.RQ2.F.difference_detected|.1%>>). \textbf{RQ3 not met} for (a) and (c) (<<pc.PC5.per_case.RQ3.F.share_of_margin|.1%>> and <<pc.PC5.per_case.RQ3.F.difference_detected|.1%>>), so RQ3 is calibrated and makes no statement against zero \\
+PC6, hindsight through the actual control & Ten terms on 40\% of the genes: the difference detected in every replicate, equivalence in none & \textbf{Not met}: detected in <<pc.PC6.per_cell.0~4x10.difference_detected|.0%>>, equivalence in none. RQ2 makes no statement against zero \\
+PC7, hindsight of the real size & An equivalence test that can fail: equivalence in at most 10\% of the replicates of some configuration & \textbf{Not met as scored} (two one-sided tests at 5\%, not at the decision level): the lowest rate of equivalence was <<pc7.RQ2.eq_min|.0%>> for the second dating of RQ2 and <<pc7.RQ3.eq_min|.0%>> for RQ3. The second author's review, made before she joined the study, found the scoring and the rule wrong, and both were replaced before PC8 was run (Amendment 8) \\
+PC8, hindsight of the real size, new and copied terms, at the decision level & G8 as rewritten: for some planting, (a) the contrast beyond the margin and (b) equivalence in at most 10\% of 100 replicates & RQ3 met, narrowly: three copied terms per gene reach <<pc8.RQ3.configs.copied_3.share_of_margin|.0%>> of the margin, with equivalence in <<pc8.RQ3.configs.copied_3.decision_t.inside|.0%>> of <<pc8.RQ3.configs.copied_3.n_reps>> replicates. The second dating of RQ2 was not met (at most <<pc8.RQ2.bound|.0%>> of the margin; secondary) \\
+Decision rule (simulated contrasts, no study data) & At the worst true values, at least one wrong decision in at most 5\% of studies & The first version counted only one of the two errors of RQ2 and RQ3 (<<dr.first_version.wrong_at_family_level|.1%>>), which the second author's review found. Version 2, with both: <<dr.wrong_at_family_level|.2%>> of <<dr.n_studies|,>> simulated studies (Monte Carlo standard error <<dr.mc_se_at_family_level|.2%>>), as expected (<<dr.expected_independent.family_level|.2%>>), against <<dr.wrong_at_95|.1%>> with unadjusted 95\% intervals \\
+\end{longtable}
+}
+
+\medskip
+
+\textbf{Table C. The ten amendments to the registered plan.} Each was written before the computation it describes was run, and each records the SHA-256 of the plan and of every amendment before it; none of those files was edited afterwards. The hashes are in \path{docs/DECISIONS.md} and the files in \path{paper/analysis/}.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.8cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{7.4cm}@{}}
+\toprule
+ & Written & Triggered by & What it changed \\
+\midrule
+\endfirsthead
+\toprule
+ & Written & Triggered by & What it changed \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1 & 3 Dec 2026 & The pilot's standard error of RQ1, above the rule & The precision extension, PC4, and refinements of PC2 and PC3 \\
+2 & 3 Dec 2026 & The first run of PC3: the difference was rejected too often for RQ2 & The intervals of RQ2 and RQ3 widened by the variance between random removals \\
+3 & 3 Dec 2026 & A check of the methodology against the code & The control removes terms that the restriction keeps \\
+4 & 3 Dec 2026 & A last reading of the methodology: the control's graph against the restriction's & Matched removal, the block placebo (PC5), the spread between sets of papers in the intervals, and the registered test of RQ2 \\
+5 & 3 Dec 2026 & PC5 running, before its result was read & Planted hindsight through the actual control (PC6) \\
+6 & 3 Dec 2026 & The results of PC5, the fourth run of PC3 and PC6 & RQ3 calibrated; no statement against zero for RQ2 or RQ3; the settings of the placebos; the schedule, a compute budget and the order of cuts \\
+7 & 3 Dec 2026 & PC6 and computation E9, which suggested that the equivalence tests cannot fail at the real size & PC7, and the rule that a test which cannot fail at its real size leaves the confirmatory family (gate G8) \\
+8 & 5 Dec 2026 & The second author's review, made before she joined the study: PC7 was scored at 5\% rather than at the decision level, its rule measured precision rather than whether hindsight can be detected, and it planted new terms only & G8 rewritten; PC8 with new and copied terms at the decision level; $t$ intervals for RQ2 and RQ3 \\
+9 & 6 Dec 2026 & The decision of 5 December that the confirmatory responses are gem-group z-normalized pseudobulks & The check that the design holds on that scale; gate G4 uses the benefit on that scale, and gate G3 with its PC8 is computed on it \\
+10 & 7 Dec 2026 & A dry run of the gate code on the design graph: the matched removal of the registered RQ2 test left 22\% fewer neighbour pairs, and the paper-block fallback of G10 copied half the removal & The block-matched removal by reference for the registered RQ2 test, its placebos and its PC8 control; G10 checks both amount and neighbours for it \\
+\end{longtable}
+}
+
+\end{document}

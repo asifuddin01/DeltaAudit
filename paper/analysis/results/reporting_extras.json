@@ -1,0 +1,105 @@
+{
+ "audit": {
+  "columns": [
+   "code",
+   "discusses",
+   "doi_or_id",
+   "eligible",
+   "frame_no",
+   "full_text_source",
+   "item",
+   "knowledge_input",
+   "name",
+   "reason_if_not",
+   "release_vs_earliest_screen",
+   "restricts",
+   "states",
+   "stratifies",
+   "title",
+   "venue",
+   "year"
+  ],
+  "rows": 125,
+  "table": "paper/literature/reporting_audit.csv"
+ },
+ "benefit_per_screen": {
+  "hepg2": 0.325017,
+  "jurkat": 0.293749,
+  "k562_gw": 0.10363,
+  "rpe1": 0.303453
+ },
+ "g10": {
+  "RQ2": {
+   "largest": 0.043,
+   "per_screen": {
+    "hepg2": 0.043,
+    "jurkat": 0.0083,
+    "k562_gw": 0.0307,
+    "rpe1": 0.0181
+   },
+   "screens": [
+    "hepg2",
+    "jurkat",
+    "k562_gw",
+    "rpe1"
+   ]
+  },
+  "RQ3": {
+   "largest": 0.0107,
+   "per_screen": {
+    "hepg2": 0.0063,
+    "jurkat": 0.0075,
+    "k562_gw": 0.0094,
+    "rpe1": 0.0107
+   },
+   "screens": [
+    "hepg2",
+    "jurkat",
+    "k562_gw",
+    "rpe1"
+   ]
+  }
+ },
+ "null_skill": {
+  "B_primary": 0.256462,
+  "approximate_null_skill": 0.0193,
+  "per_screen": {
+   "hepg2": 0.351286,
+   "jurkat": 0.304882,
+   "k562_gw": 0.131245,
+   "rpe1": 0.315457
+  },
+  "repeats_rq5": 1,
+  "skill_with_the_prior_rq5_standard": 0.275717
+ },
+ "overlap": {
+  "in_all_four": 578,
+  "in_more_than_one_screen": 1638,
+  "largest_pair": 1051,
+  "pairwise": {
+   "hepg2|jurkat": 850,
+   "k562_gw|hepg2": 875,
+   "k562_gw|jurkat": 1051,
+   "rpe1|hepg2": 902,
+   "rpe1|jurkat": 966,
+   "rpe1|k562_gw": 1038
+  },
+  "per_screen": {
+   "hepg2": 1140,
+   "jurkat": 1275,
+   "k562_gw": 1911,
+   "rpe1": 1462
+  },
+  "rows": 5788,
+  "share_of_union_in_more_than_one": 0.6777,
+  "smallest_pair": 850,
+  "union": 2417
+ },
+ "produced": "after the results, from the files the registered analysis wrote",
+ "secondary": {
+  "dropped": 5,
+  "planned": 16,
+  "ran": 11
+ },
+ "seconds": 0
+}

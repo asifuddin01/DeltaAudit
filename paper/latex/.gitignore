@@ -1,0 +1,12 @@
+# paper/build.py copies the figures here from paper/figures/out; LaTeX writes the rest
+figures/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.xdv
+*.synctex.gz
+main.pdf

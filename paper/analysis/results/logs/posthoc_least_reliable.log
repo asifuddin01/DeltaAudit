@@ -1,0 +1,13 @@
+context loaded (89 s)
+{
+ "left_out": "jurkat",
+ "reproduced": {
+  "theta1": true,
+  "B": true,
+  "theta2": true,
+  "theta3": true,
+  "theta4": true
+ },
+ "file": "paper/analysis/results/secondary/posthoc_least_reliable.json"
+}
+# exit 0 | 2026-12-13 23:56:41 +0600

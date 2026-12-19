@@ -206,7 +206,7 @@
   "status": "Crossref",
   "type": "journal-article",
   "title": "Predicting transcriptional outcomes of novel multigene perturbations with GEARS",
-  "year": "2023",
+  "year": "2024",
   "authors": [
    "Yusuf Roohani",
    "Kexin Huang",
@@ -519,7 +519,8 @@
   ],
   "venue": "arXiv preprint arXiv:2606.24940",
   "volume": "",
-  "pages": ""
+  "pages": "",
+  "note": "Preprint; published as Proc. ACM-BCB '26, 1-6, doi:10.1145/3807503.3820871"
  },
  "perturbgraph2026": {
   "id": "10.64898/2026.03.23.713780",
@@ -682,7 +683,7 @@
   "status": "Crossref",
   "type": "journal-article",
   "title": "Systema: a framework for evaluating genetic perturbation response prediction beyond systematic variation",
-  "year": "2025",
+  "year": "2026",
   "authors": [
    "Ramon Viñas Torné",
    "Maciej Wiatrak",
@@ -872,7 +873,7 @@
   "status": "Crossref",
   "type": "journal-article",
   "title": "Benchmarking algorithms for generalizable single-cell perturbation response prediction",
-  "year": "2025",
+  "year": "2026",
   "authors": [
    "Zhiting Wei",
    "Yiheng Wang",
@@ -1831,7 +1832,7 @@
    "Ruzicka",
    "Westerfield"
   ],
-  "venue": "GENETICS",
+  "venue": "Genetics",
   "volume": "224",
   "pages": "iyad031"
  },
@@ -1936,7 +1937,7 @@
   "status": "Crossref",
   "type": "book-chapter",
   "title": "Gene Ontology: Pitfalls, Biases, and Remedies",
-  "year": "2016",
+  "year": "2017",
   "authors": [
    "Pascale Gaudet",
    "Christophe Dessimoz"
@@ -3086,9 +3087,9 @@
    "Verspoor",
    "Ben-Hur"
   ],
-  "venue": "Gigascience",
+  "venue": "GigaScience",
   "volume": "4",
-  "pages": "s13742-015-0082-5"
+  "pages": "41"
  },
  "pavlidis2012f1000": {
   "id": "10.12688/f1000research.1-14.v1",
@@ -3421,7 +3422,7 @@
   "status": "Crossref",
   "type": "journal-article",
   "title": "The STRING database in 2023: protein–protein association networks and functional enrichment analyses for any sequenced genome of interest",
-  "year": "2022",
+  "year": "2023",
   "authors": [
    "Damian Szklarczyk",
    "Rebecca Kirsch",
@@ -3461,7 +3462,7 @@
   "status": "Crossref",
   "type": "journal-article",
   "title": "CORUM: the comprehensive resource of mammalian protein complexes–2022",
-  "year": "2022",
+  "year": "2023",
   "authors": [
    "George Tsitsiridis",
    "Ralph Steinkamp",
@@ -3491,7 +3492,7 @@
   "status": "Crossref",
   "type": "journal-article",
   "title": "CORUM: the comprehensive resource of mammalian protein complexes—2019",
-  "year": "2018",
+  "year": "2019",
   "authors": [
    "Madalina Giurgiu",
    "Julian Reinhard",
@@ -4320,7 +4321,7 @@
   "id": "10.1111/ecog.02881",
   "status": "Crossref",
   "type": "journal-article",
-  "title": "Cross‐validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure",
+  "title": "Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure",
   "year": "2017",
   "authors": [
    "David R. Roberts",
@@ -4328,9 +4329,9 @@
    "Simone Ciuti",
    "Mark S. Boyce",
    "Jane Elith",
-   "Gurutzeta Guillera‐Arroita",
+   "Gurutzeta Guillera-Arroita",
    "Severin Hauenstein",
-   "José J. Lahoz‐Monfort",
+   "José J. Lahoz-Monfort",
    "Boris Schröder",
    "Wilfried Thuiller",
    "David I. Warton",
@@ -4344,9 +4345,9 @@
    "Ciuti",
    "Boyce",
    "Elith",
-   "Guillera‐Arroita",
+   "Guillera-Arroita",
    "Hauenstein",
-   "Lahoz‐Monfort",
+   "Lahoz-Monfort",
    "Schröder",
    "Thuiller",
    "Warton",
@@ -4501,5 +4502,38 @@
   "venue": "Science Advances",
   "volume": "10",
   "pages": "eadk3452"
+ },
+ "holm1979": {
+  "id": "",
+  "status": "manual",
+  "type": "journal-article",
+  "title": "A simple sequentially rejective multiple test procedure",
+  "year": "1979",
+  "authors": [
+   "Sture Holm"
+  ],
+  "families": [
+   "Holm"
+  ],
+  "venue": "Scandinavian Journal of Statistics",
+  "volume": "6",
+  "pages": "65-70"
+ },
+ "deltaaudit2026": {
+  "id": "10.5281/zenodo.24759526",
+  "status": "Zenodo",
+  "type": "software",
+  "title": "DeltaAudit: What the metric hides: predicting unseen gene knockdowns",
+  "year": "2026",
+  "authors": [
+   "Md. Asif Uddin"
+  ],
+  "families": [
+   "Uddin"
+  ],
+  "venue": "Zenodo",
+  "volume": "",
+  "pages": "",
+  "note": "Software, version v1.1.0"
  }
 }

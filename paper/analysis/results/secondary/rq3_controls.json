@@ -1,0 +1,133 @@
+{
+ "block_placebos": {
+  "ci95": [
+   -0.002777,
+   0.001078
+  ],
+  "estimate": -0.000804,
+  "per_screen": {
+   "hepg2": -0.002481,
+   "jurkat": 0.003229,
+   "k562_gw": 0.001701,
+   "rpe1": -0.005665
+  },
+  "screens": [
+   "rpe1",
+   "k562_gw",
+   "hepg2",
+   "jurkat"
+  ]
+ },
+ "cut": false,
+ "primary": {
+  "calibrated": {
+   "ci95_widened": [
+    -0.003317,
+    0.002109
+   ],
+   "estimate": -0.000604,
+   "margin": 0.012823,
+   "primary_placebo_mean": 0.002569,
+   "primary_placebo_sd": 0.000992,
+   "share_of_margin": -0.047116
+  },
+  "ci95": [
+   0.000253,
+   0.003751
+  ],
+  "estimate": 0.001965,
+  "per_screen": {
+   "hepg2": 0.003444,
+   "jurkat": 0.004348,
+   "k562_gw": 0.001042,
+   "rpe1": -0.000974
+  },
+  "screens": [
+   "rpe1",
+   "k562_gw",
+   "hepg2",
+   "jurkat"
+  ]
+ },
+ "same_aspect": {
+  "calibrated": {
+   "ci95_widened": [
+    -0.001622,
+    0.003813
+   ],
+   "estimate": 0.001096,
+   "margin": 0.012823,
+   "primary_placebo_mean": 0.002569,
+   "primary_placebo_sd": 0.000992,
+   "share_of_margin": 0.085435
+  },
+  "ci95": [
+   0.001892,
+   0.005432
+  ],
+  "estimate": 0.003665,
+  "per_screen": {
+   "hepg2": 0.00488,
+   "jurkat": 0.00522,
+   "k562_gw": 0.003066,
+   "rpe1": 0.001493
+  },
+  "screens": [
+   "rpe1",
+   "k562_gw",
+   "hepg2",
+   "jurkat"
+  ],
+  "substitutes_of_another_aspect": {
+   "hepg2": 3850,
+   "jurkat": 4700,
+   "k562_gw": 6000,
+   "rpe1": 4745
+  }
+ },
+ "seconds": 4823,
+ "settings": {
+  "boot": 10000,
+  "draws": 10,
+  "null": 10,
+  "p_null": 3,
+  "pc8_reps": 5,
+  "placebo_graphs": 10,
+  "pred_draws": 5,
+  "pred_rq1_repeats": 2,
+  "repeats": 5,
+  "repeats_rq1": 20,
+  "theta1_repeats": 5,
+  "thin_repeats": 2
+ },
+ "unmatched": {
+  "calibrated": {
+   "ci95_widened": [
+    -0.001616,
+    0.00413
+   ],
+   "estimate": 0.001257,
+   "margin": 0.012823,
+   "primary_placebo_mean": 0.002569,
+   "primary_placebo_sd": 0.000992,
+   "share_of_margin": 0.098043
+  },
+  "ci95": [
+   0.001902,
+   0.005933
+  ],
+  "estimate": 0.003826,
+  "per_screen": {
+   "hepg2": 0.004081,
+   "jurkat": 0.008795,
+   "k562_gw": 0.00345,
+   "rpe1": -0.00102
+  },
+  "screens": [
+   "rpe1",
+   "k562_gw",
+   "hepg2",
+   "jurkat"
+  ]
+ }
+}

@@ -138,7 +138,7 @@ def public_dates() -> dict:
 
 
 def discovery() -> dict:
-    """The discovery screen and what was fixed on it before step 1."""
+    """The design screen and what was fixed on it before step 1."""
     pilot = _json(Path("paper/analysis/pilot.json"))
     amend = sorted(Path("paper/analysis").glob("pilot_amendment_*.md"))
     controls = sorted(

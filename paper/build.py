@@ -9,6 +9,7 @@ import csv
 import json
 import math
 import re
+import shutil
 from collections import Counter
 from pathlib import Path
 from statistics import NormalDist
@@ -715,7 +716,412 @@ if (P / "src/04_addendum.md").exists():
     CTX["s4"] = stage4()
 
 
+# Stage 5: the manuscript, rendered only once its source exists. It reads the outcome files: the primary
+# run (checked against the hash that its log printed), the eleven secondary items and the post-hoc check.
+RES = P / "analysis/results"
+SECONDARY_ITEMS = ("from_primary", "corum", "rq3_controls", "rq2_versions", "cluster_disjoint", "thinning",
+                   "settings", "metrics", "predictors", "pc8_screens", "rq5")  # fmt: skip
+SETTINGS = ("k=5", "k=10", "k=50", "tau=0", "tau=0.05", "tau=0.2", "propagated")
+
+
+def _npy(path: Path, key: str) -> list[float]:
+    """A one-dimensional float64 array of an .npz file, read with the standard library."""
+    import sys
+    import zipfile
+    from array import array
+
+    with zipfile.ZipFile(path) as z:
+        raw = z.read(f"{key}.npy")
+    assert raw[:6] == b"\x93NUMPY" and sys.byteorder == "little", f"{path.name}: {key}"
+    size = 2 if raw[6] == 1 else 4
+    n = int.from_bytes(raw[8 : 8 + size], "little")
+    header = raw[8 + size : 8 + size + n].decode("latin1")
+    shape = re.search(r"'shape': \((\d+),\)", header)
+    assert "'descr': '<f8'" in header and "'fortran_order': False" in header and shape, f"{path.name}: {key}"  # fmt: skip
+    values = array("d", raw[8 + size + n :])
+    assert len(values) == int(shape.group(1)), f"{path.name}: {key}"
+    return list(values)
+
+
+def _quantile(v: list[float], q: float) -> float:
+    """numpy's default (linear) quantile."""
+    s = sorted(v)
+    h = (len(s) - 1) * q
+    lo = math.floor(h)
+    return s[lo] + (h - lo) * (s[min(lo + 1, len(s) - 1)] - s[lo])
+
+
+def _tenths(rel: list[float], b: list[float]) -> list[float]:
+    """Mean benefit in each tenth of reliability, as Supplementary Fig. 2c draws it."""
+    import bisect
+
+    cuts = [_quantile(rel, j * 0.1) for j in range(10)] + [_quantile(rel, 1.0)]
+    idx = [min(max(bisect.bisect_right(cuts, x) - 1, 0), 9) for x in rel]
+    return [
+        sum(v for v, k in zip(b, idx, strict=True) if k == j) / idx.count(j)
+        for j in range(10)
+    ]
+
+
+def _scored(screen: str) -> list[bool]:
+    with open(P / f"analysis/gates/G9_{screen}.tsv") as f:
+        return [row["scored"] == "True" for row in csv.DictReader(f, delimiter="\t")]
+
+
+def _inside(ci: list[float], margin: float) -> bool:
+    return -margin < ci[0] and ci[1] < margin
+
+
+def stage5() -> dict:
+    r = load("analysis/results/primary.json")
+    log = [json.loads(x) for x in (RES / "logs/primary.log").read_text().splitlines() if x.startswith("{")]  # fmt: skip
+    assert _sha(RES / "primary.json") == log[-1]["sha256"], "primary.json is not the file that the primary run wrote"  # fmt: skip
+    sec = {n: load(f"analysis/results/secondary/{n}.json") for n in SECONDARY_ITEMS}
+    assert not any(v.get("cut") for v in sec.values()), "a secondary item was cut"
+    fp, ph = sec["from_primary"], load("analysis/results/secondary/posthoc_least_reliable.json")  # fmt: skip
+    assert fp["check_against_primary"]["all_match"], "the secondary code read the primary results differently"  # fmt: skip
+    assert ph["posthoc"] and all(ph["registered_version_reproduced"].values()), "post-hoc check"  # fmt: skip
+    S, B = S4_SCREENS, r["B"]["estimate"]
+    npz = {s: RES / f"primary_{s}.npz" for s in S}
+    scored = {s: _scored(s) for s in S}
+    d: dict = {"knockdowns": sum(r["genes"].values()), "scored": sum(r["scored"].values()),
+               "hours": log[-1]["seconds"] / 3600, "rq1_lost": 1 - r["RQ1"]["retained_share"]["estimate"],
+               "r0_min": min(r["RQ1"]["r0"].values()), "r0_max": max(r["RQ1"]["r0"].values()),
+               "rq2_share": -r["RQ2"]["estimate"] / B,
+               "lacking_min": min(r["RQ1"]["genes_lacking_neighbours"].values()),
+               "lacking_max": max(r["RQ1"]["genes_lacking_neighbours"].values())}  # fmt: skip
+    early = r["RQ2"]["without_genes_lacking_early_pairs_secondary"][
+        "genes_lacking_early_pairs"
+    ]
+    d |= {"no_early_min": min(early.values()), "no_early_max": max(early.values())}
+    # benefit of each screen, the mean over its scored genes; delta times it is the screen's own margin
+    d["B_screen"] = {}
+    for s in S:
+        b = [x for x, k in zip(_npy(npz[s], "b_full"), scored[s], strict=True) if k]
+        d["B_screen"][s] = sum(b) / len(b)
+        assert abs(r["delta"] * d["B_screen"][s] - sec["pc8_screens"][s]["margin"]) < 1e-6, f"margin of {s}"  # fmt: skip
+    assert (
+        abs(sum(d["B_screen"].values()) / len(S) - B) < 1e-6
+    ), "B is the mean of the screens"
+    d["B_min"], d["B_max"] = min(d["B_screen"].values()), max(d["B_screen"].values())
+    # rank of each screen's uncalibrated RQ2 and RQ3 contrast among its own block placebos (1 = lowest)
+    d["rank"] = {}
+    for q in ("RQ2", "RQ3"):
+        pl = {s: _npy(npz[s], f"placebo_{q}") for s in r[q]["screens"]}
+        ps = r[q]["per_screen"]
+        for s, p in pl.items():
+            assert len(p) == r[q]["placebos"] and abs(sum(p) / len(p) - ps[s]["placebo_mean"]) < 1e-6, f"placebos of {q} in {s}"  # fmt: skip
+        d["rank"][q] = {
+            s: 1 + sum(x < ps[s]["uncalibrated"] for x in p) for s, p in pl.items()
+        }
+        pooled = [sum(col) / len(col) for col in zip(*pl.values(), strict=True)]
+        unc = sum(ps[s]["uncalibrated"] for s in pl) / len(pl)
+        assert 1 + sum(x < unc for x in pooled) == r[q]["rank_among_placebos"], f"pooled rank of {q}"  # fmt: skip
+    margin = {s: sec["pc8_screens"][s]["margin"] for s in S}
+    d["k562_margin"] = margin["k562_gw"]
+    d["rq3_inside"] = [
+        s for s in S if _inside(r["RQ3"]["per_screen"][s]["ci95"], margin[s])
+    ]
+    # PC8 at each screen's own size: which plantings moved the contrast beyond the margin
+    pc8, configs = sec["pc8_screens"], (
+        "new:1",
+        "new:3",
+        "new:10",
+        "copied:3",
+        "copied:10",
+    )
+    d["pc8_beyond"] = {q: {s: [c for c in configs if pc8[s][q][c]["beyond_margin"]] for s in S} for q in ("RQ2", "RQ3")}  # fmt: skip
+    strongest = {s: min(pc8[s]["RQ2"][c]["mean_planted_minus_placebo_mean"] for c in configs) for s in S}  # fmt: skip
+    share = [r["RQ2"]["per_screen"][s]["estimate"] / strongest[s] for s in S if r["RQ2"]["per_screen"][s]["estimate"] < 0]  # fmt: skip
+    d["rq2_of_planted_min"], d["rq2_of_planted_max"] = min(share), max(share)
+    rv = sec["rq2_versions"]["per_screen"]
+    d["sd_pairs_min"] = min(rv[s]["second_dating_pairs_removed"] for s in S)
+    d["sd_pairs_max"] = max(rv[s]["second_dating_pairs_removed"] for s in S)
+    g10 = {s: CTX["s4"][s]["g10"] for s in S}
+    for q in ("RQ2", "RQ3"):
+        d[f"{q}_pairs_min"] = min(g10[s][q]["pairs_removed"] for s in S)
+        d[f"{q}_pairs_max"] = max(g10[s][q]["pairs_removed"] for s in S)
+        d[f"{q}_genes_min"] = min(
+            g10[s][q]["genes_losing_a_term"] / r["genes"][s] for s in S
+        )
+        d[f"{q}_genes_max"] = max(
+            g10[s][q]["genes_losing_a_term"] / r["genes"][s] for s in S
+        )
+    d["own_paper_pairs"] = sum(rv[s]["own_papers_pairs_removed"] for s in S)
+    # the secondary versions of B, theta1 and theta3 (Figs 5 and 6)
+    st, me, pr = sec["settings"], sec["metrics"], sec["predictors"]
+    t1 = {"corum": sec["corum"]["theta1"]} | {k: st[k]["theta1"] for k in SETTINGS}
+    t1 |= {k: me[k]["theta1"] for k in ("top20", "component_removed", "retrieval")}
+    t1 |= {k: pr[k]["theta1"] for k in ("P1", "P2")}
+    t1 |= {k: fp[k]["theta1"] for k in ("reliability_weighted", "attenuation_corrected", "without_least_reliable_screen")}  # fmt: skip
+    same_units = {k: v for k, v in t1.items() if k not in ("top20", "component_removed", "retrieval")}  # fmt: skip
+    d["t1"] = {"n": len(t1), "positive": sum(v["estimate"] > 0 for v in t1.values()),
+               "ci_above": sum(v["ci95"][0] > 0 for v in t1.values()), "ci_below": sum(v["ci95"][1] < 0 for v in t1.values()),
+               "top3": sorted(same_units, key=lambda k: -same_units[k]["estimate"])[:3],
+               "lowest": min(same_units, key=lambda k: same_units[k]["estimate"])}  # fmt: skip
+    bv = [st[k]["B"] for k in SETTINGS] + [
+        me[k]["B"] for k in ("top20", "component_removed", "retrieval")
+    ]
+    bv += [pr[k]["B"] for k in ("P1", "P2")] + [fp[k]["B"] for k in ("reliability_weighted", "attenuation_corrected", "without_least_reliable_screen")]  # fmt: skip
+    d["B_versions"], d["B_versions_above"] = len(bv), sum(v["ci95"][0] > 0 for v in bv)
+    rc = sec["rq3_controls"]
+    t3 = {k: rc[k]["calibrated"]["ci95_widened"] for k in ("same_aspect", "unmatched")}
+    t3 |= {"block_placebos": rc["block_placebos"]["ci95"], "cluster_disjoint": sec["cluster_disjoint"]["theta3"]["calibrated"]["ci95_widened"]}  # fmt: skip
+    t3 |= {k: st[k]["theta3"]["calibrated"]["ci95_widened"] for k in SETTINGS}
+    t3 |= {k: pr[k]["theta3"]["calibrated"]["ci95_widened"] for k in ("P1", "P2")}
+    t3["without_least_reliable_screen"] = fp["without_least_reliable_screen"]["theta3"][
+        "ci95"
+    ]
+    d["t3"] = {"n": len(t3), "inside": sum(_inside(v, r["RQ3"]["margin"]) for v in t3.values()),
+               "outside": [k for k, v in t3.items() if not _inside(v, r["RQ3"]["margin"])]}  # fmt: skip
+    # RQ4: the secondary versions of theta4, and how many of their intervals exclude zero
+    t4 = {k: fp["RQ4"][k] for k in fp["RQ4"]} | {k: st[k]["theta4"] for k in SETTINGS}
+    t4 |= {k: pr[k]["theta4"] for k in ("P1", "P2")}
+    t4 |= {k: me[k]["theta4"] for k in ("top20", "component_removed", "retrieval")}
+    t4 |= {"cluster_disjoint": sec["cluster_disjoint"]["theta4"],
+           "without_least_reliable_screen": fp["without_least_reliable_screen"]["theta4"]}  # fmt: skip
+    d["t4"] = {"n": len(t4), "excludes_zero": sum(v["ci95"][0] > 0 or v["ci95"][1] < 0 for v in t4.values()),
+               "above": sum(v["ci95"][0] > 0 for v in t4.values())}  # fmt: skip
+    # within-gene thinning: the share of the compared genes left with no training neighbour at one term (Fig. 7c)
+    th = sec["thinning"]
+    for tag, key in (("0.1", "fallback1_tau01"), ("0", "fallback1_tau0")):
+        num = den = 0.0
+        for s in S:
+            terms = [round(2**v - 1) for v in _npy(npz[s], "x")]
+            fb = _npy(RES / f"secondary/thinning_{s}_tau{tag}.npz", "fallback_1")
+            m = [k and t > 1 for k, t in zip(scored[s], terms, strict=True)]
+            lvl = th[f"tau={tag}"]["1"]
+            assert (
+                sum(m) == lvl["genes_compared"][s]
+            ), f"thinning: genes compared in {s}"
+            assert abs(sum(f for f, k in zip(fb, scored[s], strict=True) if k) - lvl["fallback_thinned"][s]) < 1e-6, f"thinning: fallback in {s}"  # fmt: skip
+            num, den = num + sum(f for f, k in zip(fb, m, strict=True) if k), den + sum(
+                m
+            )
+        d[key] = num / den
+    # RQ5: the order of the methods under each evaluation
+    q5 = sec["rq5"]
+    so, ro = q5["standard"]["order"], q5["restricted"]["order"]
+    pairs = [(a, b) for i, a in enumerate(so) for b in so[i + 1 :]]
+    d["rq5_pairs"], d["rq5_changed"] = len(pairs), [p for p in pairs if ro.index(p[0]) > ro.index(p[1])]  # fmt: skip
+    d["rq5_spearman"] = 1 - 6 * sum((so.index(m) - ro.index(m)) ** 2 for m in so) / (len(so) * (len(so) ** 2 - 1))  # fmt: skip
+    drop = {m: 1 - q5["restricted"][m]["estimate"] / q5["standard"][m]["estimate"] for m in ("na", "kr", "p2")}  # fmt: skip
+    d["rq5_drop"], d["rq5_drop_min"], d["rq5_drop_max"] = drop, min(drop.values()), max(drop.values())  # fmt: skip
+    # reliability: the benefit of the most and least reliable tenth of each screen's scored genes
+    d["rel_higher"] = []
+    for s in S:
+        rel = _npy(RES / f"secondary/from_primary_{s}.npz", "reliability")
+        b = _npy(npz[s], "b_full")
+        m = _tenths(
+            [x for x, k in zip(rel, scored[s], strict=True) if k],
+            [x for x, k in zip(b, scored[s], strict=True) if k],
+        )
+        if m[-1] > m[0]:
+            d["rel_higher"].append(s)
+    d["rq4_ci_share"] = max(abs(c) for c in r["RQ4"]["ci95"]) / B
+    d["g10_matched_gap_max"] = max(
+        g10[s]["RQ2"]["matched_removal_sensitivity"]["relative_gap"] for s in S
+    )
+    # papers behind each restriction (plan section 3.13), a registered reporting item produced late
+    pp = load("analysis/results/secondary/papers_per_restriction.json")
+    assert (
+        pp["sizes_equal_gate_G10"] and not pp["outcomes_read"]
+    ), "papers per restriction"
+    q2, q3 = pp["RQ2"]["per_screen"], pp["RQ3"]["per_screen"]
+    d["pp"] = {"rq2_papers_min": min(q2[s]["papers"] for s in S), "rq2_papers_max": max(q2[s]["papers"] for s in S),
+               "rq3_papers_min": min(q3[s]["papers"] for s in S), "rq3_papers_max": max(q3[s]["papers"] for s in S),
+               "rq2_largest_max": max(q2[s]["share_of_largest"] for s in S),
+               "rq3_largest_max": max(q3[s]["share_of_largest"] for s in S),
+               "largest_max": max(v["share_of_largest"] for qq in (q2, q3) for v in qq.values()),
+               "rq2_nopaper_min": min(q2[s]["pairs_without_a_paper"] / q2[s]["pairs"] for s in S),
+               "rq2_nopaper_max": max(q2[s]["pairs_without_a_paper"] / q2[s]["pairs"] for s in S),
+               "rq2_other_min": min(q2[s]["share_of_largest_other_reference"] for s in S),
+               "rq2_other_max": max(q2[s]["share_of_largest_other_reference"] for s in S),
+               "rq2_other_iea": all(set(q2[s]["largest_other_reference_codes"]) == {"IEA"} for s in S),
+               "rq3_nopaper": sum(q3[s]["pairs_without_a_paper"] for s in S)}  # fmt: skip
+    # the provenance card (plan section 3.12, Supplementary Data 1), a registered reporting item produced
+    # late: made from the logged primary output, its screens' benefits are the ones above
+    card = load("analysis/results/provenance_card.json")
+    assert (
+        card["code"]["primary_json_sha256"] == log[-1]["sha256"]
+    ), "card: primary output"
+    assert all(abs(card["screens"][s]["results"]["B"] - d["B_screen"][s]) < 1e-6 for s in S), "card: B"  # fmt: skip
+    rows = (RES / "provenance_card_genes.tsv").read_text().splitlines()
+    assert len(rows) - 1 == sum(
+        r["genes"].values()
+    ), "card: one row per gene of each screen"
+    d["card_rows"] = len(rows) - 1
+    # figures the manuscript reports that no result file held (reporting_extras.py, 2026-12-19)
+    ex = load("analysis/results/reporting_extras.json")
+    assert ex["overlap"]["per_screen"] == r["genes"], "extras: gene lists"
+    assert all(abs(ex["benefit_per_screen"][s] - d["B_screen"][s]) < 1e-6 for s in S), "extras: B"  # fmt: skip
+    assert ex["secondary"]["ran"] == len(SECONDARY_ITEMS), "extras: secondary items"
+    d["ex"] = ex
+    # the reproduction from a clean copy (plan section 3.15), written by compare_reproduction.py when
+    # the reproduction run ends. Absent until it has run, so the manuscript reports it only then.
+    if (RES / "reproduction.json").exists():
+        rp = load("analysis/results/reproduction.json")
+        assert rp["primary_json_sha256"]["project"] == log[-1]["sha256"], "reproduction: the project's own primary output"  # fmt: skip
+        same = ("identical", "within_tolerance")
+        d["repro"] = rp | {
+            "commit_short": rp["commit"][:7],
+            "files_same": sum(v["status"] in same for v in rp["result_files"].values()),
+            "files_total": len(rp["result_files"]),
+            "gates_same": sum(v["status"] in same for v in rp["gate_files_rewritten"].values()),  # fmt: skip
+            "gates_total": len(rp["gate_files_rewritten"]),
+            "steps": len(rp["step_exit_codes"]),
+            "tests_passed": int(re.match(r"(\d+) passed", rp["tests"] or "").group(1)),
+        }
+        assert d["repro"]["files_same"] == d["repro"]["files_total"], "reproduction: a result file differs"  # fmt: skip
+        assert d["repro"]["gates_same"] == d["repro"]["gates_total"], "reproduction: a gate file differs"  # fmt: skip
+        assert rp["primary_json_identical"], "reproduction: the primary output differs"
+    # the share of the benefit lost under cluster hold-out, with the interval of the retained share
+    rs = r["RQ1"]["retained_share"]
+    d |= {"rq1_lost_lo": 1 - rs["ci95"][1], "rq1_lost_hi": 1 - rs["ci95"][0]}
+    # K562's own time contrast against its own margin (the pooled estimate hides it)
+    k = "k562_gw"
+    d["k562_theta2_margins"] = abs(r["RQ2"]["per_screen"][k]["estimate"]) / sec["pc8_screens"][k]["margin"]  # fmt: skip
+    d["rq2_pooled_margins"] = abs(r["RQ2"]["estimate"]) / r["RQ2"]["margin"]
+    d["rq2_margin_times_delta"] = (
+        r["RQ2"]["smallest_margin_declaring_equivalence"] / r["delta"]
+    )
+    assert (
+        d["k562_theta2_margins"] > d["rq2_pooled_margins"]
+    ), "K562's own contrast is the larger"
+    return {"r": r, "sec": sec, "ph": ph, "d": d}
+
+
+def check_results(x: dict) -> None:
+    """Sentences of the manuscript that a changed result would make false."""
+    r, sec, ph, d = x["r"], x["sec"], x["ph"], x["d"]
+    fp, rv, S = sec["from_primary"], sec["rq2_versions"], S4_SCREENS
+    ps = {q: r[q]["per_screen"] for q in ("RQ1", "RQ2", "RQ3", "RQ4")}
+    assert (
+        CTX["audit"]["restricts_date"] == 0
+    ), "audit: no paper restricts its knowledge by date"
+    assert r["family"] == {"RQ1": True, "RQ2": False, "RQ3": True, "RQ4": True} and r["B"]["simultaneous"][0] > 0, "family, B"  # fmt: skip
+    assert min(d["B_screen"], key=d["B_screen"].get) == "k562_gw" and max(d["B_screen"], key=d["B_screen"].get) == "hepg2", "B per screen"  # fmt: skip
+    assert d["B_versions_above"] == d["B_versions"], "B: every version above zero"
+    # RQ1
+    q = r["RQ1"]
+    assert (
+        q["decision"] == "undecided" and q["ci95"][0] > 0 > q["simultaneous"][0]
+    ), "RQ1: undecided"
+    assert r["holm_for_comparison"]["RQ1"] < 0.05, "RQ1: Holm would reject"
+    assert all(
+        v["estimate"] > 0 for v in ps["RQ1"].values()
+    ), "RQ1: positive in every screen"
+    assert [s for s in S if ps["RQ1"][s]["ci95"][0] > 0] == ["k562_gw", "jurkat"], "RQ1: per-screen intervals"  # fmt: skip
+    rs = fp["retained_share_rq1"]
+    assert [s for s in S if rs[s]["estimate"] > rs[s]["r0"]] == ["k562_gw"], "RQ1: retained share against r0"  # fmt: skip
+    assert (
+        d["t1"]["positive"] == d["t1"]["n"] and d["t1"]["ci_below"] == 0
+    ), "RQ1: versions"
+    assert d["t1"]["top3"] == ["corum", "P1", "P2"] and d["t1"]["lowest"] == "tau=0.2", "RQ1: largest and smallest versions"  # fmt: skip
+    # RQ2: estimate only
+    q = r["RQ2"]
+    assert (
+        not q["in_family"]
+        and q["decision"] == "undecided"
+        and q["rank_among_placebos"] == 1
+    ), "RQ2"
+    assert (
+        q["ci95"][1] < 0 and q["simultaneous"][1] < 0 and q["estimate"] < -q["margin"]
+    ), "RQ2 intervals"
+    assert q["simultaneous_plus_margin"][1] > 0 and q["simultaneous_minus_margin"][1] < 0, "RQ2: neither inside nor below"  # fmt: skip
+    assert d["rank"]["RQ2"] == {
+        "rpe1": 1,
+        "k562_gw": 1,
+        "hepg2": 1,
+        "jurkat": 21,
+    }, "RQ2: ranks per screen"
+    assert [s for s in S if ps["RQ2"][s]["ci95"][1] < 0] == ["rpe1", "k562_gw", "hepg2"] and ps["RQ2"]["jurkat"]["estimate"] > 0, "RQ2 per screen"  # fmt: skip
+    assert all(d["pc8_beyond"]["RQ2"][s] == ["new:1", "new:3", "new:10", "copied:3", "copied:10"] for s in S), "PC8 RQ2"  # fmt: skip
+    g = fp["theta2_by_date_group"]
+    assert g["replogle"]["decision"] == "below" and g["nadig"]["decision"] == "undecided", "RQ2 date groups"  # fmt: skip
+    v21 = rv["dated_2021"]
+    a, b = (
+        v21["calibrated"]["estimate"],
+        v21["registered_dating_same_screens"]["calibrated"]["estimate"],
+    )
+    assert a < b < 0 and abs(a - g["replogle"]["estimate"]) < abs(a - g["nadig"]["estimate"]), "RQ2 dated 2021"  # fmt: skip
+    assert v21["estimate"] < v21["registered_dating_same_screens"]["estimate"] < 0, "RQ2 dated 2021, uncalibrated"  # fmt: skip
+    assert (
+        rv["second_dating"]["ci95"][0] < 0 < rv["second_dating"]["ci95"][1]
+    ), "RQ2 second dating"
+    assert not any(CTX["s4"][s]["g10"]["RQ2"]["matched_removal_sensitivity"]["within"] for s in S), "G10: the matched removal fails"  # fmt: skip
+    assert d["own_paper_pairs"] == 0 and rv["U_own_papers_removed"]["estimate"] == rv["U_registered"]["estimate"], "own papers"  # fmt: skip
+    # RQ3
+    q = r["RQ3"]
+    assert q["decision"] == "inside" and q["claim"].startswith("H3") and _inside(q["simultaneous"], q["margin"]), "RQ3"  # fmt: skip
+    assert d["rq3_inside"] == [
+        "rpe1",
+        "hepg2",
+        "jurkat",
+    ], "RQ3: inside each screen's margin"
+    k = ps["RQ3"]["k562_gw"]["ci95"]
+    assert k[0] > -d["k562_margin"] and k[1] > d["k562_margin"], "RQ3: K562 past its margin on the positive side"  # fmt: skip
+    assert d["t3"]["outside"] == ["propagated"], "RQ3: versions"
+    prop = sec["settings"]["propagated"]["theta3"]["calibrated"]
+    assert prop["estimate"] > 0 and prop["ci95_widened"][1] > q["margin"] > prop["ci95_widened"][0], "RQ3 propagated"  # fmt: skip
+    pc8 = d["pc8_beyond"]["RQ3"]
+    assert len(pc8["rpe1"]) == len(pc8["k562_gw"]) == 5 and pc8["hepg2"] == pc8["jurkat"] == ["copied:3"], "PC8 RQ3"  # fmt: skip
+    # RQ4
+    q = r["RQ4"]
+    assert (
+        q["decision"] == "undecided" and q["claim"] == "no detectable dependence"
+    ), "RQ4"
+    assert [s for s in S if ps["RQ4"][s]["estimate"] > 0] == ["rpe1"], "RQ4 per screen"
+    f4 = fp["RQ4"]
+    assert f4["unadjusted"]["ci95"][0] < 0 < f4["unadjusted"]["ci95"][1] and f4["x_counted_in_pre_screen_release"]["ci95"][0] < 0, "RQ4 versions"  # fmt: skip
+    assert f4["adjusted_also_for_closeness"]["ci95"][0] > 0 and sec["predictors"]["P1"]["theta4"]["ci95"][0] > 0, "RQ4: closeness, P1"  # fmt: skip
+    assert CTX["g"]["datasets"]["replogle_k562"]["attention"]["spearman_terms_vs_max_jaccard"] < 0, "RQ4: terms against closeness"  # fmt: skip
+    for tau in ("tau=0", "tau=0.1"):
+        est = [sec["thinning"][tau][str(n)]["estimate"] for n in (1, 2, 4, 8, 16, 32)]
+        assert all(e < 0 for e in est) and est == sorted(est), f"thinning {tau}: a loss at every level, largest at one term"  # fmt: skip
+    # RQ5
+    assert d["rq5_changed"] == [("na", "p2")] and sec["rq5"]["standard"]["order"][0] == sec["rq5"]["restricted"]["order"][0] == "kr", "RQ5"  # fmt: skip
+    assert min(d["rq5_drop"], key=d["rq5_drop"].get) == "kr" and max(d["rq5_drop"], key=d["rq5_drop"].get) == "na", "RQ5 drops"  # fmt: skip
+    # reliability and the post-hoc check
+    pb, sh = ph["rule_of_the_secondary_plan"]["median_reliability"], ph["rule_of_G7_as_registered"]["median_reliability"]  # fmt: skip
+    assert all(
+        pb[s] > sh[s] for s in ("hepg2", "jurkat")
+    ), "reliability: pseudobulk above split-half"
+    assert ph["rule_of_the_secondary_plan"]["screen_left_out"] == "k562_gw" and ph["without"]["screen_left_out"] == "jurkat", "least reliable"  # fmt: skip
+    w = ph["without"]
+    assert w["B"]["ci95"][0] > 0 and w["theta1"]["ci95"][0] > 0 and w["theta2"]["ci95"][1] < 0 and w["theta3"]["decision"] == "inside", "post hoc"  # fmt: skip
+    assert w["theta4"]["ci95"][0] < 0 < w["theta4"]["ci95"][1] and r["RQ4"]["ci95"][0] < 0 < r["RQ4"]["ci95"][1], "post hoc: theta4"  # fmt: skip
+    assert d["rel_higher"] == [
+        "rpe1",
+        "hepg2",
+        "jurkat",
+    ], "benefit rises with reliability except in K562"
+    # papers behind the restrictions: many papers, none large; RQ2's largest reference without a paper
+    # is electronic annotation; every RQ3 pair has a paper
+    pp = d["pp"]
+    assert pp["largest_max"] < 0.05 and pp["rq2_papers_min"] > 100 and pp["rq3_papers_min"] > 100, "papers"  # fmt: skip
+    assert pp["rq2_other_iea"] and pp["rq3_nopaper"] == 0 and 0.4 < pp["rq2_nopaper_min"] and pp["rq2_nopaper_max"] < 0.6, "papers: references without one"  # fmt: skip
+    # the screens share most of their genes, which is why one bootstrap draw is applied across them;
+    # both matched controls passed gate G10 with room; the null term of B is small beside B
+    ex = d["ex"]
+    assert ex["overlap"]["in_more_than_one_screen"] > ex["overlap"]["union"] / 2, "overlap: most genes shared"  # fmt: skip
+    assert max(ex["g10"][q]["largest"] for q in ("RQ2", "RQ3")) < 0.05, "G10 balance"
+    assert 0 < ex["null_skill"]["approximate_null_skill"] < 0.1 * r["B"]["estimate"] + 0.01, "null skill small"  # fmt: skip
+    assert ex["secondary"]["planned"] == ex["secondary"]["ran"] + ex["secondary"]["dropped"], "secondary total"  # fmt: skip
+
+
+if any((P / "src" / n).exists() for n in ("05_manuscript.md", "05_manuscript.tex")):
+    CTX["res"] = stage5()
+    check_results(CTX["res"])
+
+
 check_claims()
+
+
+# The manuscript is rendered with minus signs and with citations that carry no reading level in the text;
+# its reference list keeps them.
+MANUSCRIPT = ("05_manuscript.md",)
+STYLE: dict = {"minus": False, "levels": True, "family_first": False, "suffix": None}
 
 
 def number(m: re.Match) -> str:
@@ -724,7 +1130,12 @@ def number(m: re.Match) -> str:
     for part in path.split("."):
         part = part.replace("~", ".")
         v = v[int(part)] if isinstance(v, list) else v[part]
-    return format(v, spec) if spec else str(v)
+    out = format(v, spec) if spec else str(v)
+    return (
+        out.replace("-", "\u2212")
+        if STYLE["minus"] and isinstance(v, (int, float))
+        else out
+    )
 
 
 def family(key: str) -> str:
@@ -752,7 +1163,8 @@ for _lab in {_label(k) for k in REFS}:
 
 
 def year(key: str) -> str:
-    return REFS[key]["year"] + SUFFIX.get(key, "")
+    suffix = SUFFIX if STYLE["suffix"] is None else STYLE["suffix"]
+    return REFS[key]["year"] + suffix.get(key, "")
 
 
 def level(key: str) -> str:
@@ -763,10 +1175,33 @@ def preprint(r: dict) -> bool:
     return r["id"].startswith("arXiv") or r.get("type") == "posted-content"
 
 
+def _cited_name(key: str, i: int) -> str:
+    """'Family, I. I.' for the manuscript's reference list; a group author stays as it is."""
+    r = REFS[key]
+    name = r["authors"][i]
+    fams = r.get("families") or []
+    if i == 0 and key in FAMILY:
+        fam = FAMILY[key]
+    elif i < len(fams):
+        fam = fams[i]
+    else:
+        fam = name.split()[-1]
+    given = name[: -len(fam)].strip() if name.endswith(fam) else ""
+    if not given:
+        return fam
+    words = given.replace(".", " ").split()
+    initials = " ".join("-".join(p[0] + "." for p in w.split("-") if p) for w in words)
+    return f"{fam}, {initials}"
+
+
 def entry(key: str) -> str:
     r = REFS[key]
     au = r["authors"]
-    names = ", ".join(au[:6]) + (" et al." if len(au) > 6 else "")
+    if STYLE["family_first"]:  # the manuscript: family names first, with initials
+        shown = [_cited_name(key, i) for i in range(min(6, len(au)))]
+    else:
+        shown = au[:6]
+    names = ", ".join(shown) + (" et al." if len(au) > 6 else "")
     link = (
         f"https://arxiv.org/abs/{r['id'][6:]}"
         if r["id"].startswith("arXiv")
@@ -778,36 +1213,287 @@ def entry(key: str) -> str:
     return f"- {names} ({year(key)}). {r['title'].rstrip('.')}. *{r['venue']}*{vol}{pages}.{tag} <{link}> [{level(key)}]"
 
 
+FIG = re.compile(r"\{\{(s?fig):([a-z0-9_]+)\}\}")
+LEGEND = re.compile(r"\*\*(?:Supplementary )?Figure \{\{(s?fig):([a-z0-9_]+)\}\}\.")
+
+
+def number_figures(t: str) -> str:
+    """Number the figures, and apart from them the supplementary figures, in the order of their
+    first callout in the text: {{fig:name}} and {{sfig:name}}. A figure is an image paragraph
+    followed by its legend, "**Figure {{fig:name}}. ...". It must stand after its first callout,
+    in the order of the numbers; main figures in the text, supplementary ones after the heading
+    "## Supplementary information". Callouts in legends do not set numbers."""
+    paras = t.split("\n\n")
+    first: dict[str, dict[str, int]] = {"fig": {}, "sfig": {}}
+    placed: dict[str, dict[str, int]] = {"fig": {}, "sfig": {}}
+    for i, p in enumerate(paras):
+        m = LEGEND.match(p)
+        if m:
+            kind, name = m.groups()
+            assert paras[i - 1].startswith(
+                "!["
+            ), f"{name}: the legend follows its image"
+            assert name not in placed[kind], f"{name}: placed once"
+            placed[kind][name] = i
+        elif not p.startswith("!["):
+            for kind, name in FIG.findall(p):
+                first[kind].setdefault(name, i)
+    supp = paras.index("## Supplementary information")
+    num: dict[str, dict[str, int]] = {}
+    for kind, order in first.items():
+        assert set(order) == set(
+            placed[kind]
+        ), f"{kind}: every figure cited in the text"
+        assert sorted(placed[kind], key=placed[kind].get) == list(
+            order
+        ), f"{kind}: in callout order"
+        for name, at in order.items():
+            assert placed[kind][name] > at, f"{name}: after its first callout"
+            assert (placed[kind][name] > supp) == (
+                kind == "sfig"
+            ), f"{name}: main or supplement"
+        num[kind] = {name: n for n, name in enumerate(order, 1)}
+    assert all(
+        name in num[kind] for kind, name in FIG.findall(t)
+    ), "every callout is a figure"
+    return FIG.sub(lambda m: str(num[m.group(1)][m.group(2)]), t)
+
+
 def render(src: Path) -> str:
-    t = re.sub(r"<<([^>]+)>>", number, src.read_text())
+    manuscript = src.name in MANUSCRIPT
+    STYLE.update(
+        minus=manuscript, levels=not manuscript, family_first=manuscript, suffix=None
+    )
+    t = src.read_text()
+    if manuscript:
+        t = number_figures(t)
+    t = re.sub(r"<<([^>]+)>>", number, t)
+    if manuscript:  # a/b suffixes only among the works that this document cites
+        cited = sorted({k for k in re.findall(r"@([a-z][a-z0-9_]+)", t) if k in REFS})
+        STYLE["suffix"] = {}
+        for lab in {_label(k) for k in cited}:
+            same = [k for k in cited if _label(k) == lab]
+            if len(same) > 1:
+                STYLE["suffix"] |= {k: chr(97 + i) for i, k in enumerate(same)}
     used: dict[str, None] = {}
 
     def group(m: re.Match) -> str:
         out = []
         for k in re.findall(r"@([a-z0-9_]+)", m.group(1)):
             used.setdefault(k)
-            out.append(f"{family(k)}, {year(k)} [{level(k)}]")
+            out.append(
+                f"{family(k)}, {year(k)}"
+                + (f" [{level(k)}]" if STYLE["levels"] else "")
+            )
         return "(" + "; ".join(out) + ")"
 
     def narrative(m: re.Match) -> str:
         k = m.group(1)
         used.setdefault(k)
-        return f"{family(k)} ({year(k)}) [{level(k)}]"
+        return f"{family(k)} ({year(k)})" + (
+            f" [{level(k)}]" if STYLE["levels"] else ""
+        )
 
     t = re.sub(r"\[(@[^\]]+)\]", group, t)
     t = re.sub(r"(?<![\w@/.])@([a-z][a-z0-9_]+)", narrative, t)
-    refs = "\n".join(sorted((entry(k) for k in used), key=lambda e: e.lower()))
+    if STYLE["levels"]:
+        refs = "\n".join(sorted((entry(k) for k in used), key=lambda e: e.lower()))
+    else:  # the manuscript: by family name, then year
+        refs = "\n".join(
+            entry(k) for k in sorted(used, key=lambda k: (family(k).lower(), year(k)))
+        )
+    head = f"<!-- Generated by paper/build.py from paper/src/{src.name}. Edit the source, not this file. -->\n\n"
     if not used:
-        return f"<!-- Generated by paper/build.py from paper/src/{src.name}. Edit the source, not this file. -->\n\n{t.rstrip()}\n"
+        return f"{head}{t.rstrip()}\n"
     note = ("Every entry was resolved against Crossref or arXiv (`literature/references.json`). Reading level: F full text, "
             "P full text obtained and relevant parts read, A abstract only, R record verified, cited for existence or definition only.")  # fmt: skip
-    return f"<!-- Generated by paper/build.py from paper/src/{src.name}. Edit the source, not this file. -->\n\n{t.rstrip()}\n\n## References\n\n{note}\n\n{refs}\n"
+    block = f"## References\n\n{note}\n\n{refs}\n"
+    if (
+        manuscript and "\n## References\n" in t
+    ):  # the list goes where the source has its heading
+        before, after = t.split("\n## References\n", 1)
+        return f"{head}{before.rstrip()}\n\n{block}\n{after.strip()}\n"
+    return f"{head}{t.rstrip()}\n\n{block}"
+
+
+TEX_REF = re.compile(r"\\(?:s?fig|tab)ref(?:\[[a-z]*\])?\{((?:s?fig|tab):[a-z0-9_]+)\}")
+TEX_FIG = re.compile(r"\\fittedfigure(?:\[[a-z]*\])?\{([^}]*)\}\{(s?fig:[a-z0-9_]+)\}")
+TEX_CITE = re.compile(r"\\cite[pt]?\*?\{([^}]*)\}")
+
+
+def _argument_end(t: str, i: int) -> int:
+    """The index just past the {...} argument that opens at t[i]."""
+    depth = 0
+    for j in range(i, len(t)):
+        depth += {"{": 1, "}": -1}.get(t[j], 0)
+        if depth == 0:
+            return j + 1
+    raise ValueError("unbalanced braces")
+
+
+def check_tex_figures(body: str) -> None:
+    """LaTeX numbers figures in the order in which they stand. Each must stand after its first
+    callout in the text (callouts in legends do not count), so that the numbers follow the order
+    of first citation; supplementary figures stand after \supplementaryfigures."""
+    spans, placed = [], {}
+    for m in TEX_FIG.finditer(body):
+        spans.append((m.start(), _argument_end(body, m.end())))
+        placed[m.group(2)] = m.start()
+    start, end = body.index("\\begin{table}"), body.index("\\end{table}")
+    spans.append((start, end))
+    placed["tab:results"] = start
+    first: dict[str, int] = {}
+    for m in TEX_REF.finditer(body):
+        if not any(a <= m.start() < b for a, b in spans):
+            first.setdefault(m.group(1), m.start())
+    cited = {m.group(1) for m in TEX_REF.finditer(body)}
+    assert cited <= set(placed), f"callouts without a figure: {cited - set(placed)}"
+    assert set(first) == set(
+        placed
+    ), f"never cited in the text: {set(placed) - set(first)}"
+    supp = body.index("\\supplementaryfigures\n")
+    for kind in ("fig", "sfig"):
+        names = [n for n in placed if n.split(":")[0] == kind]
+        assert sorted(names, key=placed.get) == sorted(
+            names, key=first.get
+        ), f"{kind} order"
+        for n in names:
+            assert placed[n] > first[n], f"{n}: after its first callout"
+            assert (placed[n] > supp) == (kind == "sfig"), f"{n}: main or supplement"
+
+
+def _tex_escape(s: str) -> str:
+    return re.sub(r"([%&#_$])", r"\\\1", s)
+
+
+def bib_entry(key: str) -> str:
+    """A BibTeX record: up to six authors as "Family, I. I." (then "others", printed "et al."),
+    the title protected from case changes, the DOI, or the arXiv link for an arXiv preprint.
+    """
+    r = REFS[key]
+    names = []
+    for i in range(min(6, len(r["authors"]))):
+        fam, _, given = _cited_name(key, i).partition(", ")
+        fam = f"{{{fam}}}" if " " in fam else fam
+        names.append(f"{fam}, {given}" if given else fam)
+    if len(r["authors"]) > 6:
+        names.append("others")
+    f = {
+        "author": " and ".join(names),
+        "title": "{" + _tex_escape(r["title"].rstrip(".")) + "}",
+    }
+    if r["id"].startswith("arXiv"):
+        kind = "misc"
+        f |= {
+            "howpublished": _tex_escape(r["venue"]),
+            "url": f"https://arxiv.org/abs/{r['id'][6:]}",
+        }
+    elif r.get("type") == "software":
+        kind = "misc"
+        f |= {"howpublished": _tex_escape(r["venue"]), "doi": r["id"]}
+    else:
+        kind = "article"
+        f |= {"journal": _tex_escape(r["venue"])}
+        if r.get("volume"):
+            f["volume"] = r["volume"]
+        if r.get("pages"):
+            pages = r["pages"]
+            # a range gets an en dash; an article number keeps its hyphens (U+2010, which
+            # BibTeX's dashify leaves alone)
+            one = pages.count("-") == 1
+            f["pages"] = (
+                pages.replace("-", "--") if one else pages.replace("-", "\u2010")
+            )
+        if r["id"]:  # a work with no DOI, such as a journal older than the DOI itself
+            f["doi"] = r["id"]
+    f["year"] = r["year"]
+    # a note of the entry's own, where there is one, in place of the bare "Preprint"
+    note = r.get("note") or ("Preprint" if preprint(r) else "")
+    if note:
+        f["note"] = _tex_escape(note)
+    fields = ",\n".join(f"  {k} = {{{v}}}" for k, v in f.items())
+    return f"@{kind}{{{key},\n{fields}\n}}"
+
+
+def render_tex(src: Path, figures: bool = True) -> tuple[str, list[str]]:
+    """The LaTeX source with its numbers filled in, and the cited keys in order of citation."""
+    STYLE.update(minus=True, levels=False, family_first=True, suffix={})
+    t = src.read_text()
+    if figures:
+        check_tex_figures(t[t.index("\\begin{document}") :])
+    t = re.sub(r"<<([^>]+)>>", lambda m: _tex_escape(number(m)), t)
+    keys = [k.strip() for m in TEX_CITE.finditer(t) for k in m.group(1).split(",")]
+    keys = list(dict.fromkeys(keys))
+    assert all(k in REFS for k in keys), "every cited key is in references.json"
+    head = f"% Generated by paper/build.py from paper/src/{src.name}. Edit the source, not this file.\n"
+    return head + t, keys
+
+
+def write_latex(src: Path) -> None:
+    """The LaTeX project paper/latex/: main.tex, references.bib and the figures that it uses."""
+    out = P / "latex"
+    tex, keys = render_tex(src)
+    (out / "figures").mkdir(parents=True, exist_ok=True)
+    (out / "main.tex").write_text(tex)
+    bib = "\n\n".join(bib_entry(k) for k in keys)
+    (out / "references.bib").write_text(
+        f"% Generated by paper/build.py from paper/literature/references.json.\n\n{bib}\n"
+    )
+    body = tex[tex.index("\\begin{document}") :]
+    for name, _ in TEX_FIG.findall(body):
+        shutil.copyfile(
+            P / "figures/out" / f"{name}.png", out / "figures" / f"{name}.png"
+        )
+    print(
+        f"wrote latex/main.tex, latex/references.bib ({len(keys)} works) and latex/figures/"
+    )
+
+
+def write_supporting(src: Path, name: str) -> None:
+    """A supporting-information document, rendered like the manuscript but standalone: the same
+    placeholders are filled in, and it carries no figure of the manuscript and no citation.
+    """
+    out = P / "latex" / name
+    tex, keys = render_tex(src, figures=False)
+    assert not keys, f"{name} is standalone and cites no key by \\citep"
+    out.write_text(tex)
+    print(f"wrote latex/{out.name}")
+
+
+# Deposited with step 2 of the registration (release v1.2.1) and identical to that deposit. Their
+# reference lists are rendered from literature/references.json, so a later correction to any
+# reference -- a year, a page range -- would rewrite a registered document without anyone asking
+# for it. They are therefore not rendered again. A correction belongs in the manuscript, whose
+# bibliography is not registered; to change one of these deliberately, take it out of this set and
+# log the change in docs/DECISIONS.md as a deviation.
+REGISTERED = {
+    "01_literature_review.md",
+    "02_gap_and_questions.md",
+    "03_methodology.md",
+    "04_addendum.md",
+}
 
 
 def main() -> None:
+    tex = P / "src" / "05_manuscript.tex"
     for src in sorted((P / "src").glob("*.md")):
+        if src.name == "05_manuscript.md" and tex.exists():
+            print("skipped", src.name, "(superseded by src/05_manuscript.tex)")
+            continue
+        if src.name in REGISTERED:
+            print("skipped", src.name, "(registered at step 2; see REGISTERED)")
+            continue
         (P / src.name).write_text(render(src))
         print("wrote", src.name)
+    if tex.exists():
+        write_latex(tex)
+    for src, name in (
+        ("S1_text_reforms.tex", "S1_Text.tex"),
+        ("S2_text_gates.tex", "S2_Text.tex"),
+    ):
+        supp = P / "src" / src
+        if supp.exists():
+            write_supporting(supp, name)
 
 
 if __name__ == "__main__":

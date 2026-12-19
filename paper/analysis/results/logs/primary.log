@@ -1,0 +1,15 @@
+# primary | 2026-12-09 10:32:50 +0600 | git f174857 | confirmatory.py primary
+rpe1: RQ1 281 s
+rpe1: RQ2-RQ4 1861 s
+rpe1: placebos 3003 s
+k562_gw: RQ1 3340 s
+k562_gw: RQ2-RQ4 5386 s
+k562_gw: placebos 6841 s
+hepg2: RQ1 7049 s
+hepg2: RQ2-RQ4 8201 s
+hepg2: placebos 9002 s
+jurkat: RQ1 9223 s
+jurkat: RQ2-RQ4 10419 s
+jurkat: placebos 11330 s
+{"mode": "primary", "sha256": "305355ef9a8c9e2df5c3793e6d8f9b7487e6842438d69f4bc8152912ea24af74", "seconds": 11335}
+# exit 0 | 2026-12-09 13:43:23 +0600

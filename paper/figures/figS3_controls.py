@@ -1,4 +1,4 @@
-"""Supplementary Figure 3. The tests of the tests, on the discovery screen before step 1.
+"""Supplementary Figure 3. The tests of the tests, on the design screen before step 1.
 
 (a) PC1: theta_1's 95% interval on simulated responses whose share kept is known. (b) PC3: placebo
 restrictions, in four runs, each after the amendment that the run before it called for. (c) PC8:
@@ -361,7 +361,7 @@ def panel_d(cv, x0, w, y0) -> float:
         va="center",
     )
     note = (f"registered rule: simultaneous {100 * facts.settings()['level']:.2f}% intervals; {dr['n_studies']:,} simulated "
-            "studies per point, with standard errors at multiples of the discovery screen's; dotted line: 5%")  # fmt: skip
+            "studies per point, with standard errors at multiples of the design screen's; dotted line: 5%")  # fmt: skip
     end = cv.para(x0 + 13.0, top + h + 10.4, note, w - 15.0, size="note", color=INK2)
     return end + 1.0
 

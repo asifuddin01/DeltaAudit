@@ -1,0 +1,357 @@
+{
+ "all_reproduced": false,
+ "clean_copy": "/Volumes/Storage/AI_project/DeltaAudit_repro_2026-12-18",
+ "commit": "1a5e16e2248747267a4c02020c7ee5d8e38a00c9",
+ "gate_files_rewritten": {
+  "paper/analysis/gates/G4.json": {
+   "status": "identical"
+  },
+  "paper/analysis/gates/nadig_hepg2_facts.json": {
+   "status": "identical"
+  },
+  "paper/analysis/gates/nadig_jurkat_facts.json": {
+   "status": "identical"
+  }
+ },
+ "primary_json_identical": true,
+ "primary_json_sha256": {
+  "clean_copy": "305355ef9a8c9e2df5c3793e6d8f9b7487e6842438d69f4bc8152912ea24af74",
+  "project": "305355ef9a8c9e2df5c3793e6d8f9b7487e6842438d69f4bc8152912ea24af74"
+ },
+ "result_files": {
+  "primary.json": {
+   "status": "identical"
+  },
+  "primary_hepg2.npz": {
+   "status": "identical"
+  },
+  "primary_jurkat.npz": {
+   "status": "identical"
+  },
+  "primary_k562_gw.npz": {
+   "status": "identical"
+  },
+  "primary_rpe1.npz": {
+   "status": "identical"
+  },
+  "secondary/cluster_disjoint.json": {
+   "status": "identical"
+  },
+  "secondary/cluster_disjoint_hepg2.npz": {
+   "status": "identical"
+  },
+  "secondary/cluster_disjoint_jurkat.npz": {
+   "status": "identical"
+  },
+  "secondary/cluster_disjoint_k562_gw.npz": {
+   "status": "identical"
+  },
+  "secondary/cluster_disjoint_rpe1.npz": {
+   "status": "identical"
+  },
+  "secondary/corum.json": {
+   "status": "identical"
+  },
+  "secondary/corum_hepg2.npz": {
+   "status": "identical"
+  },
+  "secondary/corum_jurkat.npz": {
+   "status": "identical"
+  },
+  "secondary/corum_k562_gw.npz": {
+   "status": "identical"
+  },
+  "secondary/corum_rpe1.npz": {
+   "status": "identical"
+  },
+  "secondary/from_primary.json": {
+   "status": "identical"
+  },
+  "secondary/from_primary_hepg2.npz": {
+   "status": "identical"
+  },
+  "secondary/from_primary_jurkat.npz": {
+   "status": "identical"
+  },
+  "secondary/from_primary_k562_gw.npz": {
+   "status": "identical"
+  },
+  "secondary/from_primary_rpe1.npz": {
+   "status": "identical"
+  },
+  "secondary/metrics.json": {
+   "status": "identical"
+  },
+  "secondary/metrics_hepg2.npz": {
+   "status": "identical"
+  },
+  "secondary/metrics_jurkat.npz": {
+   "status": "identical"
+  },
+  "secondary/metrics_k562_gw.npz": {
+   "status": "identical"
+  },
+  "secondary/metrics_rpe1.npz": {
+   "status": "identical"
+  },
+  "secondary/pc8_screens.json": {
+   "status": "identical"
+  },
+  "secondary/posthoc_least_reliable.json": {
+   "status": "identical"
+  },
+  "secondary/predictors.json": {
+   "status": "identical"
+  },
+  "secondary/predictors_kr_hepg2.npz": {
+   "status": "identical"
+  },
+  "secondary/predictors_kr_jurkat.npz": {
+   "status": "identical"
+  },
+  "secondary/predictors_kr_k562_gw.npz": {
+   "status": "identical"
+  },
+  "secondary/predictors_kr_rpe1.npz": {
+   "status": "identical"
+  },
+  "secondary/predictors_p2_hepg2.npz": {
+   "status": "identical"
+  },
+  "secondary/predictors_p2_jurkat.npz": {
+   "status": "identical"
+  },
+  "secondary/predictors_p2_k562_gw.npz": {
+   "status": "identical"
+  },
+  "secondary/predictors_p2_rpe1.npz": {
+   "status": "identical"
+  },
+  "secondary/rq2_versions.json": {
+   "status": "identical"
+  },
+  "secondary/rq2_versions_hepg2.npz": {
+   "status": "identical"
+  },
+  "secondary/rq2_versions_jurkat.npz": {
+   "status": "identical"
+  },
+  "secondary/rq2_versions_k562_gw.npz": {
+   "status": "identical"
+  },
+  "secondary/rq2_versions_rpe1.npz": {
+   "status": "identical"
+  },
+  "secondary/rq3_controls.json": {
+   "status": "identical"
+  },
+  "secondary/rq3_controls_hepg2.npz": {
+   "status": "identical"
+  },
+  "secondary/rq3_controls_jurkat.npz": {
+   "status": "identical"
+  },
+  "secondary/rq3_controls_k562_gw.npz": {
+   "status": "identical"
+  },
+  "secondary/rq3_controls_rpe1.npz": {
+   "status": "identical"
+  },
+  "secondary/rq5.json": {
+   "status": "identical"
+  },
+  "secondary/rq5_hepg2_restricted.npz": {
+   "status": "identical"
+  },
+  "secondary/rq5_hepg2_standard.npz": {
+   "status": "identical"
+  },
+  "secondary/rq5_jurkat_restricted.npz": {
+   "status": "identical"
+  },
+  "secondary/rq5_jurkat_standard.npz": {
+   "status": "identical"
+  },
+  "secondary/rq5_k562_gw_restricted.npz": {
+   "status": "identical"
+  },
+  "secondary/rq5_k562_gw_standard.npz": {
+   "status": "identical"
+  },
+  "secondary/rq5_rpe1_restricted.npz": {
+   "status": "identical"
+  },
+  "secondary/rq5_rpe1_standard.npz": {
+   "status": "identical"
+  },
+  "secondary/settings.json": {
+   "status": "identical"
+  },
+  "secondary/settings_k=10_hepg2.npz": {
+   "status": "identical"
+  },
+  "secondary/settings_k=10_jurkat.npz": {
+   "status": "identical"
+  },
+  "secondary/settings_k=10_k562_gw.npz": {
+   "status": "identical"
+  },
+  "secondary/settings_k=10_rpe1.npz": {
+   "status": "identical"
+  },
+  "secondary/settings_k=50_hepg2.npz": {
+   "status": "identical"
+  },
+  "secondary/settings_k=50_jurkat.npz": {
+   "status": "identical"
+  },
+  "secondary/settings_k=50_k562_gw.npz": {
+   "status": "identical"
+  },
+  "secondary/settings_k=50_rpe1.npz": {
+   "status": "identical"
+  },
+  "secondary/settings_k=5_hepg2.npz": {
+   "status": "identical"
+  },
+  "secondary/settings_k=5_jurkat.npz": {
+   "status": "identical"
+  },
+  "secondary/settings_k=5_k562_gw.npz": {
+   "status": "identical"
+  },
+  "secondary/settings_k=5_rpe1.npz": {
+   "status": "identical"
+  },
+  "secondary/settings_propagated_hepg2.npz": {
+   "status": "identical"
+  },
+  "secondary/settings_propagated_jurkat.npz": {
+   "status": "identical"
+  },
+  "secondary/settings_propagated_k562_gw.npz": {
+   "status": "identical"
+  },
+  "secondary/settings_propagated_rpe1.npz": {
+   "status": "identical"
+  },
+  "secondary/settings_tau=0.05_hepg2.npz": {
+   "status": "identical"
+  },
+  "secondary/settings_tau=0.05_jurkat.npz": {
+   "status": "identical"
+  },
+  "secondary/settings_tau=0.05_k562_gw.npz": {
+   "status": "identical"
+  },
+  "secondary/settings_tau=0.05_rpe1.npz": {
+   "status": "identical"
+  },
+  "secondary/settings_tau=0.2_hepg2.npz": {
+   "status": "identical"
+  },
+  "secondary/settings_tau=0.2_jurkat.npz": {
+   "status": "identical"
+  },
+  "secondary/settings_tau=0.2_k562_gw.npz": {
+   "status": "identical"
+  },
+  "secondary/settings_tau=0.2_rpe1.npz": {
+   "status": "identical"
+  },
+  "secondary/settings_tau=0_hepg2.npz": {
+   "status": "identical"
+  },
+  "secondary/settings_tau=0_jurkat.npz": {
+   "status": "identical"
+  },
+  "secondary/settings_tau=0_k562_gw.npz": {
+   "status": "identical"
+  },
+  "secondary/settings_tau=0_rpe1.npz": {
+   "status": "identical"
+  },
+  "secondary/thinning.json": {
+   "status": "identical"
+  },
+  "secondary/thinning_hepg2_tau0.1.npz": {
+   "status": "identical"
+  },
+  "secondary/thinning_hepg2_tau0.npz": {
+   "status": "identical"
+  },
+  "secondary/thinning_jurkat_tau0.1.npz": {
+   "status": "identical"
+  },
+  "secondary/thinning_jurkat_tau0.npz": {
+   "status": "identical"
+  },
+  "secondary/thinning_k562_gw_tau0.1.npz": {
+   "status": "identical"
+  },
+  "secondary/thinning_k562_gw_tau0.npz": {
+   "status": "identical"
+  },
+  "secondary/thinning_rpe1_tau0.1.npz": {
+   "status": "identical"
+  },
+  "secondary/thinning_rpe1_tau0.npz": {
+   "status": "identical"
+  },
+  "smoke.json": {
+   "status": "identical"
+  },
+  "synthetic.json": {
+   "status": "identical"
+  },
+  "synthetic_runs.json": {
+   "status": "identical"
+  }
+ },
+ "result_files_not_rerun": [
+  "provenance_card.json",
+  "provenance_card_genes.tsv",
+  "reporting_extras.json",
+  "reproduction.json",
+  "secondary/papers_per_restriction.json",
+  "synthetic_hepg2.npz",
+  "synthetic_jurkat.npz",
+  "synthetic_k562_gw.npz",
+  "synthetic_rpe1.npz"
+ ],
+ "step_exit_codes": {
+  "repro_G10_hepg2": 0,
+  "repro_G10_jurkat": 0,
+  "repro_G10_k562_gw": 0,
+  "repro_G10_rpe1": 0,
+  "repro_G2_hepg2": 0,
+  "repro_G2_jurkat": 0,
+  "repro_G2_k562_gw": 0,
+  "repro_G2_rpe1": 0,
+  "repro_G4": 0,
+  "repro_G7": 0,
+  "repro_G9_hepg2": 0,
+  "repro_G9_jurkat": 0,
+  "repro_G9_k562_gw": 0,
+  "repro_G9_rpe1": 0,
+  "repro_all_inputs": 1,
+  "repro_all_inputs_after_preprocess": 0,
+  "repro_code_hashes": 0,
+  "repro_modules": 0,
+  "repro_nadig_hepg2": 0,
+  "repro_nadig_jurkat": 0,
+  "repro_posthoc": 0,
+  "repro_primary": 0,
+  "repro_r0_hepg2": 0,
+  "repro_r0_jurkat": 0,
+  "repro_r0_k562_gw": 0,
+  "repro_r0_rpe1": 0,
+  "repro_raw_inputs": 0,
+  "repro_secondary_a": 0,
+  "repro_secondary_b": 0,
+  "repro_tests": 0,
+  "repro_verify": 0
+ },
+ "tests": "244 passed in 54.99s",
+ "tolerance": 1e-09
+}

@@ -1,0 +1,81 @@
+[    105 s] thinning: start
+[    239 s] thinning rpe1 tau=0.1 done
+[    414 s] thinning rpe1 tau=0 done
+[    622 s] thinning k562_gw tau=0.1 done
+[    810 s] thinning k562_gw tau=0 done
+[    915 s] thinning hepg2 tau=0.1 done
+[   1027 s] thinning hepg2 tau=0 done
+[   1155 s] thinning jurkat tau=0.1 done
+[   1320 s] thinning jurkat tau=0 done
+[   1325 s] thinning: written (1220 s, cut: False)
+[   1325 s] settings: start
+[   1510 s] setting stream 2400 rpe1 done
+[   1718 s] setting stream 2400 k562_gw done
+[   1835 s] setting stream 2400 hepg2 done
+[   1976 s] setting stream 2400 jurkat done
+[   1978 s] settings k=5 done
+[   2174 s] setting stream 2401 rpe1 done
+[   2426 s] setting stream 2401 k562_gw done
+[   2563 s] setting stream 2401 hepg2 done
+[   2706 s] setting stream 2401 jurkat done
+[   2708 s] settings k=10 done
+[   2915 s] setting stream 2402 rpe1 done
+[   3191 s] setting stream 2402 k562_gw done
+[   3377 s] setting stream 2402 hepg2 done
+[   3551 s] setting stream 2402 jurkat done
+[   3553 s] settings k=50 done
+[   3712 s] setting stream 2403 rpe1 done
+[   3944 s] setting stream 2403 k562_gw done
+[   4086 s] setting stream 2403 hepg2 done
+[   4241 s] setting stream 2403 jurkat done
+[   4243 s] settings tau=0 done
+[   4417 s] setting stream 2404 rpe1 done
+[   4665 s] setting stream 2404 k562_gw done
+[   4808 s] setting stream 2404 hepg2 done
+[   4965 s] setting stream 2404 jurkat done
+[   4967 s] settings tau=0.05 done
+[   5167 s] setting stream 2405 rpe1 done
+[   5434 s] setting stream 2405 k562_gw done
+[   5558 s] setting stream 2405 hepg2 done
+[   5698 s] setting stream 2405 jurkat done
+[   5700 s] settings tau=0.2 done
+[   5871 s] setting stream 2406 rpe1 done
+[   6088 s] setting stream 2406 k562_gw done
+[   6216 s] setting stream 2406 hepg2 done
+[   6356 s] setting stream 2406 jurkat done
+[   6358 s] settings propagated done
+[   6358 s] settings: written (5033 s, cut: False)
+[   6358 s] metrics: start
+[   6623 s] setting stream 2500 rpe1 done
+[   6976 s] setting stream 2500 k562_gw done
+[   7191 s] setting stream 2500 hepg2 done
+[   7421 s] setting stream 2500 jurkat done
+[   7427 s] metrics: written (1069 s, cut: False)
+[   7427 s] predictors: start
+[   7570 s] setting stream 2600 rpe1 done
+[   7861 s] setting stream 2600 k562_gw done
+[   7938 s] setting stream 2600 hepg2 done
+[   8047 s] setting stream 2600 jurkat done
+[   8048 s] predictors kr done
+[   8250 s] setting stream 2700 rpe1 done
+[   8484 s] setting stream 2700 k562_gw done
+[   8620 s] setting stream 2700 hepg2 done
+[   8779 s] setting stream 2700 jurkat done
+[   8781 s] predictors p2 done
+[   8781 s] predictors: written (1354 s, cut: False)
+[   8781 s] pc8_screens: start
+[   9578 s] pc8 rpe1 RQ2 done
+[  10313 s] pc8 rpe1 RQ3 done
+[  11374 s] pc8 k562_gw RQ2 done
+[  12373 s] pc8 k562_gw RQ3 done
+[  12987 s] pc8 hepg2 RQ2 done
+[  13555 s] pc8 hepg2 RQ3 done
+[  14237 s] pc8 jurkat RQ2 done
+[  14883 s] pc8 jurkat RQ3 done
+[  14883 s] pc8_screens: written (6102 s, cut: False)
+[  14883 s] rq5: start
+[  14904 s] rq5 rpe1 done
+[  14935 s] rq5 k562_gw done
+[  14948 s] rq5 hepg2 done
+[  14964 s] rq5 jurkat done
+[  14968 s] rq5: written (85 s, cut: False)

@@ -1,0 +1,255 @@
+{
+ "posthoc": true,
+ "registered_version_reproduced": {
+  "B": true,
+  "theta1": true,
+  "theta2": true,
+  "theta3": true,
+  "theta4": true
+ },
+ "rule_of_G7_as_registered": {
+  "measure": "split-half where single cells exist, pseudobulk estimate elsewhere",
+  "median_reliability": {
+   "hepg2": 0.551,
+   "jurkat": 0.488,
+   "k562_gw": 0.577,
+   "rpe1": 0.749
+  },
+  "screen_left_out": "jurkat"
+ },
+ "rule_of_the_secondary_plan": {
+  "measure": "pseudobulk estimate, every screen",
+  "median_reliability": {
+   "hepg2": 0.679445,
+   "jurkat": 0.624612,
+   "k562_gw": 0.577265,
+   "rpe1": 0.749464
+  },
+  "screen_left_out": "k562_gw"
+ },
+ "seconds": 94,
+ "without": {
+  "B": {
+   "ci95": [
+    0.205369,
+    0.279973
+   ],
+   "estimate": 0.244033,
+   "per_screen": {
+    "hepg2": 0.325017,
+    "k562_gw": 0.10363,
+    "rpe1": 0.303453
+   }
+  },
+  "screen_left_out": "jurkat",
+  "theta1": {
+   "ci95": [
+    0.003093,
+    0.046379
+   ],
+   "estimate": 0.025043,
+   "per_screen": {
+    "hepg2": 0.024077,
+    "k562_gw": 0.026694,
+    "rpe1": 0.024359
+   }
+  },
+  "theta2": {
+   "B": 0.244033,
+   "ci95": [
+    -0.035949,
+    -0.018255
+   ],
+   "ci95_minus_margin": [
+    -0.048146,
+    -0.030461
+   ],
+   "ci95_plus_margin": [
+    -0.024144,
+    -0.005657
+   ],
+   "claim": "estimate only: the gates left it out of the family",
+   "clusters": 617,
+   "decision": "below",
+   "estimate": -0.027102,
+   "in_family": false,
+   "largest_loss_if_affected_genes_lost_all": 0.22132,
+   "loss_among_genes_that_lost_a_term": {
+    "ci95": [
+     -0.04184,
+     -0.025887
+    ],
+    "estimate": -0.033487
+   },
+   "margin": 0.012202,
+   "per_screen": {
+    "hepg2": {
+     "ci95": [
+      -0.040534,
+      -0.007059
+     ],
+     "estimate": -0.023797,
+     "genes": 1140,
+     "genes_losing_a_term": 968,
+     "placebo_mean": -0.011884,
+     "placebo_sd": 0.005724,
+     "uncalibrated": -0.035681
+    },
+    "k562_gw": {
+     "ci95": [
+      -0.046574,
+      -0.018557
+     ],
+     "estimate": -0.032566,
+     "genes": 740,
+     "genes_losing_a_term": 662,
+     "placebo_mean": 0.004421,
+     "placebo_sd": 0.004484,
+     "uncalibrated": -0.028144
+    },
+    "rpe1": {
+     "ci95": [
+      -0.038741,
+      -0.011146
+     ],
+     "estimate": -0.024944,
+     "genes": 1462,
+     "genes_losing_a_term": 1341,
+     "placebo_mean": -0.003172,
+     "placebo_sd": 0.004194,
+     "uncalibrated": -0.028116
+    }
+   },
+   "placebo_mean": -0.003545,
+   "placebo_sd": 0.002181,
+   "placebos": 20,
+   "rank_among_placebos": 1,
+   "screens": [
+    "rpe1",
+    "k562_gw",
+    "hepg2"
+   ],
+   "simultaneous": [
+    -0.038404,
+    -0.015799
+   ],
+   "simultaneous_minus_margin": [
+    -0.0506,
+    -0.028007
+   ],
+   "simultaneous_plus_margin": [
+    -0.026706,
+    -0.003094
+   ],
+   "smallest_margin_declaring_equivalence": 0.171234,
+   "smallest_margin_in_benefit": 0.041787,
+   "tost_p": 0.99916,
+   "uncalibrated": -0.030647
+  },
+  "theta3": {
+   "B": 0.244033,
+   "ci95": [
+    -0.004994,
+    0.00157
+   ],
+   "ci95_minus_margin": [
+    -0.01741,
+    -0.010417
+   ],
+   "ci95_plus_margin": [
+    0.006464,
+    0.014516
+   ],
+   "claim": "estimate only: the gates left it out of the family",
+   "clusters": 617,
+   "decision": "inside",
+   "estimate": -0.001712,
+   "in_family": false,
+   "largest_loss_if_affected_genes_lost_all": 0.092333,
+   "loss_among_genes_that_lost_a_term": {
+    "ci95": [
+     -0.001175,
+     0.007731
+    ],
+    "estimate": 0.00329
+   },
+   "margin": 0.012202,
+   "per_screen": {
+    "hepg2": {
+     "ci95": [
+      -0.004922,
+      0.003647
+     ],
+     "estimate": -0.000638,
+     "genes": 1140,
+     "genes_losing_a_term": 445,
+     "placebo_mean": 0.004081,
+     "placebo_sd": 0.001475,
+     "uncalibrated": 0.003444
+    },
+    "k562_gw": {
+     "ci95": [
+      -0.004481,
+      0.006732
+     ],
+     "estimate": 0.001125,
+     "genes": 740,
+     "genes_losing_a_term": 249,
+     "placebo_mean": -8.3e-05,
+     "placebo_sd": 0.002254,
+     "uncalibrated": 0.001042
+    },
+    "rpe1": {
+     "ci95": [
+      -0.011116,
+      -0.00013
+     ],
+     "estimate": -0.005623,
+     "genes": 1462,
+     "genes_losing_a_term": 607,
+     "placebo_mean": 0.004649,
+     "placebo_sd": 0.001998,
+     "uncalibrated": -0.000974
+    }
+   },
+   "placebo_mean": 0.002882,
+   "placebo_sd": 0.001243,
+   "placebos": 20,
+   "rank_among_placebos": 3,
+   "screens": [
+    "rpe1",
+    "k562_gw",
+    "hepg2"
+   ],
+   "simultaneous": [
+    -0.005945,
+    0.002522
+   ],
+   "simultaneous_minus_margin": [
+    -0.01841,
+    -0.009417
+   ],
+   "simultaneous_plus_margin": [
+    0.005332,
+    0.015647
+   ],
+   "smallest_margin_declaring_equivalence": 0.025778,
+   "smallest_margin_in_benefit": 0.006291,
+   "tost_p": 1e-06,
+   "uncalibrated": 0.001171
+  },
+  "theta4": {
+   "ci95": [
+    -0.041788,
+    0.057487
+   ],
+   "estimate": 0.006463,
+   "per_screen": {
+    "hepg2": -0.030307,
+    "k562_gw": -0.006052,
+    "rpe1": 0.055749
+   }
+  }
+ },
+ "written": "2026-12-13, after the secondary results were read; not in the registered plan"
+}

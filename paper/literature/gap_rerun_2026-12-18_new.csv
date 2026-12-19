@@ -1,0 +1,5 @@
+id,source,doi,first_publication_date,title,queries
+43197956,MED,10.1093/bib/bbag694,2026-11-01,Machine learning approaches for cellular and tissue image classification.,G4_complex_holdout
+43020014,MED,10.1016/j.cell.2026.10.024,2026-11-01,Deploying liquid intelligence in cancer: Finding answers in our blood.,G4_complex_holdout
+43135088,MED,10.3389/fimmu.2026.1979260,2026-11-19,Computational single-cell and spatial multi-omics approaches for decoding shared and disease-specific neuroimmune landscapes across brain disorders.,G5_graph_null
+43163385,MED,10.3389/fnins.2026.1995076,2026-11-25,AI and multiomics in stem cell-based repair after ischemic stroke: current evidence and validation priorities.,G7_prereg

@@ -1,0 +1,154 @@
+{
+ "item": "plan section 3.13: papers behind each RQ2 and RQ3 restriction, with the share of the largest",
+ "registered_item_produced_late": true,
+ "outcomes_read": false,
+ "RQ2": {
+  "per_screen": {
+   "rpe1": {
+    "pairs": 7552,
+    "papers": 1486,
+    "pairs_without_a_paper": 3413,
+    "papers_with_one_pair": 821,
+    "largest_paper_pairs": 106,
+    "share_of_largest": 0.014036016949152543,
+    "share_of_five_largest": 0.04303495762711865,
+    "other_references": 80,
+    "largest_other_reference": "GO_REF:0000107",
+    "share_of_largest_other_reference": 0.13360699152542374,
+    "largest_other_reference_codes": {
+     "IEA": 1290
+    }
+   },
+   "k562_gw": {
+    "pairs": 8577,
+    "papers": 1734,
+    "pairs_without_a_paper": 4148,
+    "papers_with_one_pair": 982,
+    "largest_paper_pairs": 99,
+    "share_of_largest": 0.011542497376705142,
+    "share_of_five_largest": 0.03322840153899965,
+    "other_references": 114,
+    "largest_other_reference": "GO_REF:0000107",
+    "share_of_largest_other_reference": 0.1268508802611636,
+    "largest_other_reference_codes": {
+     "IEA": 1456
+    }
+   },
+   "hepg2": {
+    "pairs": 4088,
+    "papers": 634,
+    "pairs_without_a_paper": 2041,
+    "papers_with_one_pair": 356,
+    "largest_paper_pairs": 94,
+    "share_of_largest": 0.02299412915851272,
+    "share_of_five_largest": 0.07191780821917808,
+    "other_references": 31,
+    "largest_other_reference": "GO_REF:0000002",
+    "share_of_largest_other_reference": 0.16218199608610567,
+    "largest_other_reference_codes": {
+     "IEA": 685
+    }
+   },
+   "jurkat": {
+    "pairs": 4027,
+    "papers": 688,
+    "pairs_without_a_paper": 2177,
+    "papers_with_one_pair": 391,
+    "largest_paper_pairs": 79,
+    "share_of_largest": 0.01961758132604917,
+    "share_of_five_largest": 0.05810777253538614,
+    "other_references": 53,
+    "largest_other_reference": "GO_REF:0000002",
+    "share_of_largest_other_reference": 0.174819965234666,
+    "largest_other_reference_codes": {
+     "IEA": 735
+    }
+   }
+  },
+  "per_date_group": {
+   "replogle": {
+    "pairs": 11132,
+    "papers": 2087,
+    "pairs_without_a_paper": 5284,
+    "papers_with_one_pair": 1152,
+    "largest_paper_pairs": 108,
+    "share_of_largest": 0.009701760689902982,
+    "share_of_five_largest": 0.035393460294646066,
+    "other_references": 126,
+    "largest_other_reference": "GO_REF:0000107",
+    "share_of_largest_other_reference": 0.13043478260869565,
+    "screens": [
+     "rpe1",
+     "k562_gw"
+    ]
+   },
+   "nadig": {
+    "pairs": 5361,
+    "papers": 820,
+    "pairs_without_a_paper": 2831,
+    "papers_with_one_pair": 473,
+    "largest_paper_pairs": 108,
+    "share_of_largest": 0.020145495243424735,
+    "share_of_five_largest": 0.06024995336690916,
+    "other_references": 55,
+    "largest_other_reference": "GO_REF:0000002",
+    "share_of_largest_other_reference": 0.16302928558104832,
+    "screens": [
+     "hepg2",
+     "jurkat"
+    ]
+   }
+  }
+ },
+ "RQ3": {
+  "per_screen": {
+   "rpe1": {
+    "pairs": 1753,
+    "papers": 979,
+    "pairs_without_a_paper": 0,
+    "papers_with_one_pair": 592,
+    "largest_paper_pairs": 28,
+    "share_of_largest": 0.015972618368511125,
+    "share_of_five_largest": 0.05191100969766115
+   },
+   "k562_gw": {
+    "pairs": 2014,
+    "papers": 1134,
+    "pairs_without_a_paper": 0,
+    "papers_with_one_pair": 686,
+    "largest_paper_pairs": 38,
+    "share_of_largest": 0.018867924528301886,
+    "share_of_five_largest": 0.04667328699106256
+   },
+   "hepg2": {
+    "pairs": 1271,
+    "papers": 696,
+    "pairs_without_a_paper": 0,
+    "papers_with_one_pair": 422,
+    "largest_paper_pairs": 36,
+    "share_of_largest": 0.02832415420928403,
+    "share_of_five_largest": 0.07631785995279308
+   },
+   "jurkat": {
+    "pairs": 1453,
+    "papers": 818,
+    "pairs_without_a_paper": 0,
+    "papers_with_one_pair": 502,
+    "largest_paper_pairs": 27,
+    "share_of_largest": 0.018582243633860976,
+    "share_of_five_largest": 0.053682037164487266
+   }
+  },
+  "all_screens": {
+   "pairs": 2642,
+   "papers": 1455,
+   "pairs_without_a_paper": 0,
+   "papers_with_one_pair": 870,
+   "largest_paper_pairs": 45,
+   "share_of_largest": 0.01703255109765329,
+   "share_of_five_largest": 0.046555639666919
+  }
+ },
+ "sizes_equal_gate_G10": true,
+ "seconds": 23
+}

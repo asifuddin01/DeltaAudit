@@ -1,0 +1,26 @@
+[     91 s] from_primary: start
+[    100 s] from_primary: written (9 s, cut: False)
+[    100 s] corum: start
+[    400 s] corum rpe1 done
+[    871 s] corum k562_gw done
+[   1133 s] corum hepg2 done
+[   1483 s] corum jurkat done
+[   1484 s] corum: written (1384 s, cut: False)
+[   1484 s] rq3_controls: start
+[   2750 s] rq3_controls rpe1 done
+[   4353 s] rq3_controls k562_gw done
+[   5328 s] rq3_controls hepg2 done
+[   6306 s] rq3_controls jurkat done
+[   6308 s] rq3_controls: written (4823 s, cut: False)
+[   6308 s] rq2_versions: start
+[   7533 s] rq2_versions rpe1 done
+[   9270 s] rq2_versions k562_gw done
+[  10533 s] rq2_versions hepg2 done
+[  11910 s] rq2_versions jurkat done
+[  11912 s] rq2_versions: written (5605 s, cut: False)
+[  11912 s] cluster_disjoint: start
+[  12796 s] cluster_disjoint rpe1 done
+[  13974 s] cluster_disjoint k562_gw done
+[  14671 s] cluster_disjoint hepg2 done
+[  15382 s] cluster_disjoint jurkat done
+[  15385 s] cluster_disjoint: written (3473 s, cut: False)
