@@ -98,11 +98,20 @@ References:
 - Nicol PB, et al. Spurious correlation inflates performance in single-cell perturbation prediction. bioRxiv (2026). [doi](https://doi.org/10.64898/2026.05.07.723486)
 - Huang X. Shared clones make random cell halves look reproducible in pooled screens. arXiv (2026). [arXiv](https://arxiv.org/abs/2610.32962)
 
-## Platform
+## Platform and a known numerical problem
 
-**This study was built, run and reproduced on macOS (Apple M1, Python 3.11), and that is the platform to use.** On Linux, continuous integration currently fails one test out of 252: `tests/test_confirmatory.py::test_whole_run_on_a_synthetic_world_is_deterministic` raises `numpy.linalg.LinAlgError: Singular matrix` from `np.linalg.solve` inside `pooled_slopes` (`paper/analysis/confirmatory.py`). The other 251 pass on both platforms, and all 252 pass on macOS.
+The study was developed, run and reproduced on macOS (Apple M1, Python 3.11). On Linux, continuous integration fails one test out of 252: `tests/test_confirmatory.py::test_whole_run_on_a_synthetic_world_is_deterministic` raises `numpy.linalg.LinAlgError: Singular matrix` from `np.linalg.solve` inside `pooled_slopes` (`paper/analysis/confirmatory.py`). All 252 pass on macOS.
 
-The failing test runs on a synthetic world, not on the screens. The registered analysis ran to completion on macOS and was reproduced byte for byte from a clean clone before submission (`paper/analysis/results/reproduction.json`). The cause is a cluster-bootstrap draw whose pooled design matrix is singular or close to it. Which platform is right has not been established, so the code has **not** been changed to make the test pass: `paper/analysis/confirmatory.py` is registered and hashed in registration step 2, and changing it would be a deviation from the registered plan. Logged in `docs/DECISIONS.md` (2026-12-30).
+**This is not a platform preference, and macOS is not the one that is right.** Instrumenting the failing synthetic run on macOS shows that the matrices passed to `np.linalg.solve` are finite but severely ill-conditioned: of 1,200 cluster-bootstrap matrices, 7 have a condition number above 1e12 and the worst is about 1e18. At 1e18 a double-precision solution carries no correct digits. macOS inverts those systems without complaint and returns the result into the theta_4 bootstrap; Linux refuses them. The Linux failure is the accurate report.
+
+What this does and does not touch, as currently established:
+
+- It is a property of the cluster bootstrap for theta_4 (RQ4, attention). No other estimand uses this code path.
+- It was measured on the synthetic world of the test, whose screens hold 50 genes each. The real screens hold roughly 1,400 to 1,900 scored genes against a design matrix of five columns, where a degenerate draw is far less likely. Whether any real theta_4 draw is ill-conditioned has **not yet been established**, and is being checked.
+- The registered results were produced and reproduced on macOS, and `primary.json` is byte-identical across two independent runs (`paper/analysis/results/reproduction.json`).
+- `paper/analysis/confirmatory.py` is registered and hashed in registration step 2. It has **not** been changed to make the test pass; any change is a deviation and will be logged before it is made.
+
+Logged in `docs/DECISIONS.md` (2026-12-30).
 
 ## Layout
 
