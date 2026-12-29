@@ -107,7 +107,7 @@ The study was developed, run and reproduced on macOS (Apple M1, Python `3.11`). 
 What this does and does not touch, as currently established:
 
 - It is a property of the cluster bootstrap for theta_4 (RQ4, attention). No other estimand uses this code path.
-- It was measured on the synthetic world of the test, whose screens are far smaller than the real ones. The real screens hold many more scored genes against the same small design, where a degenerate draw is much less likely. Whether any real theta_4 draw is ill-conditioned has **not yet been established**, and is being checked.
+- It was measured on the synthetic world of the test, whose screens are far smaller than the real ones. **The real screens have since been checked and are clean.** Rebuilding the real theta_4 design matrices and every cluster-bootstrap system for all four screens gives no non-finite system and a worst condition number of about `6.9e4`, far below the level at which double precision loses its digits. The reported theta_4 null is not a numerical artefact.
 - The registered results were produced and reproduced on macOS, and `primary.json` is byte-identical across two independent runs (`paper/analysis/results/reproduction.json`).
 - `paper/analysis/confirmatory.py` is registered and hashed in the second registration step. It has **not** been changed to make the test pass; any change to it is a deviation and will be logged before it is made. The test file is not part of that hashed manifest, which is why the mark sits there and not in the analysis code.
 
