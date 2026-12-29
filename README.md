@@ -100,18 +100,18 @@ References:
 
 ## Platform and a known numerical problem
 
-The study was developed, run and reproduced on macOS (Apple M1, Python 3.11). On Linux, continuous integration fails one test out of 252: `tests/test_confirmatory.py::test_whole_run_on_a_synthetic_world_is_deterministic` raises `numpy.linalg.LinAlgError: Singular matrix` from `np.linalg.solve` inside `pooled_slopes` (`paper/analysis/confirmatory.py`). All 252 pass on macOS.
+The study was developed, run and reproduced on macOS (Apple M1, Python `3.11`). On Linux, continuous integration fails one test: `tests/test_confirmatory.py::test_whole_run_on_a_synthetic_world_is_deterministic` raises `numpy.linalg.LinAlgError: Singular matrix` from `np.linalg.solve` inside `pooled_slopes` (`paper/analysis/confirmatory.py`). Every other test passes on both platforms. That test is marked expected-to-fail on Linux, with the reason written into the test itself.
 
-**This is not a platform preference, and macOS is not the one that is right.** Instrumenting the failing synthetic run on macOS shows that the matrices passed to `np.linalg.solve` are finite but severely ill-conditioned: of 1,200 cluster-bootstrap matrices, 7 have a condition number above 1e12 and the worst is about 1e18. At 1e18 a double-precision solution carries no correct digits. macOS inverts those systems without complaint and returns the result into the theta_4 bootstrap; Linux refuses them. The Linux failure is the accurate report.
+**This is not a platform preference, and macOS is not the one that is right.** Instrumenting the failing synthetic run on macOS shows that the matrices passed to `np.linalg.solve` are finite but severely ill-conditioned: a few of the cluster-bootstrap matrices have a condition number past `1e12`, and the worst is near `1e18`. At that conditioning a double-precision solution carries no correct digits. macOS inverts those systems without complaint and returns the result into the theta_4 bootstrap; Linux refuses them. The Linux failure is the accurate report.
 
 What this does and does not touch, as currently established:
 
 - It is a property of the cluster bootstrap for theta_4 (RQ4, attention). No other estimand uses this code path.
-- It was measured on the synthetic world of the test, whose screens hold 50 genes each. The real screens hold roughly 1,400 to 1,900 scored genes against a design matrix of five columns, where a degenerate draw is far less likely. Whether any real theta_4 draw is ill-conditioned has **not yet been established**, and is being checked.
+- It was measured on the synthetic world of the test, whose screens are far smaller than the real ones. The real screens hold many more scored genes against the same small design, where a degenerate draw is much less likely. Whether any real theta_4 draw is ill-conditioned has **not yet been established**, and is being checked.
 - The registered results were produced and reproduced on macOS, and `primary.json` is byte-identical across two independent runs (`paper/analysis/results/reproduction.json`).
-- `paper/analysis/confirmatory.py` is registered and hashed in registration step 2. It has **not** been changed to make the test pass; any change is a deviation and will be logged before it is made.
+- `paper/analysis/confirmatory.py` is registered and hashed in the second registration step. It has **not** been changed to make the test pass; any change to it is a deviation and will be logged before it is made. The test file is not part of that hashed manifest, which is why the mark sits there and not in the analysis code.
 
-Logged in `docs/DECISIONS.md` (2026-12-30).
+Logged in `docs/DECISIONS.md` (`2026-12-30`).
 
 ## Layout
 
